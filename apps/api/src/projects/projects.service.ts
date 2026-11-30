@@ -17,6 +17,7 @@ import {
 } from '@ppp/shared';
 import type { z } from 'zod';
 import { ActivityService } from '../activity/activity.service.js';
+import { updateRepoHomepage } from '../common/github-client.js';
 import { badRequest, conflict, notFound } from '../common/errors.js';
 import { likePattern, paginate } from '../common/pagination.js';
 import { DB } from '../common/tokens.js';
@@ -39,8 +40,11 @@ const SORTABLE = {
   githubPushedAt: projects.githubPushedAt,
 } as const;
 
-/** GitHub 저장소와 연결된 프로젝트에서 GitHub 값으로 고정되는 필드 (화면에서 보내도 무시). 프로젝트명은 직접 바꿀 수 있다. */
-const GITHUB_OWNED = ['summary', 'projectUrl', 'startDate'] as const;
+/**
+ * GitHub 저장소와 연결된 프로젝트에서 GitHub 값으로 고정되는 필드 (화면에서 보내도 무시).
+ * 프로젝트명은 직접 바꿀 수 있고, 프로젝트 URL 은 바꾸면 GitHub 저장소 Website 에도 저장한다.
+ */
+const GITHUB_OWNED = ['summary', 'startDate'] as const;
 
 @Injectable()
 export class ProjectsService {
@@ -129,6 +133,11 @@ export class ProjectsService {
     }
     if (!keywords) await this.assertOwnedSkills(ownerId, skillIds);
     const nextSlug = slug && slug !== current.slug ? await this.assertSlugFree(slug, id) : undefined;
+
+    // 프로젝트 URL 변경: GitHub 에 먼저 저장하고, 성공해야 사이트에도 저장 (다음 동기화에서 되돌아가지 않게)
+    if (current.githubRepo && fields.projectUrl !== undefined && (fields.projectUrl ?? null) !== (current.projectUrl ?? null)) {
+      await updateRepoHomepage(current.githubRepo, fields.projectUrl ?? null);
+    }
 
     const values = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
     const row = await this.db.transaction(async (tx) => {
