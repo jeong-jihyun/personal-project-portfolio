@@ -241,7 +241,7 @@ export class GithubService {
         if (changed) {
           await this.db
             .update(projects)
-            .set({ ...next, githubSyncedAt: now, updatedAt: now })
+            .set({ ...next, githubSyncedAt: now }) // 수정일(updatedAt)은 사이트에서 고칠 때만 바뀐다
             .where(and(eq(projects.id, p.id), eq(projects.ownerId, ownerId)));
           if (!isNew) result.updated++;
         }

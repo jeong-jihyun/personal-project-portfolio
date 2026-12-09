@@ -12,9 +12,12 @@ import { ErrorState, Pagination, StatusBadge } from '../components/ui';
 const PAGE_SIZE = 10;
 const SYNC_KEY = 'ppp.githubSyncedAt';
 const SYNC_INTERVAL_MS = 10 * 60 * 1000;
+/** 기본: 공개 여부 '공개'만, 사이트에서 수정한 날 최신순 */
+const DEFAULT_VISIBILITY = 'PUBLIC';
+const DEFAULT_SORT = 'updatedAt:desc';
 const SORTS = [
-  { value: 'githubPushedAt:desc', label: '깃 최근 변경순' },
   { value: 'updatedAt:desc', label: '최근 수정순' },
+  { value: 'githubPushedAt:desc', label: '깃 최근 변경순' },
   { value: 'createdAt:desc', label: '최근 등록순' },
   { value: 'title:asc', label: '이름순' },
   { value: 'startDate:desc', label: '시작일 최신순' },
@@ -24,8 +27,8 @@ export function ProjectsPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const status = params.get('status') ?? '';
-  const visibility = params.get('visibility') ?? '';
-  const sort = params.get('sort') ?? 'githubPushedAt:desc';
+  const visibility = params.get('visibility') ?? DEFAULT_VISIBILITY; // 'ALL' = 공개·비공개 전체
+  const sort = params.get('sort') ?? DEFAULT_SORT;
   const page = Number(params.get('page') ?? 1) || 1;
 
   const [query, setQuery] = useState(q);
@@ -70,7 +73,8 @@ export function ProjectsPage() {
   const update = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(patch)) {
-      if (v) next.set(k, v);
+      // 기본값은 주소에 남기지 않는다
+      if (v && !(k === 'visibility' && v === DEFAULT_VISIBILITY) && !(k === 'sort' && v === DEFAULT_SORT)) next.set(k, v);
       else next.delete(k);
     }
     if (!('page' in patch)) next.delete('page');
@@ -82,7 +86,7 @@ export function ProjectsPage() {
     const search = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE), sort: sortKey!, order: order! });
     if (q) search.set('q', q);
     if (status) search.set('status', status);
-    if (visibility) search.set('visibility', visibility);
+    if (visibility !== 'ALL') search.set('visibility', visibility);
     setError(null);
     setData(null);
     api<Paginated<ProjectSummaryDto>>(`/admin/projects?${search}`)
@@ -135,7 +139,8 @@ export function ProjectsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query]);
 
-  const filtered = !!(q || status || visibility);
+  const filtered = !!(q || status || visibility !== DEFAULT_VISIBILITY);
+  const byGit = sort.startsWith('githubPushedAt');
 
   return (
     <>
@@ -174,7 +179,7 @@ export function ProjectsPage() {
             공개 여부
           </label>
           <select id="visibility" className="input" value={visibility} onChange={(e) => update({ visibility: e.target.value })}>
-            <option value="">공개·비공개 전체</option>
+            <option value="ALL">공개·비공개 전체</option>
             <option value="PUBLIC">공개</option>
             <option value="PRIVATE">비공개</option>
           </select>
@@ -215,36 +220,44 @@ export function ProjectsPage() {
             </div>
           ) : (
             <div className="state">
-              <h3>프로젝트가 없습니다</h3>
-              <p>GitHub 저장소를 불러와 프로젝트로 만듭니다.</p>
-              <button type="button" className="btn btn-primary" onClick={() => sync(true)} disabled={syncing}>
-                {syncing ? '동기화 중…' : '↻ GitHub 동기화'}
-              </button>
+              <h3>공개 프로젝트가 없습니다</h3>
+              <p>기본으로 공개 여부가 '공개'인 프로젝트만 보여 줍니다. 전체를 보거나 GitHub에서 불러오세요.</p>
+              <div className="head-actions" style={{ justifyContent: 'center' }}>
+                <button type="button" className="btn btn-secondary" onClick={() => update({ visibility: 'ALL' })}>
+                  전체 보기
+                </button>
+                <button type="button" className="btn btn-primary" onClick={() => sync(true)} disabled={syncing}>
+                  {syncing ? '동기화 중…' : '↻ GitHub 동기화'}
+                </button>
+              </div>
             </div>
           )
         ) : (
           <>
             <p className="list-count caption">
-              총 <b>{data.total}</b>개{filtered ? ' (검색 결과)' : ''}
+              {visibility === 'PUBLIC' ? '공개 ' : visibility === 'PRIVATE' ? '비공개 ' : '전체 '}
+              <b>{data.total}</b>개{q || status ? ' (검색 결과)' : ''} · {byGit ? '깃 최근 변경순' : '최근 수정순'}
             </p>
             <table className="table ptable">
               <colgroup>
                 <col />
-                <col style={{ width: 96 }} />
-                <col style={{ width: 132 }} />
-                <col style={{ width: 150 }} />
-                <col style={{ width: 72 }} />
-                <col style={{ width: 96 }} />
-                <col style={{ width: 64 }} />
+                <col style={{ width: 92 }} />
+                <col style={{ width: 116 }} />
+                <col style={{ width: 168 }} />
+                <col style={{ width: 128 }} />
+                <col style={{ width: 60 }} />
+                <col style={{ width: 92 }} />
+                <col style={{ width: 56 }} />
               </colgroup>
               <thead>
                 <tr>
                   <th scope="col">프로젝트</th>
                   <th scope="col">상태</th>
                   <th scope="col">공개 화면</th>
+                  <th scope="col">페이지 주소</th>
                   <th scope="col">기간</th>
                   <th scope="col" className="num">저장소</th>
-                  <th scope="col">깃 변경</th>
+                  <th scope="col">{byGit ? '깃 변경' : '수정일'}</th>
                   <th scope="col">
                     <span className="sr-only">관리</span>
                   </th>
@@ -286,15 +299,32 @@ export function ProjectsPage() {
                     <td data-label="공개">
                       <PublicSwitch p={p} busy={busyIds.has(p.id)} onToggle={() => togglePublic(p)} />
                     </td>
+                    <td data-label="주소" className="cell-url">
+                      {p.projectUrl ? (
+                        <a href={p.projectUrl} target="_blank" rel="noopener noreferrer" title={p.projectUrl}>
+                          {shortUrl(p.projectUrl)} ↗
+                        </a>
+                      ) : (
+                        <Link to={`/projects/${p.id}/edit`} className="muted url-empty" title="프로젝트 URL 입력하기">
+                          주소 없음 · 입력
+                        </Link>
+                      )}
+                    </td>
                     <td data-label="기간" className="cell-period">
                       {shortPeriod(p.startDate, p.endDate)}
                     </td>
                     <td data-label="저장소" className="num">
                       {p.repositoryCount ? `${p.repositoryCount}개` : <span className="muted">—</span>}
                     </td>
-                    <td data-label="깃 변경" className="cell-date" title={p.githubRepo ?? 'GitHub 연결 없음'}>
-                      {p.githubPushedAt ? shortDate(p.githubPushedAt) : <span className="muted">—</span>}
-                    </td>
+                    {byGit ? (
+                      <td data-label="깃 변경" className="cell-date" title={p.githubRepo ?? 'GitHub 연결 없음'}>
+                        {p.githubPushedAt ? shortDate(p.githubPushedAt) : <span className="muted">—</span>}
+                      </td>
+                    ) : (
+                      <td data-label="수정일" className="cell-date" title={p.githubPushedAt ? `깃 변경 ${shortDate(p.githubPushedAt)}` : undefined}>
+                        {shortDate(p.updatedAt)}
+                      </td>
+                    )}
                     <td className="cell-actions">
                       <Link to={`/projects/${p.id}/edit`} className="btn btn-tertiary btn-sm" aria-label={`${p.title} 수정`}>
                         수정
@@ -345,4 +375,15 @@ function PublicSwitch({ p, busy, onToggle }: { p: ProjectSummaryDto; busy: boole
       <span className="pswitch-text">{busy ? '저장 중' : on ? '공개' : partial ? '일부' : '비공개'}</span>
     </label>
   );
+}
+
+/** https://www.example.com/path/ → example.com/path (목록용 짧은 주소) */
+function shortUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    const path = u.pathname.replace(/\/+$/, '');
+    return u.hostname.replace(/^www\./, '') + (path && path !== '/' ? path : '');
+  } catch {
+    return url;
+  }
 }
