@@ -56,7 +56,7 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
   useEffect(() => setCount(MOBILE_STEP), [keyword]);
 
   // 화면 크기·태그가 바뀌면 전부 펼친 상태로 다시 측정
-  useEffect(() => {
+  useLayoutEffect(() => {
     const re = () => setFilterMeasured(false);
     re();
     window.addEventListener('resize', re);
