@@ -71,6 +71,8 @@ export interface AssetDto {
   url: string;
   /** 업로드한 이미지면 true */
   uploaded: boolean;
+  /** 워터마크를 넣은 상태 (원본은 따로 보관) */
+  watermarked: boolean;
   width: number | null;
   height: number | null;
   visibility: Visibility;

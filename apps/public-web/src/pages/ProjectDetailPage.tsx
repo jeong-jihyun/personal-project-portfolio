@@ -71,22 +71,29 @@ export function ProjectDetailPage() {
         )}
       </header>
 
+      {/* 사진 겹치기(모자이크): 큰 사진 1장 + 오른쪽 작은 사진 2장, 더 있으면 전체 장수 표시. 누르면 크게 넘겨 보기 */}
       {images.length > 0 && (
-        <section className="gallery" aria-label="스크린샷">
-          <button type="button" className="gallery-main" onClick={() => setView(0)} aria-label={`${images[0]!.title} 크게 보기`}>
-            <img src={images[0]!.url} alt={images[0]!.title} />
-          </button>
-          {images.length > 1 && (
-            <ul className="gallery-thumbs">
-              {images.slice(1).map((img, i) => (
-                <li key={img.url}>
-                  <button type="button" onClick={() => setView(i + 1)} aria-label={`${img.title} 크게 보기`}>
-                    <img src={img.url} alt={img.title} loading="lazy" />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+        <section className={`mosaic mosaic-${Math.min(images.length, 3)}`} aria-label={`스크린샷 ${images.length}장`}>
+          {images.slice(0, 3).map((img, i) => (
+            <button
+              key={img.url}
+              type="button"
+              className={`mosaic-tile${i === 0 ? ' mosaic-main' : ''}`}
+              onClick={() => setView(i)}
+              aria-label={`${img.title} 크게 보기`}
+            >
+              <img src={img.url} alt={img.title} loading={i === 0 ? 'eager' : 'lazy'} />
+              {i === Math.min(images.length, 3) - 1 && images.length > 1 && (
+                <span className="mosaic-count" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+                    <rect x="7" y="3" width="14" height="14" rx="2" />
+                    <path d="M3 7v12a2 2 0 0 0 2 2h12" />
+                  </svg>
+                  {images.length}
+                </span>
+              )}
+            </button>
+          ))}
         </section>
       )}
 

@@ -1702,3 +1702,11 @@ kbd {
   padding: 6px 30px 6px 10px;
   font-size: 13px;
 }
+.shot-wm {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(16, 29, 50, 0.72);
+  color: #fff;
+  font-size: 10px;
+}

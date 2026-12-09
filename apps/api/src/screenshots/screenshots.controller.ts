@@ -9,6 +9,7 @@ import {
   Patch,
   Post,
   Put,
+  Query,
   Res,
   UploadedFile,
   UseGuards,
@@ -88,8 +89,13 @@ export class ScreenshotsController {
 
   /** 자르기용 원본 이미지 내려받기 */
   @Get('screenshots/:assetId/file')
-  async file(@CurrentUser() user: UserDto, @Param('assetId', UuidPipe) assetId: string, @Res() res: Response) {
-    const f = await this.screenshots.readFile(user.id, assetId);
+  async file(
+    @CurrentUser() user: UserDto,
+    @Param('assetId', UuidPipe) assetId: string,
+    @Query('original') original: string | undefined,
+    @Res() res: Response,
+  ) {
+    const f = await this.screenshots.readFile(user.id, assetId, original === '1');
     res.setHeader('Content-Type', f.contentType);
     res.setHeader('Cache-Control', 'no-store');
     res.send(f.body);
@@ -111,6 +117,25 @@ export class ScreenshotsController {
     @UploadedFile() file: Express.Multer.File | undefined,
   ) {
     return this.screenshots.replaceFile(user.id, assetId, file);
+  }
+
+  /** 워터마크 넣기 (multipart/form-data: file = 로고를 합성한 이미지). 원본은 보관 */
+  @Put('screenshots/:assetId/watermark')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['file'], properties: { file: { type: 'string', format: 'binary' } } } })
+  @UseInterceptors(FileInterceptor('file', { storage: multer.memoryStorage(), limits: { fileSize: SCREENSHOT_MAX_BYTES, files: 1, fields: 2 } }))
+  applyWatermark(
+    @CurrentUser() user: UserDto,
+    @Param('assetId', UuidPipe) assetId: string,
+    @UploadedFile() file: Express.Multer.File | undefined,
+  ) {
+    return this.screenshots.applyWatermark(user.id, assetId, file);
+  }
+
+  /** 워터마크 빼기: 보관한 원본으로 되돌림 */
+  @Delete('screenshots/:assetId/watermark')
+  removeWatermark(@CurrentUser() user: UserDto, @Param('assetId', UuidPipe) assetId: string) {
+    return this.screenshots.removeWatermark(user.id, assetId);
   }
 
   @Delete('screenshots/:assetId')

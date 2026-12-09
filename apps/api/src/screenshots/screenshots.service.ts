@@ -146,20 +146,75 @@ export class ScreenshotsService {
         tx,
       );
     });
-    if (current.storageKey) {
-      await this.storage.delete(current.storageKey).catch((e) => this.logger.warn(`파일 삭제 실패(${current.storageKey}): ${e}`));
+    for (const key of [current.storageKey, current.originalStorageKey]) {
+      if (key) await this.storage.delete(key).catch((e) => this.logger.warn(`파일 삭제 실패(${key}): ${e}`));
     }
   }
 
-  /** 자르기용 원본 이미지 (관리자 화면은 외부 저장소 주소를 직접 읽을 수 없어 같은 주소로 내려준다) */
-  async readFile(ownerId: string, assetId: string): Promise<{ body: Buffer; contentType: string }> {
+  /** 워터마크 넣기: 화면에서 로고를 합성한 이미지를 받아 보여 줄 파일로 쓰고, 원본은 따로 보관한다 */
+  async applyWatermark(ownerId: string, assetId: string, file: { buffer: Buffer; size: number } | undefined): Promise<AssetDto> {
     const current = await this.findOwned(ownerId, assetId);
+    if (!file?.buffer?.length) throw badRequest('VALIDATION_ERROR', '이미지 파일이 없습니다.');
+    if (file.size > SCREENSHOT_MAX_BYTES) throw new AppError(413, 'PAYLOAD_TOO_LARGE', '이미지는 4MB 이하만 올릴 수 있습니다.');
+    const image = sniffImage(file.buffer);
+    if (!image) throw badRequest('UNSUPPORTED_IMAGE', 'PNG, JPG, WebP, GIF 이미지만 올릴 수 있습니다.');
+    const stored = await this.storage.put('projects', image.ext, file.buffer, image.contentType);
+    try {
+      const [row] = await this.db
+        .update(assets)
+        .set({
+          url: stored.url,
+          storageKey: stored.key,
+          // 처음 넣을 때만 지금 파일을 원본으로 보관 (다시 넣으면 이전 워터마크 파일만 바뀐다)
+          ...(current.watermarked ? {} : { originalUrl: current.url, originalStorageKey: current.storageKey }),
+          watermarked: true,
+          updatedAt: new Date(),
+        })
+        .where(eq(assets.id, assetId))
+        .returning();
+      if (current.watermarked && current.storageKey) await this.storage.delete(current.storageKey).catch(() => undefined);
+      await this.activity.log({ actorId: ownerId, entityType: 'ASSET', entityId: assetId, action: 'UPDATE', summary: `워터마크 넣기: ${current.title}` });
+      return toAssetDto(row!);
+    } catch (e) {
+      await this.storage.delete(stored.key).catch(() => undefined);
+      throw e;
+    }
+  }
+
+  /** 워터마크 빼기: 보관해 둔 원본으로 되돌리고 워터마크 파일은 지운다 */
+  async removeWatermark(ownerId: string, assetId: string): Promise<AssetDto> {
+    const current = await this.findOwned(ownerId, assetId);
+    if (!current.watermarked || !current.originalUrl) return toAssetDto(current);
+    const [row] = await this.db
+      .update(assets)
+      .set({
+        url: current.originalUrl,
+        storageKey: current.originalStorageKey,
+        originalUrl: null,
+        originalStorageKey: null,
+        watermarked: false,
+        updatedAt: new Date(),
+      })
+      .where(eq(assets.id, assetId))
+      .returning();
+    if (current.storageKey) await this.storage.delete(current.storageKey).catch(() => undefined);
+    await this.activity.log({ actorId: ownerId, entityType: 'ASSET', entityId: assetId, action: 'UPDATE', summary: `워터마크 빼기: ${current.title}` });
+    return toAssetDto(row!);
+  }
+
+  /** 자르기용 원본 이미지 (관리자 화면은 외부 저장소 주소를 직접 읽을 수 없어 같은 주소로 내려준다) */
+  async readFile(ownerId: string, assetId: string, original = false): Promise<{ body: Buffer; contentType: string }> {
+    const current = await this.findOwned(ownerId, assetId);
+    // original=true: 워터마크를 넣은 사진이면 보관해 둔 원본(자르기·워터마크 다시 넣기용)
+    const useOriginal = original && current.watermarked && !!current.originalUrl;
+    const url = useOriginal ? current.originalUrl! : current.url;
+    const key = useOriginal ? current.originalStorageKey : current.storageKey;
     let body: Buffer | null = null;
-    if (/^https?:\/\//.test(current.url)) {
-      const res = await fetch(current.url);
+    if (/^https?:\/\//.test(url)) {
+      const res = await fetch(url);
       if (res.ok) body = Buffer.from(await res.arrayBuffer());
-    } else if (current.storageKey && isLocalStorage(this.storage)) {
-      body = await this.storage.read(current.storageKey);
+    } else if (key && isLocalStorage(this.storage)) {
+      body = await this.storage.read(key);
     }
     if (!body) throw notFound('스크린샷 파일');
     const image = sniffImage(body);
@@ -187,7 +242,17 @@ export class ScreenshotsService {
       const row = await this.db.transaction(async (tx) => {
         const [updated] = await tx
           .update(assets)
-          .set({ url: stored.url, storageKey: stored.key, width: image.width, height: image.height, updatedAt: new Date() })
+          // 자른 사진이 새 원본이 된다 (워터마크가 있었으면 화면에서 다시 넣는다)
+          .set({
+            url: stored.url,
+            storageKey: stored.key,
+            width: image.width,
+            height: image.height,
+            watermarked: false,
+            originalUrl: null,
+            originalStorageKey: null,
+            updatedAt: new Date(),
+          })
           .where(eq(assets.id, assetId))
           .returning();
         await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, current.projectId));
@@ -197,8 +262,8 @@ export class ScreenshotsService {
         );
         return updated!;
       });
-      if (current.storageKey) {
-        await this.storage.delete(current.storageKey).catch((e) => this.logger.warn(`옛 파일 삭제 실패(${current.storageKey}): ${e}`));
+      for (const key of [current.storageKey, current.originalStorageKey]) {
+        if (key) await this.storage.delete(key).catch((e) => this.logger.warn(`옛 파일 삭제 실패(${key}): ${e}`));
       }
       return toAssetDto(row);
     } catch (e) {

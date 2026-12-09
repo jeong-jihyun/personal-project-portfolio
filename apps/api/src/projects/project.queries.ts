@@ -95,6 +95,7 @@ export function toAssetDto(a: AssetRow): AssetDto {
     title: a.title,
     url: a.url,
     uploaded: !!a.storageKey,
+    watermarked: a.watermarked,
     width: a.width,
     height: a.height,
     visibility: a.visibility,

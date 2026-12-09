@@ -214,6 +214,10 @@ export const assets = pgTable(
     url: text('url').notNull(),
     /** 업로드 파일의 저장소 키 (외부 링크 산출물은 null). 삭제 시 파일도 함께 지운다. */
     storageKey: text('storage_key'),
+    /** 워터마크를 넣었을 때 보관하는 원본 (빼면 이 파일로 되돌린다) */
+    originalUrl: text('original_url'),
+    originalStorageKey: text('original_storage_key'),
+    watermarked: boolean('watermarked').notNull().default(false),
     width: integer('width'),
     height: integer('height'),
     visibility: visibilityEnum('visibility').notNull().default('PRIVATE'),

@@ -3,12 +3,14 @@
  * - 데스크톱: 파일 선택, 끌어다 놓기, Ctrl+V 붙여넣기(캡처 화면) / 모바일: 사진 보관함 선택 또는 카메라 촬영
  * - 모바일 붙여넣기: '📋 붙여넣기' 버튼(클립보드 읽기). 브라우저가 막으면 '붙여넣기 칸'을 길게 눌러 붙여넣는다.
  * - 첫 번째 이미지가 대표 이미지(프로젝트 목록 썸네일)
+ * - 워터마크: 사진마다 PORTFOLIO·STUDIO 로고 넣기/빼기 (원본은 서버에 보관)
  * - 자르기(cropper.js): 올리기 전에 한 장씩 자르기 창이 뜨고, 올린 뒤에도 '✂ 자르기'로 다시 자를 수 있다
  */
 import { useEffect, useRef, useState, type ClipboardEvent as ReactClipboardEvent, type DragEvent } from 'react';
 import { SCREENSHOT_MAX_PER_PROJECT, type AssetDto } from '@ppp/shared';
 import { ApiRequestError } from '../api';
 import { ImagePrepareError, prepareImage } from '../image';
+import { addLogoWatermark } from '../watermark';
 import { CropDialog } from './CropDialog';
 import { useToast } from './Toast';
 import { ConfirmDialog, VisibilityBadge } from './ui';
@@ -35,6 +37,22 @@ async function replaceFile(assetId: string, file: File): Promise<AssetDto> {
   const body = await res.json().catch(() => null);
   if (!res.ok) throw new ApiRequestError(res.status, body ?? { code: 'HTTP_ERROR', message: `저장 실패 (${res.status})`, traceId: '-' });
   return body as AssetDto;
+}
+
+async function sendWatermark(assetId: string, file: File): Promise<AssetDto> {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch(`/api/v1/admin/screenshots/${assetId}/watermark`, { method: 'PUT', body: form, credentials: 'same-origin' });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiRequestError(res.status, body ?? { code: 'HTTP_ERROR', message: `워터마크 저장 실패 (${res.status})`, traceId: '-' });
+  return body as AssetDto;
+}
+
+/** 원본(워터마크 없는) 이미지 받기 */
+async function fetchOriginal(assetId: string): Promise<Blob> {
+  const res = await fetch(`/api/v1/admin/screenshots/${assetId}/file?original=1`, { credentials: 'same-origin' });
+  if (!res.ok) throw new Error('이미지를 불러오지 못했습니다.');
+  return res.blob();
 }
 
 /** 자르기 결과 파일 이름: 원래 이름을 살리고 확장자만 png */
@@ -93,12 +111,31 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
   /** 올린 뒤 자르기: 같은 주소로 원본을 받아 창을 연다 */
   const openCropAfter = async (asset: AssetDto) => {
     try {
-      const res = await fetch(`/api/v1/admin/screenshots/${asset.id}/file`, { credentials: 'same-origin' });
-      if (!res.ok) throw new Error();
-      const src = URL.createObjectURL(await res.blob());
+      // 워터마크를 넣은 사진은 원본을 잘라야 로고가 잘리지 않는다 (자른 뒤 다시 넣음)
+      const src = URL.createObjectURL(await fetchOriginal(asset.id));
       setCrop({ mode: 'after', asset, src });
     } catch {
       toast('이미지를 불러오지 못했습니다. 잠시 후 다시 시도하세요.', 'error');
+    }
+  };
+
+  const [wmBusy, setWmBusy] = useState<string | null>(null);
+  const toggleWatermark = async (asset: AssetDto) => {
+    setWmBusy(asset.id);
+    try {
+      if (asset.watermarked) {
+        await json(`/api/v1/admin/screenshots/${asset.id}/watermark`, 'DELETE');
+        toast('워터마크를 뺐습니다. (원본으로 되돌림)');
+      } else {
+        const marked = await addLogoWatermark(await fetchOriginal(asset.id));
+        await sendWatermark(asset.id, await prepareImage(croppedFile(marked, asset.title)));
+        toast('워터마크를 넣었습니다.');
+      }
+      onChanged();
+    } catch (e) {
+      toast(e instanceof ApiRequestError || e instanceof ImagePrepareError || e instanceof Error ? e.message : '바꾸지 못했습니다.', 'error');
+    } finally {
+      setWmBusy(null);
     }
   };
 
@@ -112,7 +149,10 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
     setCropBusy(true);
     try {
       await replaceFile(crop.asset.id, await prepareImage(croppedFile(blob, crop.asset.title)));
-      toast('잘라서 저장했습니다.');
+      if (crop.asset.watermarked) {
+        await sendWatermark(crop.asset.id, await prepareImage(croppedFile(await addLogoWatermark(blob), crop.asset.title)));
+      }
+      toast(crop.asset.watermarked ? '잘라서 저장했습니다. 워터마크도 다시 넣었습니다.' : '잘라서 저장했습니다.');
       closeCropAfter();
       onChanged();
     } catch (e) {
@@ -357,6 +397,7 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
               <button type="button" className="shot-thumb" onClick={() => setViewing(img)} aria-label={`${img.title} 크게 보기`}>
                 <img src={img.url} alt={img.title} loading="lazy" />
                 {i === 0 && <span className="badge badge-featured shot-cover">★ 대표</span>}
+                {img.watermarked && <span className="badge shot-wm">워터마크</span>}
               </button>
               <div className="shot-meta">
                 <span className="shot-title" title={img.title}>
@@ -372,6 +413,9 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
                 )}
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => openCropAfter(img)} disabled={!!crop}>
                   ✂ 자르기
+                </button>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => toggleWatermark(img)} disabled={wmBusy === img.id}>
+                  {wmBusy === img.id ? '처리 중…' : img.watermarked ? '워터마크 빼기' : '워터마크 넣기'}
                 </button>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => toggleVisibility(img)}>
                   {img.visibility === 'PUBLIC' ? '비공개로' : '공개로'}
