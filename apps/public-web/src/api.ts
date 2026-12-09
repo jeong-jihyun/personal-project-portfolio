@@ -67,5 +67,36 @@ export function useIsAdmin(): boolean {
   return admin;
 }
 
+/** 관리 기능(수정 버튼) 켜기/끄기 — 관리자가 화면 아래 스위치로 고르고, 이 브라우저에 기억한다 (기본: 켜짐) */
+const TOOLS_KEY = 'ppp.adminTools';
+const toolsListeners = new Set<(on: boolean) => void>();
+function readTools(): boolean {
+  try {
+    return localStorage.getItem(TOOLS_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+export function setAdminTools(on: boolean) {
+  try {
+    localStorage.setItem(TOOLS_KEY, on ? 'on' : 'off');
+  } catch {
+    /* 저장 못 해도 이번 화면에서는 동작 */
+  }
+  toolsListeners.forEach((f) => f(on));
+}
+/** isAdmin: 관리자 로그인 여부, on: 관리 기능 켜짐, show: 수정 버튼을 보여 줄지 */
+export function useAdminTools(): { isAdmin: boolean; on: boolean; show: boolean; toggle(): void } {
+  const isAdmin = useIsAdmin();
+  const [on, setOn] = useState(readTools);
+  useEffect(() => {
+    toolsListeners.add(setOn);
+    return () => {
+      toolsListeners.delete(setOn);
+    };
+  }, []);
+  return { isAdmin, on, show: isAdmin && on, toggle: () => setAdminTools(!on) };
+}
+
 /** 관리자 프로젝트 상세 화면 주소 (공개 화면 → 관리자 화면) */
 export const adminEditUrl = (slug: string) => `/admin/projects/by-slug/${encodeURIComponent(slug)}`;

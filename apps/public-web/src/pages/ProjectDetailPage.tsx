@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
-import { NotFoundError, adminEditUrl, period, publicApi, useIsAdmin, useLoad } from '../api';
+import { NotFoundError, adminEditUrl, period, publicApi, useAdminTools, useLoad } from '../api';
 import { NotFound } from '../App';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
   const { data: p, error, loading } = useLoad(() => publicApi.project(slug), [slug]);
-  const isAdmin = useIsAdmin();
+  const { show: isAdmin } = useAdminTools();
   const [view, setView] = useState<number | null>(null);
 
   useEffect(() => {

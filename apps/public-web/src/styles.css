@@ -919,3 +919,77 @@ body {
     font-size: 11px;
   }
 }
+
+/* 관리자 전용: 관리 기능(수정 버튼) 켜기/끄기 — PC는 아래쪽 푸터, 폰은 하단 탭 다섯째 칸 */
+.admin-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 5px 12px 5px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+.admin-tools-on {
+  color: var(--color-primary);
+  border-color: var(--color-accent);
+}
+.admin-tools-track {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: #cfd8e5;
+  transition: background 0.18s;
+  flex-shrink: 0;
+}
+.admin-tools-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(16, 29, 50, 0.25);
+  transition: transform 0.18s;
+}
+.admin-tools-on .admin-tools-track {
+  background: var(--color-primary);
+}
+.admin-tools-on .admin-tools-thumb {
+  transform: translateX(14px);
+}
+.pub-footer {
+  align-items: center;
+}
+@media (max-width: 760px) {
+  /* 폰: 푸터 스위치 대신 하단 탭의 다섯째 칸 */
+  .pub-footer .admin-tools {
+    display: none;
+  }
+  .pub-tabbar.pub-tabbar-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .admin-tools.admin-tools-tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    min-height: 58px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+}
+@media (min-width: 761px) {
+  .admin-tools.admin-tools-tab {
+    display: none;
+  }
+}

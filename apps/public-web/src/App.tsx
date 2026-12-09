@@ -1,7 +1,7 @@
 /** Public Web (/portfolio): 로그인 없이 게시된 정보만 열람 (UI 설계서 PUB-01~06) */
 import { useEffect, useRef } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { publicApi, useLoad } from './api';
+import { publicApi, useAdminTools, useLoad } from './api';
 import { CareerPage } from './pages/CareerPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
@@ -58,6 +58,7 @@ function Shell() {
       </main>
       <footer className="pub-footer">
         <span>© {new Date().getFullYear()} {name}</span>
+        <AdminToolsSwitch />
         <span className="muted">Personal Project Portfolio</span>
       </footer>
     </>
@@ -78,9 +79,42 @@ function TabIcon({ d }: { d: string }) {
     </svg>
   );
 }
-function TabBar() {
+/** 관리자 전용: 관리 기능(수정 버튼) 켜기/끄기 스위치. 관리자가 아니면 아무것도 안 보인다. */
+function AdminToolsSwitch({ compact = false }: { compact?: boolean }) {
+  const { isAdmin, on, toggle } = useAdminTools();
+  if (!isAdmin) return null;
   return (
-    <nav className="pub-tabbar" aria-label="하단 메뉴">
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      className={`admin-tools${on ? ' admin-tools-on' : ''}${compact ? ' admin-tools-tab' : ''}`}
+      onClick={toggle}
+      title={on ? '관리 기능 끄기 (수정 버튼 숨김)' : '관리 기능 켜기 (수정 버튼 보이기)'}
+    >
+      {compact ? (
+        <>
+          <span className="admin-tools-track" aria-hidden="true">
+            <span className="admin-tools-thumb" />
+          </span>
+          관리 {on ? '켜짐' : '꺼짐'}
+        </>
+      ) : (
+        <>
+          <span className="admin-tools-track" aria-hidden="true">
+            <span className="admin-tools-thumb" />
+          </span>
+          관리 기능 {on ? '켜짐' : '꺼짐'}
+        </>
+      )}
+    </button>
+  );
+}
+
+function TabBar() {
+  const { isAdmin } = useAdminTools();
+  return (
+    <nav className={`pub-tabbar${isAdmin ? ' pub-tabbar-5' : ''}`} aria-label="하단 메뉴">
       <NavLink to="/" end>
         <TabIcon d={ICON.home} />홈
       </NavLink>
@@ -93,6 +127,7 @@ function TabBar() {
       <Link to={{ pathname: '/', hash: '#contact' }}>
         <TabIcon d={ICON.contact} />연락
       </Link>
+      <AdminToolsSwitch compact />
     </nav>
   );
 }

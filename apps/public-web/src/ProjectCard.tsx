@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import { PROJECT_STATUS_LABEL, type PublicProjectSummaryDto } from '@ppp/shared';
-import { adminEditUrl, period, useIsAdmin } from './api';
+import { adminEditUrl, period, useAdminTools } from './api';
 
 /** 갤러리형 프로젝트 카드. onKeyword 가 있으면 카드 안 태그를 누를 때 같은 화면에서 거른다. */
 export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKeyword?: (k: string) => void }) {
   const when = period(p.startDate, p.endDate);
-  const isAdmin = useIsAdmin();
+  const { show: isAdmin } = useAdminTools();
   return (
     <article className="pcard">
       {isAdmin && (
