@@ -203,6 +203,7 @@ export class PublicService {
       title: r.title,
       summary: r.summary,
       projectUrl: r.projectUrl,
+      apkUrl: r.apkUrl,
       coverImageUrl: cover.get(r.id) ?? null,
       status: r.status,
       isFeatured: r.isFeatured,

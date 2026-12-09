@@ -58,6 +58,11 @@ export function ProjectDetailPage() {
               서비스 바로가기 ↗
             </a>
           )}
+          {p.apkUrl && isWebUrl(p.apkUrl) && (
+            <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-apk" download>
+              ⬇ APK 다운로드
+            </a>
+          )}
           {p.repositories
             .filter((r) => r.isPrimary)
             .map((r) => (

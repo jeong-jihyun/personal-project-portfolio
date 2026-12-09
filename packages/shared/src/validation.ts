@@ -195,6 +195,8 @@ const projectFields = {
   outcome: optionalText(3000),
   /** 서비스·데모 주소 (http/https만) */
   projectUrl: optionalWebUrl,
+  /** 안드로이드 APK 다운로드 주소 (http/https만) */
+  apkUrl: optionalWebUrl,
   /** 직접 입력 키워드. 보내면 프로젝트의 키워드 전체를 이 목록으로 바꾼다. */
   keywords: keywordsSchema.optional(),
   /** (호환용) 기존 기술 ID로 연결. keywords가 있으면 무시된다. */
@@ -218,6 +220,7 @@ export const projectUpdateSchema = z
     role: projectFields.role,
     outcome: projectFields.outcome,
     projectUrl: projectFields.projectUrl,
+    apkUrl: projectFields.apkUrl,
     keywords: projectFields.keywords,
     skillIds: projectFields.skillIds,
   })

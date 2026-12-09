@@ -1322,17 +1322,17 @@ kbd {
   color: var(--color-primary);
 }
 @media (max-width: 1320px) {
-  /* 좁은 PC: 기간 칸 숨김 (프로젝트명 칸 확보) */
-  .ptable col:nth-child(5),
-  .ptable th:nth-child(5),
-  .ptable td:nth-child(5) {
+  /* 좁은 PC: 기간 칸(6번째) 숨김 (프로젝트명 칸 확보) */
+  .ptable col:nth-child(6),
+  .ptable th:nth-child(6),
+  .ptable td:nth-child(6) {
     display: none;
   }
 }
 @media (max-width: 1180px) {
-  .ptable col:nth-child(7),
-  .ptable th:nth-child(7),
-  .ptable td:nth-child(7) {
+  .ptable col:nth-child(8),
+  .ptable th:nth-child(8),
+  .ptable td:nth-child(8) {
     display: none;
   }
 }
@@ -1349,7 +1349,7 @@ kbd {
   .ptable colgroup {
     display: none;
   }
-  .ptable td:nth-child(7) {
+  .ptable td:nth-child(8) {
     display: flex;
   }
   .ptable .num {
@@ -1626,6 +1626,9 @@ kbd {
 }
 .cell-url a:hover {
   text-decoration: underline;
+}
+.cell-apk {
+  white-space: nowrap;
 }
 .cell-url .url-empty {
   font-weight: 500;

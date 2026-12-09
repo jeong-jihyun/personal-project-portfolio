@@ -243,7 +243,8 @@ export function ProjectsPage() {
                 <col />
                 <col style={{ width: 92 }} />
                 <col style={{ width: 116 }} />
-                <col style={{ width: 168 }} />
+                <col style={{ width: 156 }} />
+                <col style={{ width: 72 }} />
                 <col style={{ width: 128 }} />
                 <col style={{ width: 60 }} />
                 <col style={{ width: 92 }} />
@@ -255,6 +256,7 @@ export function ProjectsPage() {
                   <th scope="col">상태</th>
                   <th scope="col">공개 화면</th>
                   <th scope="col">페이지 주소</th>
+                  <th scope="col">APK</th>
                   <th scope="col">기간</th>
                   <th scope="col" className="num">저장소</th>
                   <th scope="col">{byGit ? '깃 변경' : '수정일'}</th>
@@ -308,6 +310,15 @@ export function ProjectsPage() {
                         <Link to={`/projects/${p.id}/edit`} className="muted url-empty" title="프로젝트 URL 입력하기">
                           주소 없음 · 입력
                         </Link>
+                      )}
+                    </td>
+                    <td data-label="APK" className="cell-url cell-apk">
+                      {p.apkUrl ? (
+                        <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" title={p.apkUrl}>
+                          ⬇ APK
+                        </a>
+                      ) : (
+                        <span className="muted">-</span>
                       )}
                     </td>
                     <td data-label="기간" className="cell-period">

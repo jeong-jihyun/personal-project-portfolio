@@ -105,6 +105,8 @@ export const projects = pgTable(
     outcome: text('outcome'),
     /** 서비스·데모 주소 (선택) */
     projectUrl: text('project_url'),
+    /** 안드로이드 APK 다운로드 주소 (선택) */
+    apkUrl: text('apk_url'),
     sortOrder: integer('sort_order').notNull().default(0),
     /** 연결된 GitHub 저장소 (owner/repo). 있으면 제목·소개·주소·시작일은 GitHub 값으로 동기화되고 화면에서 고칠 수 없다. */
     githubRepo: text('github_repo'),

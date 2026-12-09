@@ -162,6 +162,16 @@ export function ProjectDetailPage() {
                   '-'
                 )}
               </dd>
+              <dt>APK 다운로드</dt>
+              <dd>
+                {p.apkUrl ? (
+                  <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" className="break">
+                    {p.apkUrl} ⬇
+                  </a>
+                ) : (
+                  '-'
+                )}
+              </dd>
               <dt>키워드</dt>
               <dd>{p.skills.length ? p.skills.map((s) => <span key={s.id} className="tag">#{s.name}</span>) : '-'}</dd>
             </dl>

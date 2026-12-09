@@ -18,6 +18,7 @@ import { ErrorState, Field } from '../components/ui';
 interface FormState {
   title: string;
   projectUrl: string;
+  apkUrl: string;
   summary: string;
   problem: string;
   description: string;
@@ -33,6 +34,7 @@ interface FormState {
 const EMPTY: FormState = {
   title: '',
   projectUrl: '',
+  apkUrl: '',
   summary: '',
   problem: '',
   description: '',
@@ -49,6 +51,7 @@ function fromDetail(p: ProjectDetailDto): FormState {
   return {
     title: p.title,
     projectUrl: p.projectUrl ?? '',
+    apkUrl: p.apkUrl ?? '',
     summary: p.summary ?? '',
     problem: p.problem ?? '',
     description: p.description ?? '',
@@ -160,6 +163,9 @@ export function ProjectFormPage() {
           </Field>
           <Field id="f-projectUrl" label="프로젝트 URL" help={gh ? '서비스·데모 주소. 저장하면 GitHub 저장소의 Website에도 같이 저장됩니다.' : '서비스·데모 주소 (선택). 공개 화면에서 바로가기 링크로 보입니다.'} error={errors.projectUrl}>
             {(a) => text('projectUrl', a, { type: 'url', inputMode: 'url', maxLength: 2048, placeholder: 'https://my-service.com', spellCheck: false })}
+          </Field>
+          <Field id="f-apkUrl" label="APK 다운로드 주소" help="안드로이드 앱 설치 파일(.apk) 주소 (선택). 공개 화면의 카드와 상세에 다운로드 버튼으로 보입니다." error={errors.apkUrl}>
+            {(a) => text('apkUrl', a, { type: 'url', inputMode: 'url', maxLength: 2048, placeholder: 'https://github.com/…/releases/download/v1.0/app.apk', spellCheck: false })}
           </Field>
           <Field id="f-summary" label="요약" help={gh ? 'GitHub 저장소의 About(설명) 값입니다.' : '목적·문제·결과를 한두 문장으로 (300자)'} error={errors.summary}>
             {(a) => area('summary', a, 2)}

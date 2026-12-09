@@ -87,6 +87,8 @@ export interface ProjectSummaryDto {
   summary: string | null;
   /** 서비스·데모 주소 */
   projectUrl: string | null;
+  /** 안드로이드 APK 다운로드 주소 */
+  apkUrl: string | null;
   /** 대표 스크린샷 (첫 번째 이미지) */
   coverImageUrl: string | null;
   status: ProjectStatus;
@@ -202,6 +204,8 @@ export interface PublicProjectSummaryDto {
   title: string;
   summary: string | null;
   projectUrl: string | null;
+  /** 안드로이드 APK 다운로드 주소 */
+  apkUrl: string | null;
   coverImageUrl: string | null;
   status: ProjectStatus;
   isFeatured: boolean;
