@@ -2,7 +2,7 @@
  * 프로젝트 영역: 위에는 태그(키워드) 목록, 아래에는 갤러리형 카드 (PC 3열 · 모바일 2열)
  * 나눠 보기: PC는 번호 페이지(9개씩), 모바일은 아래로 스크롤하면 8개씩 자동으로 더 보여 준다.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { PublicProjectSummaryDto } from '@ppp/shared';
 import { ProjectCard } from './ProjectCard';
@@ -55,39 +55,31 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
   // 태그를 바꾸면 모바일 목록도 처음 개수로
   useEffect(() => setCount(MOBILE_STEP), [keyword]);
 
-  // 2줄에 들어가는 태그 개수 계산 (PC 전용, 모바일은 가로 스크롤이므로 무제한)
+  // 화면 크기·태그가 바뀌면 전부 펼친 상태로 다시 측정
   useEffect(() => {
-    // 펼친 상태에서는 측정 불필요 (모두 표시)
-    if (isMobile || filterExpanded) return;
+    const re = () => setFilterMeasured(false);
+    re();
+    window.addEventListener('resize', re);
+    return () => window.removeEventListener('resize', re);
+  }, [keywords, isMobile]);
+
+  // 2줄에 들어가는 태그 개수 계산 (PC·모바일 공통, 더보기 버튼 자리 1칸 확보)
+  useLayoutEffect(() => {
+    if (filterMeasured || filterExpanded) return;
     const container = filterRef.current;
-    if (!container || keywords.length === 0) { setVisibleKwCount(null); return; }
-
-    // 모든 [data-kw] 버튼이 DOM에 있는 상태에서 offsetTop 측정
-    const buttons = Array.from(container.querySelectorAll<HTMLElement>('[data-kw]'));
-    if (buttons.length === 0) { setVisibleKwCount(null); return; }
-
+    const buttons = container ? Array.from(container.querySelectorAll<HTMLElement>('[data-kw]')) : [];
     const rows: number[] = [];
-    buttons.forEach((btn) => {
-      const top = btn.offsetTop;
-      if (!rows.includes(top)) rows.push(top);
-    });
-
+    buttons.forEach((btn) => { if (!rows.includes(btn.offsetTop)) rows.push(btn.offsetTop); });
     if (rows.length <= FILTER_ROW_LIMIT) {
-      setVisibleKwCount(null); // 2줄 이내면 전부 표시
-      setFilterMeasured(true);
-      return;
+      setVisibleKwCount(null);
+    } else {
+      const cutoffTop = rows[FILTER_ROW_LIMIT - 1];
+      let n = 0;
+      for (const btn of buttons) { if (btn.offsetTop > cutoffTop) break; n++; }
+      setVisibleKwCount(Math.max(1, n - 1));
     }
-
-    // FILTER_ROW_LIMIT번째 row의 top 값
-    const cutoffTop = rows[FILTER_ROW_LIMIT - 1];
-    let kwCount = 0;
-    for (const btn of buttons) {
-      if (btn.offsetTop > cutoffTop) break;
-      kwCount++;
-    }
-    setVisibleKwCount(kwCount);
     setFilterMeasured(true);
-  }, [keywords, isMobile, filterExpanded]);
+  }, [filterMeasured, filterExpanded, keywords]);
 
   // 모바일: 목록 끝이 화면에 가까워지면 다음 묶음을 붙인다
   useEffect(() => {
@@ -133,7 +125,7 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
             const on = k.toLowerCase() === keyword.toLowerCase();
             // 접힌 상태에서 2줄 초과분 숨김 (on인 태그는 항상 표시)
             // 측정 완료 후, 접힌 상태, 2줄 초과, 현재 선택된 태그가 아닐 때만 숨김
-            const hidden = filterMeasured && !isMobile && !filterExpanded && visibleKwCount !== null && idx >= visibleKwCount && !on;
+            const hidden = filterMeasured && !filterExpanded && visibleKwCount !== null && idx >= visibleKwCount && !on;
             return (
               <button
                 key={k}
@@ -149,7 +141,7 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
             );
           })}
           {/* PC에서 2줄 초과 태그가 있으면 더보기/접기 버튼 */}
-          {!isMobile && visibleKwCount !== null && (
+          {filterMeasured && visibleKwCount !== null && (
             <button
               type="button"
               className="kw kw-toggle"
