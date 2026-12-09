@@ -2,7 +2,7 @@
  * 프로젝트 영역: 위에는 태그(키워드) 목록, 아래에는 갤러리형 카드 (PC 3열 · 모바일 2열)
  * 나눠 보기: PC는 번호 페이지(9개씩), 모바일은 아래로 스크롤하면 8개씩 자동으로 더 보여 준다.
  */
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import type { PublicProjectSummaryDto } from '@ppp/shared';
 import { ProjectCard } from './ProjectCard';
@@ -22,7 +22,7 @@ function useIsMobile(): boolean {
   return mobile;
 }
 
-const FILTER_ROW_LIMIT = 2; // 태그 필터 최대 줄 수
+const MAX_KEYWORDS = 9; // 태그 필터에 보여 줄 최대 개수 (입력 횟수 많은 순)
 
 export function ProjectGallery({ projects, loading, error }: { projects: PublicProjectSummaryDto[]; loading: boolean; error: unknown }) {
   const [params, setParams] = useSearchParams();
@@ -30,17 +30,19 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
   const isMobile = useIsMobile();
   const topRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLDivElement>(null);
-  const filterRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(MOBILE_STEP);
-  const [filterExpanded, setFilterExpanded] = useState(false);
-  const [visibleKwCount, setVisibleKwCount] = useState<number | null>(null);
-  const [filterMeasured, setFilterMeasured] = useState(false);
 
   const keywords = useMemo(() => {
     const count = new Map<string, number>();
     for (const p of projects) for (const s of p.skills) count.set(s, (count.get(s) ?? 0) + 1);
     return [...count.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }, [projects]);
+
+  const topKeywords = useMemo(() => {
+    const top = keywords.slice(0, MAX_KEYWORDS);
+    const sel = keywords.find(([k]) => k.toLowerCase() === keyword.toLowerCase());
+    return sel && !top.includes(sel) ? [...top, sel] : top;
+  }, [keywords, keyword]);
 
   // 대표 프로젝트를 앞에 두고, 나머지는 받은 순서(노출 순서) 그대로
   const shown = useMemo(() => {
@@ -54,32 +56,6 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
 
   // 태그를 바꾸면 모바일 목록도 처음 개수로
   useEffect(() => setCount(MOBILE_STEP), [keyword]);
-
-  // 화면 크기·태그가 바뀌면 전부 펼친 상태로 다시 측정
-  useLayoutEffect(() => {
-    const re = () => setFilterMeasured(false);
-    re();
-    window.addEventListener('resize', re);
-    return () => window.removeEventListener('resize', re);
-  }, [keywords, isMobile]);
-
-  // 2줄에 들어가는 태그 개수 계산 (PC·모바일 공통, 더보기 버튼 자리 1칸 확보)
-  useLayoutEffect(() => {
-    if (filterMeasured || filterExpanded) return;
-    const container = filterRef.current;
-    const buttons = container ? Array.from(container.querySelectorAll<HTMLElement>('[data-kw]')) : [];
-    const rows: number[] = [];
-    buttons.forEach((btn) => { if (!rows.includes(btn.offsetTop)) rows.push(btn.offsetTop); });
-    if (rows.length <= FILTER_ROW_LIMIT) {
-      setVisibleKwCount(null);
-    } else {
-      const cutoffTop = rows[FILTER_ROW_LIMIT - 1];
-      let n = 0;
-      for (const btn of buttons) { if (btn.offsetTop > cutoffTop) break; n++; }
-      setVisibleKwCount(Math.max(1, n - 1));
-    }
-    setFilterMeasured(true);
-  }, [filterMeasured, filterExpanded, keywords]);
 
   // 모바일: 목록 끝이 화면에 가까워지면 다음 묶음을 붙인다
   useEffect(() => {
@@ -113,7 +89,6 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
       <div ref={topRef} className="gallery-top" />
       {keywords.length > 0 && (
         <div
-          ref={filterRef}
           className="filter"
           role="group"
           aria-label="키워드로 거르기"
@@ -121,36 +96,14 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
           <button type="button" className={`kw${!keyword ? ' kw-on' : ''}`} aria-pressed={!keyword} onClick={() => select('')}>
             전체 <span className="kw-count">{projects.length}</span>
           </button>
-          {keywords.map(([k, n], idx) => {
+          {topKeywords.map(([k, n]) => {
             const on = k.toLowerCase() === keyword.toLowerCase();
-            // 접힌 상태에서 2줄 초과분 숨김 (on인 태그는 항상 표시)
-            // 측정 완료 후, 접힌 상태, 2줄 초과, 현재 선택된 태그가 아닐 때만 숨김
-            const hidden = filterMeasured && !filterExpanded && visibleKwCount !== null && idx >= visibleKwCount && !on;
             return (
-              <button
-                key={k}
-                data-kw={k}
-                type="button"
-                className={`kw${on ? ' kw-on' : ''}`}
-                aria-pressed={on}
-                onClick={() => select(on ? '' : k)}
-                style={hidden ? { display: 'none' } : undefined}
-              >
+              <button key={k} type="button" className={`kw${on ? ' kw-on' : ''}`} aria-pressed={on} onClick={() => select(on ? '' : k)}>
                 #{k} <span className="kw-count">{n}</span>
               </button>
             );
           })}
-          {/* PC에서 2줄 초과 태그가 있으면 더보기/접기 버튼 */}
-          {filterMeasured && visibleKwCount !== null && (
-            <button
-              type="button"
-              className="kw kw-toggle"
-              onClick={() => setFilterExpanded((v) => !v)}
-              aria-expanded={filterExpanded}
-            >
-              {filterExpanded ? '접기 ▲' : `+${keywords.length - visibleKwCount} 더보기 ▼`}
-            </button>
-          )}
         </div>
       )}
 
