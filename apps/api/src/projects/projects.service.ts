@@ -160,6 +160,15 @@ export class ProjectsService {
     return toProjectDetail(this.db, row);
   }
 
+  async idBySlug(ownerId: string, slug: string): Promise<string> {
+    const [row] = await this.db
+      .select({ id: projects.id })
+      .from(projects)
+      .where(and(eq(projects.ownerId, ownerId), eq(projects.slug, slug.slice(0, 200))));
+    if (!row) throw notFound('프로젝트');
+    return row.id;
+  }
+
   /** F-006 게시 설정: 게시/비게시, 공개 여부, 대표 프로젝트 */
   async setPublication(ownerId: string, id: string, input: PublicationInput): Promise<ProjectDetailDto> {
     const current = await this.findOwned(ownerId, id);

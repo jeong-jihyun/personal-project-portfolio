@@ -2,12 +2,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
-import { NotFoundError, period, publicApi, useLoad } from '../api';
+import { NotFoundError, adminEditUrl, period, publicApi, useIsAdmin, useLoad } from '../api';
 import { NotFound } from '../App';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
   const { data: p, error, loading } = useLoad(() => publicApi.project(slug), [slug]);
+  const isAdmin = useIsAdmin();
   const [view, setView] = useState<number | null>(null);
 
   useEffect(() => {
@@ -47,6 +48,11 @@ export function ProjectDetailPage() {
         <h1 className="page-title">{p.title}</h1>
         {p.summary && <p className="hero-lead">{p.summary}</p>}
         <div className="detail-actions">
+          {isAdmin && (
+            <a href={adminEditUrl(slug)} className="btn btn-secondary admin-edit" title="관리자 화면에서 이 프로젝트 수정">
+              ✎ 수정
+            </a>
+          )}
           {p.projectUrl && isWebUrl(p.projectUrl) && (
             <a href={p.projectUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               서비스 바로가기 ↗

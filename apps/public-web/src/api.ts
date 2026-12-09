@@ -48,3 +48,24 @@ export function period(start: string | null, end: string | null): string {
   if (!start && !end) return '';
   return `${start ? f(start) : ''} — ${end ? f(end) : '진행 중'}`;
 }
+
+/** 관리자로 로그인한 상태인지 (한 번만 묻고 기억). 로그인 쿠키는 /api 경로라 공개 화면에서도 확인할 수 있다. */
+let adminCheck: Promise<boolean> | null = null;
+export function useIsAdmin(): boolean {
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    adminCheck ??= fetch('/api/v1/auth/session/status', { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.json() : { loggedIn: false }))
+      .then((d: { loggedIn?: boolean }) => !!d.loggedIn)
+      .catch(() => false);
+    let alive = true;
+    void adminCheck.then((v) => alive && setAdmin(v));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return admin;
+}
+
+/** 관리자 수정 화면 주소 (공개 화면 → 관리자 화면) */
+export const adminEditUrl = (slug: string) => `/admin/projects/by-slug/${encodeURIComponent(slug)}/edit`;

@@ -35,6 +35,12 @@ export class ProjectsController {
     return this.projects.create(user.id, body);
   }
 
+  /** 공개 화면 주소(slug)로 프로젝트 id 찾기 — 공개 화면의 '수정' 버튼이 관리자 수정 화면으로 갈 때 */
+  @Get('by-slug/:slug')
+  async bySlug(@CurrentUser() user: UserDto, @Param('slug') slug: string): Promise<{ id: string }> {
+    return { id: await this.projects.idBySlug(user.id, slug) };
+  }
+
   @Get(':projectId')
   get(@CurrentUser() user: UserDto, @Param('projectId', UuidPipe) id: string) {
     return this.projects.get(user.id, id);

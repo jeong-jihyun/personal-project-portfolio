@@ -37,6 +37,13 @@ export class AuthController {
     return { user, expiresAt: expiresAt.toISOString() };
   }
 
+  /** 로그인 여부만 (공개 화면에서 관리자에게 '수정' 버튼을 보여 줄 때). 로그인 안 했어도 200 */
+  @Get('status')
+  async status(@Req() req: Request): Promise<{ loggedIn: boolean }> {
+    const user = await this.auth.userForToken(req.cookies?.[SESSION_COOKIE]);
+    return { loggedIn: !!user };
+  }
+
   /** 현재 로그인 사용자 */
   @Get()
   @UseGuards(AuthGuard)
