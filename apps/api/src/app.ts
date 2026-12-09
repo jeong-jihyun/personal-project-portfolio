@@ -37,6 +37,18 @@ export async function createApp({ config, database, logger = true }: CreateAppOp
   // 관리자·로그인 응답은 브라우저·CDN에 저장하지 않는다 (저장 직후 새로고침에 옛 값이 보이지 않게)
   app.use((req: Request, res: Response, next: NextFunction) => {
     if (req.path.startsWith(`/${API_PREFIX}/admin`) || req.path.startsWith(`/${API_PREFIX}/auth`)) res.setHeader('Cache-Control', 'no-store');
+    // 관리자가 무언가 바꾸면 '데이터 버전' 쿠키를 갱신한다. 같은 브라우저의 공개 화면은 이 값을 붙여 조회하므로
+    // CDN에 남은 옛 응답 대신 바로 새 내용을 받는다 (다른 방문자는 최대 약 1~2분 뒤 반영).
+    if (req.method !== 'GET' && req.path.startsWith(`/${API_PREFIX}/admin`)) {
+      const orig = res.writeHead.bind(res);
+      res.writeHead = ((...args: Parameters<typeof res.writeHead>) => {
+        const code = typeof args[0] === 'number' ? args[0] : res.statusCode;
+        if (code < 400 && !res.headersSent) {
+          res.append('Set-Cookie', `ppp_v=${Date.now().toString(36)}; Path=/; Max-Age=1800; SameSite=Lax${config.production ? '; Secure' : ''}`);
+        }
+        return orig(...args);
+      }) as typeof res.writeHead;
+    }
     next();
   });
   app.use(originCheckMiddleware(config.allowedOrigins));

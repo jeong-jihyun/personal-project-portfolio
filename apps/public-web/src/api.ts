@@ -9,8 +9,16 @@ import type {
 
 export class NotFoundError extends Error {}
 
+/** 관리자가 방금 고친 내용이 있으면(ppp_v 쿠키) 그 값을 붙여 CDN의 옛 응답을 건너뛴다. */
+function dataVersion(): string | null {
+  const m = typeof document === 'undefined' ? null : document.cookie.match(/(?:^|;\s*)ppp_v=([a-z0-9]+)/);
+  return m ? m[1] : null;
+}
+
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`/api/v1/public${path}`);
+  const v = dataVersion();
+  const url = `/api/v1/public${path}${v ? `${path.includes('?') ? '&' : '?'}v=${v}` : ''}`;
+  const res = await fetch(url);
   if (res.status === 404) throw new NotFoundError();
   if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
   return res.json() as Promise<T>;

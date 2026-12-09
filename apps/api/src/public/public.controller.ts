@@ -2,8 +2,11 @@ import { Controller, Get, Header, Inject, Param, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { PublicService } from './public.service.js';
 
-/** 로그인 없이 열람하는 공개 API. CDN에서 1분 캐시, 이후 5분간 이전 응답을 보여 주며 갱신한다. */
-const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=300';
+/**
+ * 로그인 없이 열람하는 공개 API. CDN에서 1분 캐시하고, 만료 뒤 1분 동안만 옛 응답을 한 번 보여 주며 갱신한다.
+ * (예전 5분은 수정 후 '새로고침해야 반영'되는 문제를 만들었다. 관리자 본인 브라우저는 ppp_v 쿠키로 캐시를 건너뛴다.)
+ */
+const CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=60';
 
 @ApiTags('public')
 @Controller('public')
