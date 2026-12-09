@@ -29,6 +29,9 @@ importers:
       '@ppp/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      cropperjs:
+        specifier: ^1.6.2
+        version: 1.7.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -1823,6 +1826,10 @@ packages:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
+    dev: false
+
+  /cropperjs@1.7.0:
+    resolution: {integrity: sha512-AkGnZxr7xAJBa63ObXq5ZKLkh9c8wisC+Ym8VzIDn3KZ+6qRTbBnOl2w2dFOTMzLP5IcfOpEK9PICDywNXhncg==}
     dev: false
 
   /cross-env@7.0.3:

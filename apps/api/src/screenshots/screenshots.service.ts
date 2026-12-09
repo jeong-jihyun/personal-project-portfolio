@@ -14,7 +14,7 @@ import type { Database } from '../db/database.js';
 import { assets, projects } from '../db/schema.js';
 import { toAssetDto } from '../projects/project.queries.js';
 import { ProjectsService } from '../projects/projects.service.js';
-import type { FileStorage } from '../storage/file-storage.js';
+import { isLocalStorage, type FileStorage } from '../storage/file-storage.js';
 import { sniffImage } from '../storage/image-sniff.js';
 import { FILE_STORAGE } from '../storage/storage.module.js';
 
@@ -148,6 +148,62 @@ export class ScreenshotsService {
     });
     if (current.storageKey) {
       await this.storage.delete(current.storageKey).catch((e) => this.logger.warn(`파일 삭제 실패(${current.storageKey}): ${e}`));
+    }
+  }
+
+  /** 자르기용 원본 이미지 (관리자 화면은 외부 저장소 주소를 직접 읽을 수 없어 같은 주소로 내려준다) */
+  async readFile(ownerId: string, assetId: string): Promise<{ body: Buffer; contentType: string }> {
+    const current = await this.findOwned(ownerId, assetId);
+    let body: Buffer | null = null;
+    if (/^https?:\/\//.test(current.url)) {
+      const res = await fetch(current.url);
+      if (res.ok) body = Buffer.from(await res.arrayBuffer());
+    } else if (current.storageKey && isLocalStorage(this.storage)) {
+      body = await this.storage.read(current.storageKey);
+    }
+    if (!body) throw notFound('스크린샷 파일');
+    const image = sniffImage(body);
+    return { body, contentType: image?.contentType ?? 'application/octet-stream' };
+  }
+
+  /** 자른 이미지로 바꿔 끼우기: 제목·순서·공개 여부는 그대로, 파일만 교체하고 옛 파일은 지운다 */
+  async replaceFile(ownerId: string, assetId: string, file: { buffer: Buffer; size: number } | undefined): Promise<AssetDto> {
+    const current = await this.findOwned(ownerId, assetId);
+    if (!file?.buffer?.length) throw badRequest('VALIDATION_ERROR', '이미지 파일을 선택하세요.', [{ path: 'file', message: '파일이 없습니다.' }]);
+    if (file.size > SCREENSHOT_MAX_BYTES) throw new AppError(413, 'PAYLOAD_TOO_LARGE', '이미지는 4MB 이하만 올릴 수 있습니다.');
+    const image = sniffImage(file.buffer);
+    if (!image) throw badRequest('UNSUPPORTED_IMAGE', 'PNG, JPG, WebP, GIF 이미지만 올릴 수 있습니다.');
+
+    let stored;
+    try {
+      stored = await this.storage.put('projects', image.ext, file.buffer, image.contentType);
+    } catch (e) {
+      if ((e as Error).message === 'STORAGE_NOT_CONFIGURED') {
+        throw new AppError(503, 'STORAGE_NOT_CONFIGURED', '이미지 저장소가 아직 연결되지 않았습니다. 관리자에게 문의하세요.');
+      }
+      throw e;
+    }
+    try {
+      const row = await this.db.transaction(async (tx) => {
+        const [updated] = await tx
+          .update(assets)
+          .set({ url: stored.url, storageKey: stored.key, width: image.width, height: image.height, updatedAt: new Date() })
+          .where(eq(assets.id, assetId))
+          .returning();
+        await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, current.projectId));
+        await this.activity.log(
+          { actorId: ownerId, entityType: 'ASSET', entityId: assetId, action: 'UPDATE', summary: `스크린샷 자르기: ${current.title}` },
+          tx,
+        );
+        return updated!;
+      });
+      if (current.storageKey) {
+        await this.storage.delete(current.storageKey).catch((e) => this.logger.warn(`옛 파일 삭제 실패(${current.storageKey}): ${e}`));
+      }
+      return toAssetDto(row);
+    } catch (e) {
+      await this.storage.delete(stored.key).catch(() => undefined);
+      throw e;
     }
   }
 

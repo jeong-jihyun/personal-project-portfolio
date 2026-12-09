@@ -1631,3 +1631,74 @@ kbd {
   font-weight: 500;
   color: var(--color-muted);
 }
+
+/* 사진 자르기 대화상자 */
+.crop-backdrop {
+  z-index: 90;
+  /* 배경 칸 폭을 화면 폭으로 고정: 안의 사진 원본 크기를 따라 대화상자가 넓어지지 않게 */
+  grid-template-columns: minmax(0, 1fr);
+}
+.crop-dialog {
+  width: min(920px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.crop-dialog .dialog-head {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.crop-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.crop-stage {
+  /* 높이를 고정해야 cropper가 처음 잰 크기와 실제 크기가 같다 (flex로 늘었다 줄었다 하면 사진이 칸 밖으로 넘침) */
+  flex: none;
+  width: 100%;
+  height: min(56vh, 540px);
+  /* 안의 사진 원본 크기가 대화상자 폭을 늘리지 못하게 */
+  contain: size;
+  min-width: 0;
+  background: #1e2533;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+.crop-stage img {
+  display: block;
+  max-width: 100%;
+}
+.crop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.crop-size {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.crop-help {
+  margin: 6px 0 0;
+}
+.crop-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  .crop-stage {
+    height: 44vh;
+  }
+  .crop-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+.crop-ratio {
+  width: auto;
+  min-height: 36px;
+  padding: 6px 30px 6px 10px;
+  font-size: 13px;
+}

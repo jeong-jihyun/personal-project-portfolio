@@ -2,11 +2,14 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   HttpCode,
   Inject,
   Param,
   Patch,
   Post,
+  Put,
+  Res,
   UploadedFile,
   UseGuards,
   UseInterceptors,
@@ -20,6 +23,7 @@ import {
   screenshotUpdateSchema,
   type UserDto,
 } from '@ppp/shared';
+import type { Response } from 'express';
 import type { z } from 'zod';
 import { AuthGuard } from '../auth/auth.guard.js';
 import { CurrentUser } from '../common/http.js';
@@ -80,6 +84,33 @@ export class ScreenshotsController {
     @Body(new ZodPipe(screenshotUpdateSchema)) body: z.output<typeof screenshotUpdateSchema>,
   ) {
     return this.screenshots.update(user.id, assetId, body);
+  }
+
+  /** 자르기용 원본 이미지 내려받기 */
+  @Get('screenshots/:assetId/file')
+  async file(@CurrentUser() user: UserDto, @Param('assetId', UuidPipe) assetId: string, @Res() res: Response) {
+    const f = await this.screenshots.readFile(user.id, assetId);
+    res.setHeader('Content-Type', f.contentType);
+    res.setHeader('Cache-Control', 'no-store');
+    res.send(f.body);
+  }
+
+  /** 자른 이미지로 교체 (multipart/form-data: file) — 제목·순서·공개 여부 유지 */
+  @Put('screenshots/:assetId/file')
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['file'], properties: { file: { type: 'string', format: 'binary' } } } })
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: multer.memoryStorage(),
+      limits: { fileSize: SCREENSHOT_MAX_BYTES, files: 1, fields: 2 },
+    }),
+  )
+  replaceFile(
+    @CurrentUser() user: UserDto,
+    @Param('assetId', UuidPipe) assetId: string,
+    @UploadedFile() file: Express.Multer.File | undefined,
+  ) {
+    return this.screenshots.replaceFile(user.id, assetId, file);
   }
 
   @Delete('screenshots/:assetId')

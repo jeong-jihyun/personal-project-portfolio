@@ -3,11 +3,13 @@
  * - 데스크톱: 파일 선택, 끌어다 놓기, Ctrl+V 붙여넣기(캡처 화면) / 모바일: 사진 보관함 선택 또는 카메라 촬영
  * - 모바일 붙여넣기: '📋 붙여넣기' 버튼(클립보드 읽기). 브라우저가 막으면 '붙여넣기 칸'을 길게 눌러 붙여넣는다.
  * - 첫 번째 이미지가 대표 이미지(프로젝트 목록 썸네일)
+ * - 자르기(cropper.js): 올리기 전에 한 장씩 자르기 창이 뜨고, 올린 뒤에도 '✂ 자르기'로 다시 자를 수 있다
  */
 import { useEffect, useRef, useState, type ClipboardEvent as ReactClipboardEvent, type DragEvent } from 'react';
 import { SCREENSHOT_MAX_PER_PROJECT, type AssetDto } from '@ppp/shared';
 import { ApiRequestError } from '../api';
 import { ImagePrepareError, prepareImage } from '../image';
+import { CropDialog } from './CropDialog';
 import { useToast } from './Toast';
 import { ConfirmDialog, VisibilityBadge } from './ui';
 
@@ -25,6 +27,22 @@ async function uploadFile(projectId: string, file: File): Promise<AssetDto> {
   }
   return body as AssetDto;
 }
+
+async function replaceFile(assetId: string, file: File): Promise<AssetDto> {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch(`/api/v1/admin/screenshots/${assetId}/file`, { method: 'PUT', body: form, credentials: 'same-origin' });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiRequestError(res.status, body ?? { code: 'HTTP_ERROR', message: `저장 실패 (${res.status})`, traceId: '-' });
+  return body as AssetDto;
+}
+
+/** 자르기 결과 파일 이름: 원래 이름을 살리고 확장자만 png */
+const croppedFile = (blob: Blob, name: string) => new File([blob], `${name.replace(/\.[^.]+$/, '') || '스크린샷'}.png`, { type: blob.type || 'image/png' });
+
+type CropRequest =
+  | { mode: 'before'; file: File; src: string; progress: string; resolve(f: File | null): void }
+  | { mode: 'after'; asset: AssetDto; src: string };
 
 async function json<T>(url: string, method: string, data?: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -50,6 +68,59 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
   const cameraRef = useRef<HTMLInputElement>(null);
   const pasteBoxRef = useRef<HTMLDivElement>(null);
   const [pasteBox, setPasteBox] = useState(false);
+  const [crop, setCrop] = useState<CropRequest | null>(null);
+  const [cropBusy, setCropBusy] = useState(false);
+
+  /** 올리기 전 자르기: 한 장씩 창을 띄우고, 사용자가 고른 결과(자른 파일·원본·빼기=null)를 돌려준다 */
+  const askCrop = (file: File, progress: string) =>
+    new Promise<File | null>((resolve) => {
+      // 움직이는 GIF는 자르면 애니메이션이 사라지므로 묻지 않고 그대로
+      if (file.type === 'image/gif') return resolve(file);
+      const src = URL.createObjectURL(file);
+      setCrop({
+        mode: 'before',
+        file,
+        src,
+        progress,
+        resolve: (f) => {
+          URL.revokeObjectURL(src);
+          setCrop(null);
+          resolve(f);
+        },
+      });
+    });
+
+  /** 올린 뒤 자르기: 같은 주소로 원본을 받아 창을 연다 */
+  const openCropAfter = async (asset: AssetDto) => {
+    try {
+      const res = await fetch(`/api/v1/admin/screenshots/${asset.id}/file`, { credentials: 'same-origin' });
+      if (!res.ok) throw new Error();
+      const src = URL.createObjectURL(await res.blob());
+      setCrop({ mode: 'after', asset, src });
+    } catch {
+      toast('이미지를 불러오지 못했습니다. 잠시 후 다시 시도하세요.', 'error');
+    }
+  };
+
+  const closeCropAfter = () => {
+    if (crop?.mode === 'after') URL.revokeObjectURL(crop.src);
+    setCrop(null);
+  };
+
+  const applyCropAfter = async (blob: Blob) => {
+    if (crop?.mode !== 'after') return;
+    setCropBusy(true);
+    try {
+      await replaceFile(crop.asset.id, await prepareImage(croppedFile(blob, crop.asset.title)));
+      toast('잘라서 저장했습니다.');
+      closeCropAfter();
+      onChanged();
+    } catch (e) {
+      toast(e instanceof ApiRequestError || e instanceof ImagePrepareError ? e.message : '저장하지 못했습니다.', 'error');
+    } finally {
+      setCropBusy(false);
+    }
+  };
   const remaining = SCREENSHOT_MAX_PER_PROJECT - images.length;
 
   const handleFiles = async (list: FileList | File[] | null) => {
@@ -60,6 +131,15 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
       files.splice(remaining);
       if (files.length === 0) return;
     }
+    // 올리기 전에 한 장씩 자르기 (자르기·원본 그대로·빼기)
+    const picked: File[] = [];
+    for (const [i, f] of files.entries()) {
+      const r = await askCrop(f, files.length > 1 ? `${i + 1} / ${files.length}` : '');
+      if (r) picked.push(r);
+    }
+    files.splice(0, files.length, ...picked);
+    if (files.length === 0) return;
+
     setUploading({ done: 0, total: files.length });
     let ok = 0;
     for (const [i, f] of files.entries()) {
@@ -290,6 +370,9 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
                     대표로
                   </button>
                 )}
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => openCropAfter(img)} disabled={!!crop}>
+                  ✂ 자르기
+                </button>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => toggleVisibility(img)}>
                   {img.visibility === 'PUBLIC' ? '비공개로' : '공개로'}
                 </button>
@@ -302,6 +385,20 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
         </ul>
       )}
 
+      {crop?.mode === 'before' && (
+        <CropDialog
+          src={crop.src}
+          title={crop.file.name}
+          mode="before"
+          progress={crop.progress}
+          onApply={(blob) => crop.resolve(croppedFile(blob, crop.file.name))}
+          onSkip={() => crop.resolve(crop.file)}
+          onCancel={() => crop.resolve(null)}
+        />
+      )}
+      {crop?.mode === 'after' && (
+        <CropDialog src={crop.src} title={crop.asset.title} mode="after" busy={cropBusy} onApply={applyCropAfter} onCancel={closeCropAfter} />
+      )}
       {viewing && <Lightbox image={viewing} onClose={() => setViewing(null)} />}
       {deleting && (
         <ConfirmDialog
