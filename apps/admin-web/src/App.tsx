@@ -41,6 +41,7 @@ export function App() {
               <Route path="projects" element={<ProjectsPage />} />
               {/* 프로젝트는 GitHub 동기화로만 생긴다 */}
               <Route path="projects/new" element={<Navigate to="/projects" replace />} />
+              <Route path="projects/by-slug/:slug" element={<EditBySlugPage />} />
               <Route path="projects/by-slug/:slug/edit" element={<EditBySlugPage />} />
               <Route path="projects/:id" element={<ProjectDetailPage key="detail" />} />
               <Route path="projects/:id/edit" element={<ProjectFormPage key="edit" />} />

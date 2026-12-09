@@ -67,5 +67,5 @@ export function useIsAdmin(): boolean {
   return admin;
 }
 
-/** 관리자 수정 화면 주소 (공개 화면 → 관리자 화면) */
-export const adminEditUrl = (slug: string) => `/admin/projects/by-slug/${encodeURIComponent(slug)}/edit`;
+/** 관리자 프로젝트 상세 화면 주소 (공개 화면 → 관리자 화면) */
+export const adminEditUrl = (slug: string) => `/admin/projects/by-slug/${encodeURIComponent(slug)}`;

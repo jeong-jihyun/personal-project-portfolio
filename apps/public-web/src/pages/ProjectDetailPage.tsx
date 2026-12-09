@@ -49,7 +49,7 @@ export function ProjectDetailPage() {
         {p.summary && <p className="hero-lead">{p.summary}</p>}
         <div className="detail-actions">
           {isAdmin && (
-            <a href={adminEditUrl(slug)} className="btn btn-secondary admin-edit" title="관리자 화면에서 이 프로젝트 수정">
+            <a href={adminEditUrl(slug)} className="btn btn-secondary admin-edit" title="관리자 화면에서 이 프로젝트 관리">
               ✎ 수정
             </a>
           )}
