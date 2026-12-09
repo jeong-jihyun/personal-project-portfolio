@@ -22,13 +22,19 @@ function useIsMobile(): boolean {
   return mobile;
 }
 
+const FILTER_ROW_LIMIT = 2; // 태그 필터 최대 줄 수
+
 export function ProjectGallery({ projects, loading, error }: { projects: PublicProjectSummaryDto[]; loading: boolean; error: unknown }) {
   const [params, setParams] = useSearchParams();
   const keyword = params.get('keyword') ?? '';
   const isMobile = useIsMobile();
   const topRef = useRef<HTMLDivElement>(null);
   const moreRef = useRef<HTMLDivElement>(null);
+  const filterRef = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(MOBILE_STEP);
+  const [filterExpanded, setFilterExpanded] = useState(false);
+  const [visibleKwCount, setVisibleKwCount] = useState<number | null>(null);
+  const [filterMeasured, setFilterMeasured] = useState(false);
 
   const keywords = useMemo(() => {
     const count = new Map<string, number>();
@@ -48,6 +54,40 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
 
   // 태그를 바꾸면 모바일 목록도 처음 개수로
   useEffect(() => setCount(MOBILE_STEP), [keyword]);
+
+  // 2줄에 들어가는 태그 개수 계산 (PC 전용, 모바일은 가로 스크롤이므로 무제한)
+  useEffect(() => {
+    // 펼친 상태에서는 측정 불필요 (모두 표시)
+    if (isMobile || filterExpanded) return;
+    const container = filterRef.current;
+    if (!container || keywords.length === 0) { setVisibleKwCount(null); return; }
+
+    // 모든 [data-kw] 버튼이 DOM에 있는 상태에서 offsetTop 측정
+    const buttons = Array.from(container.querySelectorAll<HTMLElement>('[data-kw]'));
+    if (buttons.length === 0) { setVisibleKwCount(null); return; }
+
+    const rows: number[] = [];
+    buttons.forEach((btn) => {
+      const top = btn.offsetTop;
+      if (!rows.includes(top)) rows.push(top);
+    });
+
+    if (rows.length <= FILTER_ROW_LIMIT) {
+      setVisibleKwCount(null); // 2줄 이내면 전부 표시
+      setFilterMeasured(true);
+      return;
+    }
+
+    // FILTER_ROW_LIMIT번째 row의 top 값
+    const cutoffTop = rows[FILTER_ROW_LIMIT - 1];
+    let kwCount = 0;
+    for (const btn of buttons) {
+      if (btn.offsetTop > cutoffTop) break;
+      kwCount++;
+    }
+    setVisibleKwCount(kwCount);
+    setFilterMeasured(true);
+  }, [keywords, isMobile, filterExpanded]);
 
   // 모바일: 목록 끝이 화면에 가까워지면 다음 묶음을 붙인다
   useEffect(() => {
@@ -80,18 +120,45 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
     <>
       <div ref={topRef} className="gallery-top" />
       {keywords.length > 0 && (
-        <div className="filter" role="group" aria-label="키워드로 거르기">
+        <div
+          ref={filterRef}
+          className="filter"
+          role="group"
+          aria-label="키워드로 거르기"
+        >
           <button type="button" className={`kw${!keyword ? ' kw-on' : ''}`} aria-pressed={!keyword} onClick={() => select('')}>
             전체 <span className="kw-count">{projects.length}</span>
           </button>
-          {keywords.map(([k, n]) => {
+          {keywords.map(([k, n], idx) => {
             const on = k.toLowerCase() === keyword.toLowerCase();
+            // 접힌 상태에서 2줄 초과분 숨김 (on인 태그는 항상 표시)
+            // 측정 완료 후, 접힌 상태, 2줄 초과, 현재 선택된 태그가 아닐 때만 숨김
+            const hidden = filterMeasured && !isMobile && !filterExpanded && visibleKwCount !== null && idx >= visibleKwCount && !on;
             return (
-              <button key={k} type="button" className={`kw${on ? ' kw-on' : ''}`} aria-pressed={on} onClick={() => select(on ? '' : k)}>
+              <button
+                key={k}
+                data-kw={k}
+                type="button"
+                className={`kw${on ? ' kw-on' : ''}`}
+                aria-pressed={on}
+                onClick={() => select(on ? '' : k)}
+                style={hidden ? { display: 'none' } : undefined}
+              >
                 #{k} <span className="kw-count">{n}</span>
               </button>
             );
           })}
+          {/* PC에서 2줄 초과 태그가 있으면 더보기/접기 버튼 */}
+          {!isMobile && visibleKwCount !== null && (
+            <button
+              type="button"
+              className="kw kw-toggle"
+              onClick={() => setFilterExpanded((v) => !v)}
+              aria-expanded={filterExpanded}
+            >
+              {filterExpanded ? '접기 ▲' : `+${keywords.length - visibleKwCount} 더보기 ▼`}
+            </button>
+          )}
         </div>
       )}
 
