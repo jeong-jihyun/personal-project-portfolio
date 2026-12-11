@@ -64,6 +64,13 @@
       "when": 1796989184874,
       "tag": "0008_seed_sheet_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796989449626,
+      "tag": "0009_assign_remaining_categories",
+      "breakpoints": true
     }
   ]
 }
