@@ -118,7 +118,7 @@ export function CategoriesPage() {
           <span className="caption">'시트 분류 불러오기'는 아직 카테고리가 없는 GitHub 프로젝트에만 지정합니다</span>
         </div>
 
-        <form className="kw-edit" onSubmit={add} style={{ marginBottom: 16 }}>
+        <form className="cat-add" onSubmit={add}>
           <input
             className="input"
             aria-label="새 카테고리 이름"
@@ -127,7 +127,7 @@ export function CategoriesPage() {
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
           />
-          <button className="btn btn-primary btn-sm" disabled={busy || !newName.trim()}>
+          <button className="btn btn-primary" disabled={busy || !newName.trim()}>
             등록
           </button>
         </form>
@@ -137,7 +137,7 @@ export function CategoriesPage() {
         ) : items.length === 0 ? (
           <div className="state">아직 카테고리가 없습니다. 위에서 등록하거나 '시트 분류 불러오기'를 누르세요.</div>
         ) : (
-          <ul className="kw-manage">
+          <ul className="cat-list">
             {items.map((c, i) => (
               <li key={c.id}>
                 {editingId === c.id ? (
@@ -164,9 +164,10 @@ export function CategoriesPage() {
                   </form>
                 ) : (
                   <>
-                    <span className="keyword">{c.name}</span>
-                    <span className="caption">프로젝트 {c.projectCount}개</span>
-                    <span className="kw-actions">
+                    <span className="cat-order">{i + 1}</span>
+                    <span className="cat-name">{c.name}</span>
+                    <span className="caption cat-count">프로젝트 {c.projectCount}개</span>
+                    <span className="cat-actions">
                       <button className="btn btn-tertiary btn-sm" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`${c.name} 위로`}>
                         ↑
                       </button>

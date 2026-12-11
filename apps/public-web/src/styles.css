@@ -254,51 +254,7 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.pcard /* 프로젝트 카테고리 선택 상자 ('프로젝트' 제목 바로 아래) */
-.cat-select {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: var(--space-3) 0 var(--space-4);
-}
-.cat-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #3c4b63;
-  white-space: nowrap;
-}
-.cat-box {
-  flex: 0 1 280px;
-  min-width: 0;
-  min-height: var(--touch-target);
-  padding: 8px 36px 8px 14px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 10px;
-  background: var(--color-surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%233c4b63' stroke-width='1.6'/%3E%3C/svg%3E")
-    no-repeat right 14px center;
-  appearance: none;
-  -webkit-appearance: none;
-  color: var(--color-ink);
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
-}
-.cat-box:hover,
-.cat-box:focus-visible {
-  border-color: var(--color-accent);
-}
-.cat-box:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 1px;
-}
-@media (max-width: 760px) {
-  .cat-box {
-    flex: 1 1 auto;
-  }
-}
-
-.kw-row {
+.pcard .kw-row {
   margin-top: auto;
   padding-top: 12px;
 }
@@ -355,6 +311,48 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+/* 카테고리 선택 상자: '프로젝트' 제목 아래, 태그 줄 위. 태그 버튼과 같은 테두리·둥근 모서리·글자 크기 */
+.cat-select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
+}
+.cat-label {
+  flex: none;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cat-box {
+  flex: 0 1 260px;
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: 0 40px 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6678' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
+  appearance: none;
+  -webkit-appearance: none;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cat-box:hover {
+  border-color: var(--color-accent);
+}
+.cat-box:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .cat-box {
+    flex: 1 1 auto;
+  }
 }
 .filter {
   display: flex;
