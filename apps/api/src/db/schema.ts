@@ -83,6 +83,21 @@ export const profiles = pgTable('profiles', {
   updatedAt: updatedAt(),
 });
 
+/** 프로젝트 카테고리 (구글 시트 '분류'를 옮겨 온 값 + 관리자 직접 등록) */
+export const categories = pgTable(
+  'categories',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ownerId: uuid('owner_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    displayOrder: integer('display_order').notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex('categories_owner_name_unique').on(t.ownerId, sql`lower(${t.name})`)],
+);
+
 export const projects = pgTable(
   'projects',
   {
@@ -108,6 +123,8 @@ export const projects = pgTable(
     /** 안드로이드 APK 다운로드 주소 (선택) */
     apkUrl: text('apk_url'),
     sortOrder: integer('sort_order').notNull().default(0),
+    /** 카테고리 (지우면 '카테고리 없음'으로) */
+    categoryId: uuid('category_id').references(() => categories.id, { onDelete: 'set null' }),
     /** 연결된 GitHub 저장소 (owner/repo). 있으면 제목·소개·주소·시작일은 GitHub 값으로 동기화되고 화면에서 고칠 수 없다. */
     githubRepo: text('github_repo'),
     /** GitHub 마지막 push 시각 (목록 '깃 최근 변경순' 정렬) */
@@ -120,6 +137,7 @@ export const projects = pgTable(
     uniqueIndex('projects_slug_unique').on(t.slug),
     uniqueIndex('projects_owner_github_repo_unique').on(t.ownerId, t.githubRepo).where(sql`${t.githubRepo} IS NOT NULL`),
     index('projects_owner_idx').on(t.ownerId),
+    index('projects_category_idx').on(t.categoryId),
     check('projects_period_check', sql`${t.endDate} IS NULL OR ${t.startDate} IS NULL OR ${t.endDate} >= ${t.startDate}`),
   ],
 );
@@ -249,6 +267,7 @@ export const schema = {
   users,
   sessions,
   profiles,
+  categories,
   projects,
   repositories,
   skills,

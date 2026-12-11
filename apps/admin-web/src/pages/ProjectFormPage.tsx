@@ -5,6 +5,7 @@ import {
   PROJECT_STATUSES,
   PROJECT_STATUS_LABEL,
   projectCreateSchema,
+  type CategoryDto,
   type ProjectDetailDto,
   type ProjectStatus,
   type SkillDto,
@@ -29,6 +30,7 @@ interface FormState {
   role: string;
   outcome: string;
   keywords: string[];
+  categoryId: string;
 }
 
 const EMPTY: FormState = {
@@ -45,6 +47,7 @@ const EMPTY: FormState = {
   role: '',
   outcome: '',
   keywords: [],
+  categoryId: '',
 };
 
 function fromDetail(p: ProjectDetailDto): FormState {
@@ -62,6 +65,7 @@ function fromDetail(p: ProjectDetailDto): FormState {
     role: p.role ?? '',
     outcome: p.outcome ?? '',
     keywords: p.skills.map((s) => s.name),
+    categoryId: p.categoryId ?? '',
   };
 }
 
@@ -72,6 +76,7 @@ export function ProjectFormPage() {
   const toast = useToast();
   const [form, setForm] = useState<FormState | null>(isEdit ? null : EMPTY);
   const [skills, setSkills] = useState<SkillDto[]>([]);
+  const [categories, setCategories] = useState<CategoryDto[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [loadError, setLoadError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -82,6 +87,9 @@ export function ProjectFormPage() {
     api<{ items: SkillDto[] }>('/admin/skills')
       .then((r) => setSkills(r.items))
       .catch(() => setSkills([]));
+    api<{ items: CategoryDto[] }>('/admin/categories')
+      .then((r) => setCategories(r.items))
+      .catch(() => setCategories([]));
     if (isEdit) {
       api<ProjectDetailDto>(`/admin/projects/${id}`)
         .then((p) => {
@@ -177,6 +185,23 @@ export function ProjectFormPage() {
             suggestions={skills.map((s) => s.name)}
             error={errors.keywords}
           />
+          <Field
+            id="f-categoryId"
+            label="카테고리"
+            help={categories.length ? '공개 화면의 카테고리 선택 상자로 거를 때 쓰입니다.' : "등록된 카테고리가 없습니다. 왼쪽 메뉴 '카테고리'에서 먼저 등록하세요."}
+            error={errors.categoryId}
+          >
+            {(a) => (
+              <select {...a} value={form.categoryId} onChange={(e) => set('categoryId', e.target.value)}>
+                <option value="">카테고리 없음</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            )}
+          </Field>
           <div className="form-grid">
             <Field id="f-status" label="진행 상태" error={errors.status}>
               {(a) => (

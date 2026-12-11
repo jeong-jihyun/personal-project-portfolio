@@ -1713,3 +1713,10 @@ kbd {
   color: #fff;
   font-size: 10px;
 }
+
+/* 카테고리 라벨 (프로젝트 목록) */
+.rtag-cat {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 600;
+}

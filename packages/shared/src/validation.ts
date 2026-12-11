@@ -134,6 +134,8 @@ export const listQuerySchema = z.object({
   q: z.string().trim().max(100).optional(),
   status: z.string().trim().max(40).optional(),
   visibility: z.enum(VISIBILITIES).optional(),
+  /** 카테고리 ID, 또는 'none'(카테고리 없음) */
+  category: z.union([z.uuid(), z.literal('none')]).optional(),
 });
 export type ListQuery = z.infer<typeof listQuerySchema>;
 
@@ -201,6 +203,11 @@ const projectFields = {
   keywords: keywordsSchema.optional(),
   /** (호환용) 기존 기술 ID로 연결. keywords가 있으면 무시된다. */
   skillIds: z.array(z.uuid()).max(50).optional(),
+  /** 카테고리 ID. '' 또는 null이면 카테고리 없음 */
+  categoryId: z
+    .union([z.uuid('카테고리를 다시 선택하세요.'), z.literal(''), z.null()])
+    .optional()
+    .transform((v) => (v === '' ? null : v)),
 };
 
 export const projectCreateSchema = z.object(projectFields).superRefine(checkPeriod);
@@ -223,6 +230,7 @@ export const projectUpdateSchema = z
     apkUrl: projectFields.apkUrl,
     keywords: projectFields.keywords,
     skillIds: projectFields.skillIds,
+    categoryId: projectFields.categoryId,
   })
   .superRefine(checkPeriod);
 export type ProjectUpdateInput = z.input<typeof projectUpdateSchema>;
@@ -403,3 +411,17 @@ export const githubImportSchema = z.object({
     .max(300),
 });
 export type GithubImportInput = z.input<typeof githubImportSchema>;
+
+// ── 카테고리 ─────────────────────────────────────────
+export const categorySchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1, '카테고리 이름을 입력하세요.')
+    .max(30, '30자 이하로 입력하세요.')
+    .refine((v) => !/[<>]/.test(v), '< > 는 쓸 수 없습니다.'),
+});
+export type CategoryInput = z.input<typeof categorySchema>;
+
+/** 카테고리 순서 바꾸기: 원하는 순서대로 ID 목록 */
+export const categoryOrderSchema = z.object({ ids: z.array(z.uuid()).max(200) });

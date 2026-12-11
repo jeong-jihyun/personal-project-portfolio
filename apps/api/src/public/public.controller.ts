@@ -26,6 +26,13 @@ export class PublicController {
     return { items: await this.pub.projects(typeof keyword === 'string' ? keyword.slice(0, 50) : undefined) };
   }
 
+  /** 카테고리 선택 상자용: [{ name, count }] */
+  @Get('categories')
+  @Header('Cache-Control', CACHE)
+  async categories() {
+    return { items: await this.pub.categories() };
+  }
+
   @Get('projects/:slug')
   @Header('Cache-Control', CACHE)
   project(@Param('slug') slug: string) {

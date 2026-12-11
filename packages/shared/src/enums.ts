@@ -65,5 +65,5 @@ export const SKILL_CATEGORY_LABEL: Record<SkillCategory, string> = {
 export const ACTIVITY_ACTIONS = ['CREATE', 'UPDATE', 'DELETE', 'PUBLISH', 'UNPUBLISH', 'REORDER', 'LOGIN'] as const;
 export type ActivityAction = (typeof ACTIVITY_ACTIONS)[number];
 
-export const ENTITY_TYPES = ['PROJECT', 'REPOSITORY', 'SKILL', 'CAREER', 'ASSET', 'PROFILE', 'PORTFOLIO', 'SESSION'] as const;
+export const ENTITY_TYPES = ['PROJECT', 'REPOSITORY', 'SKILL', 'CAREER', 'ASSET', 'PROFILE', 'PORTFOLIO', 'SESSION', 'CATEGORY'] as const;
 export type EntityType = (typeof ENTITY_TYPES)[number];

@@ -4,7 +4,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { PROJECT_STATUSES, PROJECT_STATUS_LABEL, type GithubSyncResult, type Paginated, type ProjectSummaryDto } from '@ppp/shared';
+import { PROJECT_STATUSES, PROJECT_STATUS_LABEL, type CategoryDto, type GithubSyncResult, type Paginated, type ProjectSummaryDto } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
 import { useToast } from '../components/Toast';
 import { ErrorState, Pagination, StatusBadge } from '../components/ui';
@@ -27,6 +27,7 @@ export function ProjectsPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
   const status = params.get('status') ?? '';
+  const category = params.get('category') ?? ''; // 카테고리 ID 또는 'none'
   const visibility = params.get('visibility') ?? DEFAULT_VISIBILITY; // 'ALL' = 공개·비공개 전체
   const sort = params.get('sort') ?? DEFAULT_SORT;
   const page = Number(params.get('page') ?? 1) || 1;
@@ -44,6 +45,12 @@ export function ProjectsPage() {
     }
   });
   const toast = useToast();
+  const [categories, setCategories] = useState<CategoryDto[]>([]);
+  useEffect(() => {
+    api<{ items: CategoryDto[] }>('/admin/categories')
+      .then((r) => setCategories(r.items))
+      .catch(() => setCategories([]));
+  }, []);
 
   /** 공개 화면 노출 스위치: 켜면 공개+게시, 끄면 비공개+게시 해제 (화면을 먼저 바꾸고 실패하면 되돌림) */
   const togglePublic = async (p: ProjectSummaryDto) => {
@@ -86,13 +93,14 @@ export function ProjectsPage() {
     const search = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE), sort: sortKey!, order: order! });
     if (q) search.set('q', q);
     if (status) search.set('status', status);
+    if (category) search.set('category', category);
     if (visibility !== 'ALL') search.set('visibility', visibility);
     setError(null);
     setData(null);
     api<Paginated<ProjectSummaryDto>>(`/admin/projects?${search}`)
       .then(setData)
       .catch((e) => setError(e instanceof ApiRequestError ? e.message : '목록을 불러오지 못했습니다.'));
-  }, [q, status, visibility, sort, page]);
+  }, [q, status, category, visibility, sort, page]);
   useEffect(load, [load]);
 
   /** GitHub 동기화: 새 저장소는 프로젝트로 만들고, 이름·설명·주소·최근 변경일을 맞춘다 */
@@ -139,7 +147,7 @@ export function ProjectsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query]);
 
-  const filtered = !!(q || status || visibility !== DEFAULT_VISIBILITY);
+  const filtered = !!(q || status || category || visibility !== DEFAULT_VISIBILITY);
   const byGit = sort.startsWith('githubPushedAt');
 
   return (
@@ -175,6 +183,22 @@ export function ProjectsPage() {
               </option>
             ))}
           </select>
+          {categories.length > 0 && (
+            <>
+              <label className="sr-only" htmlFor="category">
+                카테고리
+              </label>
+              <select id="category" className="input" value={category} onChange={(e) => update({ category: e.target.value })}>
+                <option value="">전체 카테고리</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name} ({c.projectCount})
+                  </option>
+                ))}
+                <option value="none">카테고리 없음</option>
+              </select>
+            </>
+          )}
           <label className="sr-only" htmlFor="visibility">
             공개 여부
           </label>
@@ -282,8 +306,9 @@ export function ProjectsPage() {
                             {p.summary}
                           </span>
                         )}
-                        {p.skills.length > 0 && (
+                        {(p.categoryName || p.skills.length > 0) && (
                           <span className="row-tags">
+                            {p.categoryName && <span className="rtag rtag-cat">{p.categoryName}</span>}
                             {p.skills.slice(0, 3).map((s) => (
                               <span key={s.id} className="rtag">
                                 #{s.name}

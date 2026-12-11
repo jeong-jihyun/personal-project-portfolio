@@ -6,7 +6,7 @@
  * 단일 소유자 운영: 가장 먼저 만들어진 사용자의 포트폴리오를 공개한다.
  */
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, inArray } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray } from 'drizzle-orm';
 import type {
   PublicAssetDto,
   PublicCareerDto,
@@ -20,7 +20,7 @@ import type {
 import { notFound } from '../common/errors.js';
 import { DB } from '../common/tokens.js';
 import type { Database } from '../db/database.js';
-import { assets, careers, profiles, projects, projectSkills, repositories, skills, users } from '../db/schema.js';
+import { assets, categories, careers, profiles, projects, projectSkills, repositories, skills, users } from '../db/schema.js';
 
 type ProjectRow = typeof projects.$inferSelect;
 
@@ -53,6 +53,20 @@ export class PublicService {
       location: p.location,
       links: p.links ?? [],
     };
+  }
+
+  /** 게시된 프로젝트가 1개 이상 있는 카테고리만, 관리자가 정한 순서대로 */
+  async categories(): Promise<{ name: string; count: number }[]> {
+    const ownerId = await this.ownerId();
+    if (!ownerId) return [];
+    const rows = await this.db
+      .select({ name: categories.name, order: categories.displayOrder, n: count(projects.id) })
+      .from(categories)
+      .innerJoin(projects, eq(projects.categoryId, categories.id))
+      .where(and(eq(categories.ownerId, ownerId), this.published(ownerId)))
+      .groupBy(categories.id)
+      .orderBy(asc(categories.displayOrder), asc(categories.name));
+    return rows.map((r) => ({ name: r.name, count: Number(r.n) }));
   }
 
   async projects(keyword?: string): Promise<PublicProjectSummaryDto[]> {
@@ -180,7 +194,8 @@ export class PublicService {
   private async summaries(rows: ProjectRow[]): Promise<PublicProjectSummaryDto[]> {
     if (rows.length === 0) return [];
     const ids = rows.map((r) => r.id);
-    const [skillRows, imageRows] = await Promise.all([
+    const catIds = [...new Set(rows.map((r) => r.categoryId).filter((v): v is string => !!v))];
+    const [skillRows, imageRows, catRows] = await Promise.all([
       this.db
         .select({ projectId: projectSkills.projectId, name: skills.name })
         .from(projectSkills)
@@ -192,7 +207,11 @@ export class PublicService {
         .from(assets)
         .where(and(inArray(assets.projectId, ids), eq(assets.type, 'IMAGE'), eq(assets.visibility, 'PUBLIC')))
         .orderBy(asc(assets.displayOrder), asc(assets.createdAt)),
+      catIds.length
+        ? this.db.select({ id: categories.id, name: categories.name }).from(categories).where(inArray(categories.id, catIds))
+        : Promise.resolve([] as { id: string; name: string }[]),
     ]);
+    const catName = new Map(catRows.map((c) => [c.id, c.name]));
     const kw = new Map<string, string[]>();
     for (const s of skillRows) kw.set(s.projectId, [...(kw.get(s.projectId) ?? []), s.name]);
     const cover = new Map<string, string>();
@@ -210,6 +229,7 @@ export class PublicService {
       startDate: r.startDate,
       endDate: r.endDate,
       skills: kw.get(r.id) ?? [],
+      category: r.categoryId ? (catName.get(r.categoryId) ?? null) : null,
     }));
   }
 }

@@ -1,0 +1,2843 @@
+{
+ "source": "구글 시트 '자동화 수익 창출 모바일 목록' 시트1 (D열 분류)",
+ "extractedAt": "2026-12-11",
+ "categories": [
+  {
+   "name": "소프트웨어SaaS",
+   "displayOrder": 1,
+   "count": 126
+  },
+  {
+   "name": "업무자동화",
+   "displayOrder": 2,
+   "count": 82
+  },
+  {
+   "name": "AI활용",
+   "displayOrder": 3,
+   "count": 56
+  },
+  {
+   "name": "디지털콘텐츠",
+   "displayOrder": 4,
+   "count": 54
+  },
+  {
+   "name": "이커머스",
+   "displayOrder": 5,
+   "count": 41
+  },
+  {
+   "name": "마케팅제휴",
+   "displayOrder": 6,
+   "count": 35
+  },
+  {
+   "name": "금융자동화",
+   "displayOrder": 7,
+   "count": 33
+  },
+  {
+   "name": "커뮤니티플랫폼",
+   "displayOrder": 8,
+   "count": 22
+  },
+  {
+   "name": "라이선싱",
+   "displayOrder": 9,
+   "count": 16
+  }
+ ],
+ "items": [
+  {
+   "projectId": "PRJ-0001",
+   "item": "굿노트 디지털 플래너 판매",
+   "category": "디지털콘텐츠",
+   "repo": "goodnotes-digital-planner"
+  },
+  {
+   "projectId": "PRJ-0002",
+   "item": "구글 시트 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "google-sheets-template-shop"
+  },
+  {
+   "projectId": "PRJ-0003",
+   "item": "카카오 이모티콘 제작·판매",
+   "category": "디지털콘텐츠",
+   "repo": "kakao-emoticon-studio"
+  },
+  {
+   "projectId": "PRJ-0004",
+   "item": "효과음(SFX) 팩 판매",
+   "category": "디지털콘텐츠",
+   "repo": "sfx-sound-pack-store"
+  },
+  {
+   "projectId": "PRJ-0005",
+   "item": "로열티프리 BGM 구독 라이브러리",
+   "category": "디지털콘텐츠",
+   "repo": "royalty-free-bgm-library"
+  },
+  {
+   "projectId": "PRJ-0006",
+   "item": "스톡 사진·영상 자동 업로드",
+   "category": "디지털콘텐츠",
+   "repo": "stock-media-auto-uploader"
+  },
+  {
+   "projectId": "PRJ-0007",
+   "item": "AI 컬러링북 출판",
+   "category": "디지털콘텐츠",
+   "repo": "ai-coloring-book-publisher"
+  },
+  {
+   "projectId": "PRJ-0008",
+   "item": "유튜브 썸네일·채널아트 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "youtube-thumbnail-template-pack"
+  },
+  {
+   "projectId": "PRJ-0009",
+   "item": "한글 폰트 제작·판매",
+   "category": "디지털콘텐츠",
+   "repo": "hangul-font-foundry"
+  },
+  {
+   "projectId": "PRJ-0010",
+   "item": "외국어 회화 오디오북 교재 판매",
+   "category": "디지털콘텐츠",
+   "repo": "language-conversation-audiobook"
+  },
+  {
+   "projectId": "PRJ-0011",
+   "item": "AI 일러스트·아이콘 팩 판매",
+   "category": "디지털콘텐츠",
+   "repo": "ai-illustration-icon-pack"
+  },
+  {
+   "projectId": "PRJ-0012",
+   "item": "영상 편집 프리셋·자막 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "video-preset-subtitle-template"
+  },
+  {
+   "projectId": "PRJ-0013",
+   "item": "디지털 스티커·배경화면 판매",
+   "category": "디지털콘텐츠",
+   "repo": "digital-sticker-wallpaper-shop"
+  },
+  {
+   "projectId": "PRJ-0014",
+   "item": "자격증·시험 요약노트 PDF 판매",
+   "category": "디지털콘텐츠",
+   "repo": "exam-summary-note-pdf"
+  },
+  {
+   "projectId": "PRJ-0015",
+   "item": "설문 결과 자동 리포트 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "survey-auto-report-saas"
+  },
+  {
+   "projectId": "PRJ-0016",
+   "item": "예약·결제 일체형 미니 홈페이지 빌더",
+   "category": "소프트웨어SaaS",
+   "repo": "booking-payment-mini-site-builder"
+  },
+  {
+   "projectId": "PRJ-0017",
+   "item": "링크 단축·클릭 분석 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "link-shortener-click-analytics"
+  },
+  {
+   "projectId": "PRJ-0018",
+   "item": "모바일 청첩장·초대장 자동 제작 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "mobile-invitation-generator"
+  },
+  {
+   "projectId": "PRJ-0019",
+   "item": "웹사이트 가동·상태 모니터링 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "website-uptime-status-monitor"
+  },
+  {
+   "projectId": "PRJ-0020",
+   "item": "국내 커머스 API 통합 중개 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "kr-commerce-api-gateway"
+  },
+  {
+   "projectId": "PRJ-0021",
+   "item": "다채널 재고 동기화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "multichannel-inventory-sync"
+  },
+  {
+   "projectId": "PRJ-0022",
+   "item": "인스타그램 예약 발행·댓글 응대 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "instagram-scheduler-comment-bot"
+  },
+  {
+   "projectId": "PRJ-0023",
+   "item": "영수증·명함 OCR 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "receipt-namecard-ocr-app"
+  },
+  {
+   "projectId": "PRJ-0024",
+   "item": "개인정보 비식별화 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "pii-anonymizer-tool"
+  },
+  {
+   "projectId": "PRJ-0025",
+   "item": "병원·미용실 노쇼 방지 예약 알림 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "noshow-prevention-booking-reminder"
+  },
+  {
+   "projectId": "PRJ-0026",
+   "item": "사내 FAQ·지식베이스 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "internal-faq-knowledge-base"
+  },
+  {
+   "projectId": "PRJ-0028",
+   "item": "앱 스토어 스크린샷·설명 자동 생성기",
+   "category": "소프트웨어SaaS",
+   "repo": "appstore-screenshot-copy-generator"
+  },
+  {
+   "projectId": "PRJ-0027",
+   "item": "정적 사이트 폼·댓글 백엔드 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "static-site-form-comment-backend"
+  },
+  {
+   "projectId": "PRJ-0029",
+   "item": "API 문서 자동 생성·번역 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "api-docs-generator-translator"
+  },
+  {
+   "projectId": "PRJ-0030",
+   "item": "학부모-교사 알림장 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "parent-teacher-notice-app"
+  },
+  {
+   "projectId": "PRJ-0031",
+   "item": "사주·타로·MBTI AI 상담 앱",
+   "category": "AI활용",
+   "repo": "ai-fortune-tarot-mbti-app"
+  },
+  {
+   "projectId": "PRJ-0032",
+   "item": "반려동물 건강 기록·상담 앱",
+   "category": "AI활용",
+   "repo": "pet-health-log-advisor"
+  },
+  {
+   "projectId": "PRJ-0033",
+   "item": "AI 여행 일정 자동 생성 서비스",
+   "category": "AI활용",
+   "repo": "ai-travel-itinerary-planner"
+  },
+  {
+   "projectId": "PRJ-0034",
+   "item": "AI 영어 회화 튜터 앱",
+   "category": "AI활용",
+   "repo": "ai-english-speaking-tutor"
+  },
+  {
+   "projectId": "PRJ-0035",
+   "item": "AI 맞춤 문제 출제 서비스",
+   "category": "AI활용",
+   "repo": "ai-custom-quiz-generator"
+  },
+  {
+   "projectId": "PRJ-0036",
+   "item": "음식 사진 칼로리 분석 앱",
+   "category": "AI활용",
+   "repo": "food-photo-calorie-analyzer"
+  },
+  {
+   "projectId": "PRJ-0037",
+   "item": "AI 일기 요약·회고 앱",
+   "category": "AI활용",
+   "repo": "ai-diary-reflection-app"
+  },
+  {
+   "projectId": "PRJ-0038",
+   "item": "AI 계약서 위험 조항 검토 서비스",
+   "category": "AI활용",
+   "repo": "ai-contract-risk-reviewer"
+  },
+  {
+   "projectId": "PRJ-0039",
+   "item": "소상공인 SNS 문구 일괄 생성기",
+   "category": "AI활용",
+   "repo": "smb-sns-caption-batch-generator"
+  },
+  {
+   "projectId": "PRJ-0040",
+   "item": "AI 상품 리뷰 요약·구매 가이드 앱",
+   "category": "AI활용",
+   "repo": "ai-review-summary-buying-guide"
+  },
+  {
+   "projectId": "PRJ-0041",
+   "item": "AI 영상 요약·하이라이트 서비스",
+   "category": "AI활용",
+   "repo": "ai-video-summary-highlights"
+  },
+  {
+   "projectId": "PRJ-0042",
+   "item": "AI 증명사진·프로필 사진 생성",
+   "category": "AI활용",
+   "repo": "ai-id-profile-photo-maker"
+  },
+  {
+   "projectId": "PRJ-0043",
+   "item": "AI 부동산 계약 서류/ 쉬운 해설",
+   "category": "AI활용",
+   "repo": "ai-realestate-contract-explainer"
+  },
+  {
+   "projectId": "PRJ-0044",
+   "item": "AI 공시·뉴스 요약 알림 (투자자용)",
+   "category": "AI활용",
+   "repo": "ai-disclosure-news-digest-alert"
+  },
+  {
+   "projectId": "PRJ-0045",
+   "item": "AI 한국어 발음·말하기 교정 앱",
+   "category": "AI활용",
+   "repo": "korean-pronunciation-coach-app"
+  },
+  {
+   "projectId": "PRJ-0046",
+   "item": "상품 사진 배경 제거·보정 대량 처리 서비스",
+   "category": "AI활용",
+   "repo": "product-photo-bg-removal-batch"
+  },
+  {
+   "projectId": "PRJ-0047",
+   "item": "쿠팡파트너스 상품 큐레이션 사이트",
+   "category": "마케팅제휴",
+   "repo": "coupang-partners-curation-site"
+  },
+  {
+   "projectId": "PRJ-0048",
+   "item": "네이버 쇼핑 커넥트 운영",
+   "category": "마케팅제휴",
+   "repo": "naver-shopping-connect-ops"
+  },
+  {
+   "projectId": "PRJ-0049",
+   "item": "노트북·가전 비교표 제휴 사이트",
+   "category": "마케팅제휴",
+   "repo": "laptop-appliance-comparison-site"
+  },
+  {
+   "projectId": "PRJ-0050",
+   "item": "지역 맛집·카페 리뷰 블로그",
+   "category": "마케팅제휴",
+   "repo": "local-restaurant-cafe-review-blog"
+  },
+  {
+   "projectId": "PRJ-0051",
+   "item": "숏폼 쇼핑 채널",
+   "category": "마케팅제휴",
+   "repo": "shortform-shopping-channel"
+  },
+  {
+   "projectId": "PRJ-0052",
+   "item": "SNS 광고 성과 자동 리포트 서비스",
+   "category": "마케팅제휴",
+   "repo": "ad-performance-auto-report"
+  },
+  {
+   "projectId": "PRJ-0053",
+   "item": "통신·인터넷 가입 비교 제휴",
+   "category": "마케팅제휴",
+   "repo": "telecom-plan-comparison-leads"
+  },
+  {
+   "projectId": "PRJ-0054",
+   "item": "해외 SaaS 한국어 후기 제휴",
+   "category": "마케팅제휴",
+   "repo": "saas-korean-review-affiliate"
+  },
+  {
+   "projectId": "PRJ-0055",
+   "item": "해외 구매대행 자동화 스토어",
+   "category": "이커머스",
+   "repo": "overseas-purchase-agency-automation"
+  },
+  {
+   "projectId": "PRJ-0056",
+   "item": "캠핑·차박 용품 큐레이션 스토어",
+   "category": "이커머스",
+   "repo": "camping-gear-curation-store"
+  },
+  {
+   "projectId": "PRJ-0057",
+   "item": "주문 제작 포토북·머그 자동 발주",
+   "category": "이커머스",
+   "repo": "custom-photobook-mug-auto-order"
+  },
+  {
+   "projectId": "PRJ-0058",
+   "item": "지역 특산물 정기배송 스토어",
+   "category": "이커머스",
+   "repo": "regional-specialty-subscription-store"
+  },
+  {
+   "projectId": "PRJ-0059",
+   "item": "중고 전자기기 매입·리퍼 판매",
+   "category": "이커머스",
+   "repo": "used-electronics-refurb-resale"
+  },
+  {
+   "projectId": "PRJ-0060",
+   "item": "라이브커머스 클립 영상 제작 대행",
+   "category": "이커머스",
+   "repo": "livecommerce-clip-editing-service"
+  },
+  {
+   "projectId": "PRJ-0061",
+   "item": "스마트스토어 상품 등록 자동화 도구",
+   "category": "이커머스",
+   "repo": "smartstore-bulk-listing-tool"
+  },
+  {
+   "projectId": "PRJ-0062",
+   "item": "도매 상품 수집·등록 대행",
+   "category": "이커머스",
+   "repo": "wholesale-product-sourcing-service"
+  },
+  {
+   "projectId": "PRJ-0063/",
+   "item": "홈카페 원두 정기배송",
+   "category": "이커머스",
+   "repo": "home-cafe-coffee-subscription"
+  },
+  {
+   "projectId": "PRJ-0064",
+   "item": "K-콘텐츠 굿즈 해외 직배송 대행",
+   "category": "이커머스",
+   "repo": "kcontent-goods-global-shipping"
+  },
+  {
+   "projectId": "PRJ-0065",
+   "item": "가계부 자동 분류·월간 리포트 앱",
+   "category": "금융자동화",
+   "repo": "expense-auto-categorizer-app"
+  },
+  {
+   "projectId": "PRJ-0066",
+   "item": "배당 캘린더·알림 서비스",
+   "category": "금융자동화",
+   "repo": "dividend-calendar-alerts"
+  },
+  {
+   "projectId": "PRJ-0067",
+   "item": "환율·금리 알림 봇",
+   "category": "금융자동화",
+   "repo": "fx-rate-alert-bot"
+  },
+  {
+   "projectId": "PRJ-0068",
+   "item": "연금저축·IRP 적립 설계 도구",
+   "category": "금융자동화",
+   "repo": "pension-irp-contribution-planner"
+  },
+  {
+   "projectId": "PRJ-0069",
+   "item": "소액 투자 전략 백테스트 서비스",
+   "category": "금융자동화",
+   "repo": "small-invest-strategy-backtester"
+  },
+  {
+   "projectId": "PRJ-0070",
+   "item": "양도세·배당세 자동 계산기",
+   "category": "금융자동화",
+   "repo": "capital-gains-dividend-tax-calculator"
+  },
+  {
+   "projectId": "PRJ-0071",
+   "item": "직무별 오픈채팅 유료 커뮤니티",
+   "category": "커뮤니티플랫폼",
+   "repo": "job-role-paid-openchat-community"
+  },
+  {
+   "projectId": "PRJ-0072",
+   "item": "러닝·운동 인증 챌린지 서비스",
+   "category": "커뮤니티플랫폼",
+   "repo": "workout-challenge-refund-service"
+  },
+  {
+   "projectId": "PRJ-0073",
+   "item": "원데이 클래스 중개 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "oneday-class-marketplace"
+  },
+  {
+   "projectId": "PRJ-0074",
+   "item": "소모임·동호회 관리 앱",
+   "category": "커뮤니티플랫폼",
+   "repo": "club-meetup-management-app"
+  },
+  {
+   "projectId": "PRJ-0075",
+   "item": "지역 나눔·교환 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "local-sharing-exchange-platform"
+  },
+  {
+   "projectId": "PRJ-0076",
+   "item": "학습 인증 스터디 앱",
+   "category": "커뮤니티플랫폼",
+   "repo": "study-certification-app"
+  },
+  {
+   "projectId": "PRJ-0077",
+   "item": "반려동물 돌봄 매칭 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "pet-sitting-matching-platform"
+  },
+  {
+   "projectId": "PRJ-0078",
+   "item": "시니어 디지털 교육 커뮤니티",
+   "category": "커뮤니티플랫폼",
+   "repo": "senior-digital-literacy-community"
+  },
+  {
+   "projectId": "PRJ-0079",
+   "item": "구글 앱스 스크립트 자동화 대행",
+   "category": "업무자동화",
+   "repo": "apps-script-automation-agency"
+  },
+  {
+   "projectId": "PRJ-0080",
+   "item": "엑셀 매크로·VBA 자동화 대행",
+   "category": "업무자동화",
+   "repo": "excel-vba-macro-agency"
+  },
+  {
+   "projectId": "PRJ-0081",
+   "item": "견적서·청구서 자동 발행 시스템",
+   "category": "업무자동화",
+   "repo": "quote-invoice-auto-issuer"
+  },
+  {
+   "projectId": "PRJ-0082",
+   "item": "이메일 분류·자동 답장 구축 대행",
+   "category": "업무자동화",
+   "repo": "email-triage-auto-reply-builder"
+  },
+  {
+   "projectId": "PRJ-0083",
+   "item": "사내 보고서 취합 대시보드 구축",
+   "category": "업무자동화",
+   "repo": "internal-report-dashboard"
+  },
+  {
+   "projectId": "PRJ-0084",
+   "item": "웹 데이터 수집·가격 모니터링 대행",
+   "category": "업무자동화",
+   "repo": "web-scraping-price-monitoring-service"
+  },
+  {
+   "projectId": "PRJ-0085",
+   "item": "알림톡·문자 발송 시스템 구축",
+   "category": "업무자동화",
+   "repo": "alimtalk-sms-dispatch-system"
+  },
+  {
+   "projectId": "PRJ-0086",
+   "item": "노코드 앱 제작 대행",
+   "category": "업무자동화",
+   "repo": "nocode-app-builder-agency"
+  },
+  {
+   "projectId": "PRJ-0087",
+   "item": "기업 AI 업무 활용 교육",
+   "category": "업무자동화",
+   "repo": "corporate-ai-training-workshop"
+  },
+  {
+   "projectId": "PRJ-0088",
+   "item": "계약서·서류 템플릿 자동 생성 시스템",
+   "category": "업무자동화",
+   "repo": "contract-template-auto-generator"
+  },
+  {
+   "projectId": "PRJ-0089",
+   "item": "고객 문의 접수·분류 구축",
+   "category": "업무자동화",
+   "repo": "customer-inquiry-routing-builder"
+  },
+  {
+   "projectId": "PRJ-0090",
+   "item": "SNS 콘텐츠 일정 관리 대행",
+   "category": "업무자동화",
+   "repo": "sns-content-schedule-agency"
+  },
+  {
+   "projectId": "PRJ-0091",
+   "item": "유튜버용 영상 편집·자막 대행",
+   "category": "업무자동화",
+   "repo": "youtuber-editing-subtitle-agency"
+  },
+  {
+   "projectId": "PRJ-0092",
+   "item": "정부지원사업 공고 매칭·신청서 초안 서비스",
+   "category": "업무자동화",
+   "repo": "gov-grant-matching-draft-service"
+  },
+  {
+   "projectId": "PRJ-0093",
+   "item": "근태·출퇴근 자동 집계 시스템",
+   "category": "업무자동화",
+   "repo": "attendance-tracking-system"
+  },
+  {
+   "projectId": "PRJ-0094",
+   "item": "문서 번역·현지화 자동화 대행",
+   "category": "업무자동화",
+   "repo": "document-translation-localization-agency"
+  },
+  {
+   "projectId": "PRJ-0095",
+   "item": "오픈소스 이중 라이선스 판매",
+   "category": "라이선싱",
+   "repo": "opensource-dual-license-sales"
+  },
+  {
+   "projectId": "PRJ-0096",
+   "item": "개발 SDK·라이브러리 라이선스",
+   "category": "라이선싱",
+   "repo": "sdk-library-licensing"
+  },
+  {
+   "projectId": "PRJ-0097",
+   "item": "교육 콘텐츠 기관 라이선스",
+   "category": "라이선싱",
+   "repo": "education-content-institution-license"
+  },
+  {
+   "projectId": "PRJ-0098",
+   "item": "사진·영상 소스 직접 라이선스 판매",
+   "category": "라이선싱",
+   "repo": "stock-media-direct-licensing"
+  },
+  {
+   "projectId": "PRJ-0099",
+   "item": "게임 BGM·사운드 에셋 라이선싱",
+   "category": "라이선싱",
+   "repo": "game-bgm-sound-asset-licensing"
+  },
+  {
+   "projectId": "PRJ-0100",
+   "item": "온라인 클래스 운영 키트 라이선스",
+   "category": "라이선싱",
+   "repo": "online-class-kit-license"
+  },
+  {
+   "projectId": "PRJ-0101",
+   "item": "AI 생성 동화책 판매 모바일 앱",
+   "category": "디지털콘텐츠",
+   "repo": "ai-storybook-marketplace"
+  },
+  {
+   "projectId": "PRJ-0102",
+   "item": "레시피북 전자책 판매",
+   "category": "디지털콘텐츠",
+   "repo": "recipe-ebook-store"
+  },
+  {
+   "projectId": "PRJ-0103",
+   "item": "3D 모델 판매",
+   "category": "디지털콘텐츠",
+   "repo": "3d-model-marketplace-seller"
+  },
+  {
+   "projectId": "PRJ-0104",
+   "item": "AR 필터 판매/수익화",
+   "category": "디지털콘텐츠",
+   "repo": "ar-filter-monetization"
+  },
+  {
+   "projectId": "PRJ-0105",
+   "item": "미니 게임 에셋 판매",
+   "category": "디지털콘텐츠",
+   "repo": "minigame-asset-pack"
+  },
+  {
+   "projectId": "PRJ-0106",
+   "item": "프롬프트 패키지 판매",
+   "category": "디지털콘텐츠",
+   "repo": "prompt-package-store"
+  },
+  {
+   "projectId": "PRJ-0107",
+   "item": "명상·ASMR 오디오 판매",
+   "category": "디지털콘텐츠",
+   "repo": "meditation-asmr-audio-store"
+  },
+  {
+   "projectId": "PRJ-0108",
+   "item": "성인 교육용 e-러닝 콘텐츠",
+   "category": "디지털콘텐츠",
+   "repo": "adult-elearning-content"
+  },
+  {
+   "projectId": "PRJ-0109",
+   "item": "유아 교육 앱 콘텐츠",
+   "category": "디지털콘텐츠",
+   "repo": "early-childhood-learning-app"
+  },
+  {
+   "projectId": "PRJ-0110",
+   "item": "미리캔버스 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "miricanvas-template-shop"
+  },
+  {
+   "projectId": "PRJ-0111",
+   "item": "VSCode 익스텐션 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "vscode-extension-sales"
+  },
+  {
+   "projectId": "PRJ-0112",
+   "item": "Figma 플러그인 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "figma-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0113",
+   "item": "Slack 봇/앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "slack-bot-app-sales"
+  },
+  {
+   "projectId": "PRJ-0114",
+   "item": "Shopify 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "shopify-app-sales"
+  },
+  {
+   "projectId": "PRJ-0115",
+   "item": "WordPress 플러그인 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "wordpress-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0116",
+   "item": "PDF to 데이터 자동화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "pdf-to-data-saas"
+  },
+  {
+   "projectId": "PRJ-0117",
+   "item": "AI 회의록 자동화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "ai-meeting-notes-saas"
+  },
+  {
+   "projectId": "PRJ-0118",
+   "item": "QR코드 생성·분석 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "qr-code-analytics-saas"
+  },
+  {
+   "projectId": "PRJ-0119",
+   "item": "전자서명 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "esign-saas"
+  },
+  {
+   "projectId": "PRJ-0120",
+   "item": "구독 결제 관리 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "subscription-billing-manager-saas"
+  },
+  {
+   "projectId": "PRJ-0121",
+   "item": "자동 번호판 인식 API",
+   "category": "소프트웨어SaaS",
+   "repo": "license-plate-recognition-api"
+  },
+  {
+   "projectId": "PRJ-0122",
+   "item": "멀티 채널 CS 자동화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "multichannel-cs-automation-saas"
+  },
+  {
+   "projectId": "PRJ-0123",
+   "item": "소상공인 재무 자동화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "smb-finance-automation-saas"
+  },
+  {
+   "projectId": "PRJ-0124",
+   "item": "학원 관리 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "academy-management-saas"
+  },
+  {
+   "projectId": "PRJ-0125",
+   "item": "부동산 매물 알림 봇",
+   "category": "소프트웨어SaaS",
+   "repo": "realestate-listing-alert-bot"
+  },
+  {
+   "projectId": "PRJ-0126",
+   "item": "해외 여행 제휴 블로그",
+   "category": "마케팅제휴",
+   "repo": "overseas-travel-affiliate-blog"
+  },
+  {
+   "projectId": "PRJ-0127",
+   "item": "앱 리뷰 제휴 사이트",
+   "category": "마케팅제휴",
+   "repo": "app-review-affiliate-site"
+  },
+  {
+   "projectId": "PRJ-0128",
+   "item": "B2B SaaS 제휴 마케팅",
+   "category": "마케팅제휴",
+   "repo": "b2b-saas-affiliate-marketing"
+  },
+  {
+   "projectId": "PRJ-0129",
+   "item": "보험 비교 제휴 사이트",
+   "category": "마케팅제휴",
+   "repo": "insurance-comparison-affiliate"
+  },
+  {
+   "projectId": "PRJ-0130",
+   "item": "금융상품 비교 제휴",
+   "category": "마케팅제휴",
+   "repo": "financial-product-comparison-affiliate"
+  },
+  {
+   "projectId": "PRJ-0131",
+   "item": "강의 플랫폼 제휴 수익",
+   "category": "마케팅제휴",
+   "repo": "course-platform-affiliate"
+  },
+  {
+   "projectId": "PRJ-0132",
+   "item": "게임 아이템 제휴 수익",
+   "category": "마케팅제휴",
+   "repo": "game-item-affiliate"
+  },
+  {
+   "projectId": "PRJ-0133",
+   "item": "자동화 카카오톡 채널 마케팅",
+   "category": "마케팅제휴",
+   "repo": "kakao-channel-marketing-automation"
+  },
+  {
+   "projectId": "PRJ-0134",
+   "item": "링크트리 수익화 페이지",
+   "category": "마케팅제휴",
+   "repo": "linktree-monetization-page"
+  },
+  {
+   "projectId": "PRJ-0135",
+   "item": "웹툰·콘텐츠 IP 제휴 수익",
+   "category": "마케팅제휴",
+   "repo": "webtoon-ip-affiliate"
+  },
+  {
+   "projectId": "PRJ-0136",
+   "item": "자동화 비교견적 사이트",
+   "category": "마케팅제휴",
+   "repo": "quote-comparison-lead-site"
+  },
+  {
+   "projectId": "PRJ-0137",
+   "item": "팟캐스트 스폰서십 수익",
+   "category": "마케팅제휴",
+   "repo": "podcast-sponsorship"
+  },
+  {
+   "projectId": "PRJ-0138",
+   "item": "북 리뷰 유튜브 채널",
+   "category": "마케팅제휴",
+   "repo": "book-review-youtube-channel"
+  },
+  {
+   "projectId": "PRJ-0139",
+   "item": "뷰티·헬스 리뷰 채널",
+   "category": "마케팅제휴",
+   "repo": "beauty-health-review-channel"
+  },
+  {
+   "projectId": "PRJ-0140",
+   "item": "해외 직구 가이드 채널",
+   "category": "마케팅제휴",
+   "repo": "overseas-shopping-guide-channel"
+  },
+  {
+   "projectId": "PRJ-0141",
+   "item": "AI 패션 코디 추천 서비스",
+   "category": "AI활용",
+   "repo": "ai-fashion-coordinator"
+  },
+  {
+   "projectId": "PRJ-0142",
+   "item": "AI 인테리어 시뮬레이션 SaaS",
+   "category": "AI활용",
+   "repo": "ai-interior-simulation-saas"
+  },
+  {
+   "projectId": "PRJ-0143",
+   "item": "AI 작곡 서비스",
+   "category": "AI활용",
+   "repo": "ai-music-composition-service"
+  },
+  {
+   "projectId": "PRJ-0144",
+   "item": "AI 개인 PT 플랜 SaaS",
+   "category": "AI활용",
+   "repo": "ai-personal-training-plan-saas"
+  },
+  {
+   "projectId": "PRJ-0145",
+   "item": "AI 면접 코칭 서비스",
+   "category": "AI활용",
+   "repo": "ai-interview-coach"
+  },
+  {
+   "projectId": "PRJ-0146",
+   "item": "AI 부동산 시세 분석 리포트",
+   "category": "AI활용",
+   "repo": "ai-realestate-price-report"
+  },
+  {
+   "projectId": "PRJ-0147",
+   "item": "AI 법률 Q&A 봇 서비스",
+   "category": "AI활용",
+   "repo": "ai-legal-qna-bot"
+  },
+  {
+   "projectId": "PRJ-0148",
+   "item": "AI 맞춤 식단 플랜 서비스",
+   "category": "AI활용",
+   "repo": "ai-meal-plan-service"
+  },
+  {
+   "projectId": "PRJ-0149",
+   "item": "AI 고객 인사이트 분석 SaaS",
+   "category": "AI활용",
+   "repo": "ai-customer-insight-saas"
+  },
+  {
+   "projectId": "PRJ-0150",
+   "item": "AI 자동 웹툰 생성 서비스",
+   "category": "AI활용",
+   "repo": "ai-auto-webtoon-generator"
+  },
+  {
+   "projectId": "PRJ-0151",
+   "item": "AI 보이스클론 내레이션 판매",
+   "category": "AI활용",
+   "repo": "ai-voice-clone-narration"
+  },
+  {
+   "projectId": "PRJ-0152",
+   "item": "AI 제안서 자동 작성 SaaS",
+   "category": "AI활용",
+   "repo": "ai-proposal-writer-saas"
+  },
+  {
+   "projectId": "PRJ-0153",
+   "item": "AI 특허·논문 요약 서비스",
+   "category": "AI활용",
+   "repo": "ai-patent-paper-summarizer"
+  },
+  {
+   "projectId": "PRJ-0154",
+   "item": "AI 유튜브 스크립트 자동화",
+   "category": "AI활용",
+   "repo": "ai-youtube-script-automation"
+  },
+  {
+   "projectId": "PRJ-0155",
+   "item": "AI 소설·웹소설 작성 보조",
+   "category": "AI활용",
+   "repo": "ai-webnovel-writing-assistant"
+  },
+  {
+   "projectId": "PRJ-0156",
+   "item": "핸드메이드 POD 굿즈 판매",
+   "category": "이커머스",
+   "repo": "pod-handmade-goods-store"
+  },
+  {
+   "projectId": "PRJ-0157",
+   "item": "구독박스 자동화 서비스",
+   "category": "이커머스",
+   "repo": "subscription-box-automation"
+  },
+  {
+   "projectId": "PRJ-0158",
+   "item": "빈티지·리셀 자동화 스토어",
+   "category": "이커머스",
+   "repo": "vintage-resale-store-automation"
+  },
+  {
+   "projectId": "PRJ-0159",
+   "item": "펫 용품 특화 드롭쉬핑",
+   "category": "이커머스",
+   "repo": "pet-supplies-dropshipping"
+  },
+  {
+   "projectId": "PRJ-0160",
+   "item": "친환경 제품 드롭쉬핑",
+   "category": "이커머스",
+   "repo": "eco-product-dropshipping"
+  },
+  {
+   "projectId": "PRJ-0161",
+   "item": "자체 브랜드(PB) 위탁 생산",
+   "category": "이커머스",
+   "repo": "private-brand-oem-production"
+  },
+  {
+   "projectId": "PRJ-0162",
+   "item": "스마트스토어 광고 자동화",
+   "category": "이커머스",
+   "repo": "smartstore-ad-automation"
+  },
+  {
+   "projectId": "PRJ-0163",
+   "item": "해외 아마존 PL(프라이빗 레이블)",
+   "category": "이커머스",
+   "repo": "amazon-private-label-fba"
+  },
+  {
+   "projectId": "PRJ-0164",
+   "item": "Etsy 디지털 상품 자동화 스토어",
+   "category": "이커머스",
+   "repo": "etsy-digital-store-automation"
+  },
+  {
+   "projectId": "PRJ-0165",
+   "item": "중고 도서 자동화 리셀",
+   "category": "이커머스",
+   "repo": "used-book-resale-automation"
+  },
+  {
+   "projectId": "PRJ-0166",
+   "item": "배당 ETF 자동 재투자",
+   "category": "금융자동화",
+   "repo": "dividend-etf-drip-automation"
+  },
+  {
+   "projectId": "PRJ-0167",
+   "item": "리츠(REITs) 분산 자동 투자",
+   "category": "금융자동화",
+   "repo": "reits-diversified-auto-invest"
+  },
+  {
+   "projectId": "PRJ-0168",
+   "item": "퀀트 팩터 자동 포트폴리오",
+   "category": "금융자동화",
+   "repo": "quant-factor-portfolio"
+  },
+  {
+   "projectId": "PRJ-0169",
+   "item": "암호화폐 마켓메이킹 봇",
+   "category": "금융자동화",
+   "repo": "crypto-market-making-bot"
+  },
+  {
+   "projectId": "PRJ-0170",
+   "item": "소액 대출 자동 분산 투자",
+   "category": "금융자동화",
+   "repo": "micro-loan-auto-diversify"
+  },
+  {
+   "projectId": "PRJ-0171",
+   "item": "옵션 자동 매도 전략",
+   "category": "금융자동화",
+   "repo": "options-auto-selling-strategy"
+  },
+  {
+   "projectId": "PRJ-0172",
+   "item": "미국 채권 ETF 자동 적립",
+   "category": "금융자동화",
+   "repo": "us-bond-etf-auto-accumulate"
+  },
+  {
+   "projectId": "PRJ-0173",
+   "item": "스테이킹 자동 복리 운용",
+   "category": "금융자동화",
+   "repo": "staking-auto-compound"
+  },
+  {
+   "projectId": "PRJ-0174",
+   "item": "달러 자동 적립 환차익",
+   "category": "금융자동화",
+   "repo": "usd-auto-accumulate-fx-gain"
+  },
+  {
+   "projectId": "PRJ-0175",
+   "item": "소규모 헤지펀드 자동화",
+   "category": "금융자동화",
+   "repo": "mini-hedgefund-automation"
+  },
+  {
+   "projectId": "PRJ-0176",
+   "item": "온라인 마스터마인드 그룹",
+   "category": "커뮤니티플랫폼",
+   "repo": "online-mastermind-group"
+  },
+  {
+   "projectId": "PRJ-0177",
+   "item": "니치 포럼 사이트 운영",
+   "category": "커뮤니티플랫폼",
+   "repo": "niche-forum-site"
+  },
+  {
+   "projectId": "PRJ-0178",
+   "item": "온라인 독서 클럽 구독",
+   "category": "커뮤니티플랫폼",
+   "repo": "online-book-club-subscription"
+  },
+  {
+   "projectId": "PRJ-0179",
+   "item": "NFT 홀더 전용 커뮤니티",
+   "category": "커뮤니티플랫폼",
+   "repo": "nft-holder-community"
+  },
+  {
+   "projectId": "PRJ-0180",
+   "item": "전문가 Q&A 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "expert-qna-platform"
+  },
+  {
+   "projectId": "PRJ-0181",
+   "item": "유료 스터디 그룹 자동화",
+   "category": "커뮤니티플랫폼",
+   "repo": "paid-study-group-automation"
+  },
+  {
+   "projectId": "PRJ-0182",
+   "item": "펀딩·투자 소셜 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "funding-social-invest-platform"
+  },
+  {
+   "projectId": "PRJ-0183",
+   "item": "재능 공유 마켓플레이스",
+   "category": "커뮤니티플랫폼",
+   "repo": "talent-sharing-marketplace"
+  },
+  {
+   "projectId": "PRJ-0184",
+   "item": "지역 기반 소셜 커머스",
+   "category": "커뮤니티플랫폼",
+   "repo": "local-social-commerce"
+  },
+  {
+   "projectId": "PRJ-0185",
+   "item": "멘토링 자동 매칭 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "mentoring-auto-matching-platform"
+  },
+  {
+   "projectId": "PRJ-0186",
+   "item": "RPA 자동화 컨설팅 서비스",
+   "category": "업무자동화",
+   "repo": "rpa-consulting-service"
+  },
+  {
+   "projectId": "PRJ-0187",
+   "item": "Python 업무 자동화 스크립트 판매",
+   "category": "업무자동화",
+   "repo": "python-automation-script-shop"
+  },
+  {
+   "projectId": "PRJ-0188",
+   "item": "HR 온보딩 자동화 SaaS",
+   "category": "업무자동화",
+   "repo": "hr-onboarding-automation-saas"
+  },
+  {
+   "projectId": "PRJ-0189",
+   "item": "자동화 재고·발주 시스템",
+   "category": "업무자동화",
+   "repo": "inventory-purchase-order-automation"
+  },
+  {
+   "projectId": "PRJ-0190",
+   "item": "PowerAutomate 템플릿 판매",
+   "category": "업무자동화",
+   "repo": "power-automate-template-shop"
+  },
+  {
+   "projectId": "PRJ-0191",
+   "item": "자동화 보고서 생성 시스템",
+   "category": "업무자동화",
+   "repo": "automated-report-generator"
+  },
+  {
+   "projectId": "PRJ-0192",
+   "item": "카카오워크 봇 개발 판매",
+   "category": "업무자동화",
+   "repo": "kakaowork-bot-development"
+  },
+  {
+   "projectId": "PRJ-0193",
+   "item": "자동화 데이터 정제 서비스",
+   "category": "업무자동화",
+   "repo": "data-cleansing-service"
+  },
+  {
+   "projectId": "PRJ-0194",
+   "item": "AI 기반 ERP 연동 자동화",
+   "category": "업무자동화",
+   "repo": "ai-erp-integration-automation"
+  },
+  {
+   "projectId": "PRJ-0195",
+   "item": "고객 여정 자동화 CRM 구축",
+   "category": "업무자동화",
+   "repo": "crm-customer-journey-build"
+  },
+  {
+   "projectId": "PRJ-0196",
+   "item": "캐릭터 IP 라이선싱",
+   "category": "라이선싱",
+   "repo": "character-ip-licensing"
+  },
+  {
+   "projectId": "PRJ-0197",
+   "item": "사진 저작권 대행 서비스",
+   "category": "라이선싱",
+   "repo": "photo-copyright-agency"
+  },
+  {
+   "projectId": "PRJ-0198",
+   "item": "소프트웨어 특허 라이선싱",
+   "category": "라이선싱",
+   "repo": "software-patent-licensing"
+  },
+  {
+   "projectId": "PRJ-0199",
+   "item": "음악 저작권 신탁 수익",
+   "category": "라이선싱",
+   "repo": "music-copyright-trust-income"
+  },
+  {
+   "projectId": "PRJ-0200",
+   "item": "상표권 등록·라이선싱",
+   "category": "라이선싱",
+   "repo": "trademark-registration-licensing"
+  },
+  {
+   "projectId": "PRJ-0201",
+   "item": "MCP 서버 개발·판매",
+   "category": "소프트웨어SaaS",
+   "repo": "mcp-server-development-sales"
+  },
+  {
+   "projectId": "PRJ-0202",
+   "item": "소상공인 AI 에이전트 구축 대행",
+   "category": "업무자동화",
+   "repo": "smb-ai-agent-build-agency"
+  },
+  {
+   "projectId": "PRJ-0203",
+   "item": "증권사 API 체결내역 분석 SaaS",
+   "category": "금융자동화",
+   "repo": "broker-api-trade-analytics-saas"
+  },
+  {
+   "projectId": "PRJ-0204",
+   "item": "세금계산서·부가세 자동 정리 서비스",
+   "category": "업무자동화",
+   "repo": "tax-invoice-vat-organizer"
+  },
+  {
+   "projectId": "PRJ-0205",
+   "item": "채용공고 맞춤 이력서·자소서 AI",
+   "category": "AI활용",
+   "repo": "job-posting-resume-ai"
+  },
+  {
+   "projectId": "PRJ-0206",
+   "item": "앱 리뷰 분석·답글 자동화 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "app-review-analysis-reply-saas"
+  },
+  {
+   "projectId": "PRJ-0207",
+   "item": "AI 쇼츠 자동 제작 채널",
+   "category": "디지털콘텐츠",
+   "repo": "ai-shorts-auto-channel"
+  },
+  {
+   "projectId": "PRJ-0208",
+   "item": "Chrome 확장 프로그램 구독 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "chrome-extension-subscription"
+  },
+  {
+   "projectId": "PRJ-0209",
+   "item": "AI 검색 노출(GEO) 모니터링 서비스",
+   "category": "마케팅제휴",
+   "repo": "geo-ai-search-visibility-monitor"
+  },
+  {
+   "projectId": "PRJ-0210",
+   "item": "AI 상세페이지 자동 생성 서비스",
+   "category": "이커머스",
+   "repo": "ai-product-detail-page-generator"
+  },
+  {
+   "projectId": "PRJ-0211",
+   "item": "로컬 LLM 사내 구축 컨설팅",
+   "category": "업무자동화",
+   "repo": "local-llm-onprem-consulting"
+  },
+  {
+   "projectId": "PRJ-0212",
+   "item": "사내 문서 RAG 챗봇 판매",
+   "category": "AI활용",
+   "repo": "internal-doc-rag-chatbot"
+  },
+  {
+   "projectId": "PRJ-0213",
+   "item": "AI 음성 예약 전화 응대 봇",
+   "category": "AI활용",
+   "repo": "ai-voice-reservation-bot"
+  },
+  {
+   "projectId": "PRJ-0214",
+   "item": "마인크래프트 서버 플러그인 판매",
+   "category": "디지털콘텐츠",
+   "repo": "minecraft-server-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0215",
+   "item": "3D 프린팅 모델 판매·구독",
+   "category": "디지털콘텐츠",
+   "repo": "3d-printing-model-subscription"
+  },
+  {
+   "projectId": "PRJ-0216",
+   "item": "책 리뷰 블로그 SEO 자동화",
+   "category": "마케팅제휴",
+   "repo": "book-review-blog-seo-automation"
+  },
+  {
+   "projectId": "PRJ-0217",
+   "item": "AI 에이전트 품질·비용 모니터링 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "ai-agent-quality-cost-monitor"
+  },
+  {
+   "projectId": "PRJ-0218",
+   "item": "건강 데이터 기반 식당 메뉴 추천 앱",
+   "category": "AI활용",
+   "repo": "health-data-menu-recommendation-app"
+  },
+  {
+   "projectId": "PRJ-0219",
+   "item": "바코드 스캐너 연동 재고·입출고 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "barcode-scanner-inventory-app"
+  },
+  {
+   "projectId": "PRJ-0220",
+   "item": "금융 IT 업무 자동화 컨설팅",
+   "category": "업무자동화",
+   "repo": "fin-it-automation-consulting"
+  },
+  {
+   "projectId": "PRJ-0221",
+   "item": "AI 에이전트 스킬·템플릿 패키지 판매",
+   "category": "디지털콘텐츠",
+   "repo": "agent-skill-template-package"
+  },
+  {
+   "projectId": "PRJ-0222",
+   "item": "AI 에이전트 API 종량제 과금 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "agent-api-metered-billing"
+  },
+  {
+   "projectId": "PRJ-0223",
+   "item": "바이브코딩 MVP 제작 대행",
+   "category": "업무자동화",
+   "repo": "vibe-coding-mvp-agency"
+  },
+  {
+   "projectId": "PRJ-0224",
+   "item": "Notion 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "notion-template-shop"
+  },
+  {
+   "projectId": "PRJ-0225",
+   "item": "롱폼→숏폼 AI 클리핑 대행",
+   "category": "디지털콘텐츠",
+   "repo": "longform-to-shortform-clipping"
+  },
+  {
+   "projectId": "PRJ-0226",
+   "item": "AI UGC 광고 영상 제작 대행",
+   "category": "마케팅제휴",
+   "repo": "ai-ugc-ad-video-agency"
+  },
+  {
+   "projectId": "PRJ-0227",
+   "item": "자동 가격 모니터링·리프라이싱 도구",
+   "category": "이커머스",
+   "repo": "price-monitor-repricing-tool"
+  },
+  {
+   "projectId": "PRJ-0228",
+   "item": "AI 영상 자막·현지화 서비스",
+   "category": "AI활용",
+   "repo": "ai-video-subtitle-localization"
+  },
+  {
+   "projectId": "PRJ-0229",
+   "item": "AI 오디오북 제작·유통",
+   "category": "디지털콘텐츠",
+   "repo": "ai-audiobook-production-distribution"
+  },
+  {
+   "projectId": "PRJ-0230",
+   "item": "교사용 워크시트·학습자료 판매",
+   "category": "디지털콘텐츠",
+   "repo": "teacher-worksheet-materials-shop"
+  },
+  {
+   "projectId": "PRJ-0231",
+   "item": "AI 아바타 홍보영상 서비스",
+   "category": "AI활용",
+   "repo": "ai-avatar-promo-video-service"
+  },
+  {
+   "projectId": "PRJ-0232",
+   "item": "바이브코딩 앱 보일러플레이트 판매",
+   "category": "디지털콘텐츠",
+   "repo": "vibe-coding-app-boilerplate"
+  },
+  {
+   "projectId": "PRJ-0233",
+   "item": "AI 학습 데이터 라벨링·큐레이션",
+   "category": "AI활용",
+   "repo": "ai-training-data-labeling-curation"
+  },
+  {
+   "projectId": "PRJ-0234",
+   "item": "가상 AI 인플루언서 운영",
+   "category": "마케팅제휴",
+   "repo": "virtual-ai-influencer-ops"
+  },
+  {
+   "projectId": "PRJ-0235",
+   "item": "유료 큐레이션 뉴스레터",
+   "category": "커뮤니티플랫폼",
+   "repo": "paid-curation-newsletter"
+  },
+  {
+   "projectId": "PRJ-0236",
+   "item": "나라장터·공공입찰 알림 서비스",
+   "category": "업무자동화",
+   "repo": "narajangteo-bid-alert-service"
+  },
+  {
+   "projectId": "PRJ-0237",
+   "item": "AI 상품 소싱·시장성 분석 리포트",
+   "category": "이커머스",
+   "repo": "ai-product-sourcing-market-report"
+  },
+  {
+   "projectId": "PRJ-0238",
+   "item": "크롤링 데이터 API 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "crawled-data-api-sales"
+  },
+  {
+   "projectId": "PRJ-0239",
+   "item": "AI 학습용 데이터셋 라이선싱",
+   "category": "라이선싱",
+   "repo": "ai-training-dataset-licensing"
+  },
+  {
+   "projectId": "PRJ-0240",
+   "item": "AI 스타일·캐릭터 모델(LoRA) 판매",
+   "category": "라이선싱",
+   "repo": "ai-style-lora-model-sales"
+  },
+  {
+   "projectId": "PRJ-0241",
+   "item": "AI 에이전트 감사로그·권한 관리 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "agent-audit-log-permission-governance"
+  },
+  {
+   "projectId": "PRJ-0242",
+   "item": "AI 에이전트 평가·테스트셋 구축 대행",
+   "category": "업무자동화",
+   "repo": "agent-evaluation-testset-agency"
+  },
+  {
+   "projectId": "PRJ-0243",
+   "item": "업종별 RAG 지식봇 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "industry-rag-bot-template"
+  },
+  {
+   "projectId": "PRJ-0244",
+   "item": "AI 쇼핑 에이전트용 상품 데이터 최적화 서비스",
+   "category": "이커머스",
+   "repo": "ai-shopping-agent-product-data-optimizer"
+  },
+  {
+   "projectId": "PRJ-0245",
+   "item": "AI 검색 최적화(GEO) 콘텐츠 대행",
+   "category": "마케팅제휴",
+   "repo": "geo-content-agency"
+  },
+  {
+   "projectId": "PRJ-0246",
+   "item": "AI 음성 에이전트 시나리오 설계 대행",
+   "category": "업무자동화",
+   "repo": "voice-agent-scenario-design-agency"
+  },
+  {
+   "projectId": "PRJ-0247",
+   "item": "온디바이스 AI 앱 번들 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "ondevice-ai-app-bundle"
+  },
+  {
+   "projectId": "PRJ-0248",
+   "item": "AI 영상 쇼츠 A/B 훅 테스트 서비스",
+   "category": "마케팅제휴",
+   "repo": "shortform-hook-ab-test-service"
+  },
+  {
+   "projectId": "PRJ-0249",
+   "item": "인보이스 이메일 자동 수집·장부 연동 서비스",
+   "category": "금융자동화",
+   "repo": "invoice-email-ledger-sync"
+  },
+  {
+   "projectId": "PRJ-0250",
+   "item": "미수금 독촉·입금 확인 자동화 도구",
+   "category": "금융자동화",
+   "repo": "receivables-reminder-automation"
+  },
+  {
+   "projectId": "PRJ-0251",
+   "item": "1인 사업자 AI 비서 구독 서비스",
+   "category": "AI활용",
+   "repo": "solo-business-ai-assistant"
+  },
+  {
+   "projectId": "PRJ-0252",
+   "item": "AI 코딩 에이전트 지침서·룰 파일 마켓",
+   "category": "라이선싱",
+   "repo": "coding-agent-rules-marketplace"
+  },
+  {
+   "projectId": "PRJ-0253",
+   "item": "스마트스토어 CS 답변 자동화 도구",
+   "category": "이커머스",
+   "repo": "smartstore-cs-reply-automation"
+  },
+  {
+   "projectId": "PRJ-0254",
+   "item": "AI 이력서 사진·포트폴리오 사이트 생성 서비스",
+   "category": "AI활용",
+   "repo": "ai-resume-photo-portfolio-site"
+  },
+  {
+   "projectId": "PRJ-0255",
+   "item": "동네 소상공인 AI 도입 교육 커뮤니티",
+   "category": "커뮤니티플랫폼",
+   "repo": "smb-ai-adoption-community"
+  },
+  {
+   "projectId": "PRJ-0256",
+   "item": "AI 에이전트 마켓플레이스 입점 상품 제작",
+   "category": "소프트웨어SaaS",
+   "repo": "agent-marketplace-listing-products"
+  },
+  {
+   "projectId": "PRJ-0257",
+   "item": "전자상거래 반품·교환 처리 자동화",
+   "category": "이커머스",
+   "repo": "ecommerce-return-exchange-automation"
+  },
+  {
+   "projectId": "PRJ-0258",
+   "item": "개인 데이터 보관함·AI 메모리 정리 서비스",
+   "category": "AI활용",
+   "repo": "personal-data-vault-ai-memory"
+  },
+  {
+   "projectId": "PRJ-0259",
+   "item": "소규모 팀 월간 KPI 자동 보고 구축 대행",
+   "category": "업무자동화",
+   "repo": "monthly-kpi-auto-report-agency"
+  },
+  {
+   "projectId": "PRJ-0260",
+   "item": "구독 서비스 이탈·MRR 시뮬레이터",
+   "category": "소프트웨어SaaS",
+   "repo": "subscription-mrr-churn-simulator"
+  },
+  {
+   "projectId": "PRJ-0261",
+   "item": "프리랜서 시급·견적 산정 도구",
+   "category": "업무자동화",
+   "repo": "freelancer-rate-quote-calculator"
+  },
+  {
+   "projectId": "PRJ-0262",
+   "item": "1인 사업자 세금·신고 일정 달력",
+   "category": "업무자동화",
+   "repo": "solo-tax-calendar-reminder"
+  },
+  {
+   "projectId": "PRJ-0263",
+   "item": "재고 소진일 예측 계산기",
+   "category": "이커머스",
+   "repo": "stock-runout-predictor"
+  },
+  {
+   "projectId": "PRJ-0264",
+   "item": "배달앱 수수료 비교 계산기",
+   "category": "이커머스",
+   "repo": "delivery-app-fee-comparison"
+  },
+  {
+   "projectId": "PRJ-0265",
+   "item": "로컬 비즈니스 구글·네이버 플레이스 관리 대행",
+   "category": "마케팅제휴",
+   "repo": "place-listing-management-agency"
+  },
+  {
+   "projectId": "PRJ-0266",
+   "item": "쇼핑몰 고객 이탈 예측·재구매 알림 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "churn-prediction-repurchase-alert"
+  },
+  {
+   "projectId": "PRJ-0267",
+   "item": "챗GPT 앱 연동 서비스 제작·판매",
+   "category": "AI활용",
+   "repo": "chatgpt-app-integration-service"
+  },
+  {
+   "projectId": "PRJ-0268",
+   "item": "AI 가상 모델 착용샷 제작 서비스",
+   "category": "이커머스",
+   "repo": "ai-virtual-model-fitting-shots"
+  },
+  {
+   "projectId": "PRJ-0269",
+   "item": "라이브커머스 대본·자막 자동화 서비스",
+   "category": "이커머스",
+   "repo": "livecommerce-script-caption-automation"
+  },
+  {
+   "projectId": "PRJ-0270",
+   "item": "개인사업자 종합소득세 모의계산 서비스",
+   "category": "금융자동화",
+   "repo": "income-tax-simulation-service"
+  },
+  {
+   "projectId": "PRJ-0271",
+   "item": "ETF 포트폴리오 리밸런싱 알림 서비스",
+   "category": "금융자동화",
+   "repo": "etf-rebalancing-alert-service"
+  },
+  {
+   "projectId": "PRJ-0272",
+   "item": "웹 접근성 점검·개선 제안 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "web-accessibility-audit-saas"
+  },
+  {
+   "projectId": "PRJ-0273",
+   "item": "회의 음성 기반 액션아이템 티켓 자동 생성",
+   "category": "업무자동화",
+   "repo": "meeting-action-item-ticket-generator"
+  },
+  {
+   "projectId": "PRJ-0274",
+   "item": "개인화 콜드메일 작성·발송 대행",
+   "category": "마케팅제휴",
+   "repo": "personalized-cold-email-agency"
+  },
+  {
+   "projectId": "PRJ-0275",
+   "item": "웹소설·웹툰 AI 번역 현지화 서비스",
+   "category": "AI활용",
+   "repo": "webnovel-webtoon-ai-translation"
+  },
+  {
+   "projectId": "PRJ-0276",
+   "item": "사내 AI 사용 정책·가이드 문서 컨설팅",
+   "category": "업무자동화",
+   "repo": "corporate-ai-policy-guide-consulting"
+  },
+  {
+   "projectId": "PRJ-0277",
+   "item": "MCP 서버 스타터킷 판매",
+   "category": "디지털콘텐츠",
+   "repo": "mcp-server-starter-kit"
+  },
+  {
+   "projectId": "PRJ-0278",
+   "item": "AI 에이전트 실무 유료 멤버십 커뮤니티",
+   "category": "커뮤니티플랫폼",
+   "repo": "ai-agent-paid-membership-community"
+  },
+  {
+   "projectId": "PRJ-0279",
+   "item": "합성 데이터 생성·판매 서비스",
+   "category": "AI활용",
+   "repo": "synthetic-data-generation-sales"
+  },
+  {
+   "projectId": "PRJ-0280",
+   "item": "중고거래 시세 분석·자동 게시 도구",
+   "category": "이커머스",
+   "repo": "secondhand-price-auto-posting-tool"
+  },
+  {
+   "projectId": "PRJ-0281",
+   "item": "AI 사진 복원·컬러화 서비스",
+   "category": "AI활용",
+   "repo": "ai-photo-restoration-colorization"
+  },
+  {
+   "projectId": "PRJ-0282",
+   "item": "반려동물 AI 캐릭터 굿즈 주문제작",
+   "category": "이커머스",
+   "repo": "pet-ai-character-goods-custom"
+  },
+  {
+   "projectId": "PRJ-0283",
+   "item": "유튜브 댓글 분석·답글 초안 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "youtube-comment-analysis-reply-tool"
+  },
+  {
+   "projectId": "PRJ-0284",
+   "item": "AI 팟캐스트 자동 제작 채널",
+   "category": "디지털콘텐츠",
+   "repo": "ai-podcast-auto-channel"
+  },
+  {
+   "projectId": "PRJ-0285",
+   "item": "쇼핑몰 AI 상품 추천 챗봇 위젯",
+   "category": "소프트웨어SaaS",
+   "repo": "shop-ai-product-recommendation-widget"
+  },
+  {
+   "projectId": "PRJ-0286",
+   "item": "전문가 지식 AI 클론 챗봇 판매",
+   "category": "AI활용",
+   "repo": "expert-knowledge-ai-clone-chatbot"
+  },
+  {
+   "projectId": "PRJ-0287",
+   "item": "다국어 QR 메뉴판·번역 서비스",
+   "category": "AI활용",
+   "repo": "multilingual-qr-menu-translation"
+  },
+  {
+   "projectId": "PRJ-0288",
+   "item": "공인중개사 매물 홍보 콘텐츠 자동화",
+   "category": "업무자동화",
+   "repo": "realtor-listing-content-automation"
+  },
+  {
+   "projectId": "PRJ-0289",
+   "item": "법인·사업자 정기 신고 일정 알림 서비스",
+   "category": "금융자동화",
+   "repo": "corporate-tax-filing-calendar-alert"
+  },
+  {
+   "projectId": "PRJ-0290",
+   "item": "해외 셀러 정산·환율 손익 자동 리포트",
+   "category": "금융자동화",
+   "repo": "overseas-seller-settlement-fx-report"
+  },
+  {
+   "projectId": "PRJ-0291",
+   "item": "영업 통화 녹취 요약·코칭 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "sales-call-summary-coaching-saas"
+  },
+  {
+   "projectId": "PRJ-0292",
+   "item": "상표 유사도 사전 검토 서비스",
+   "category": "라이선싱",
+   "repo": "trademark-similarity-precheck"
+  },
+  {
+   "projectId": "PRJ-0293",
+   "item": "제품 목업·연출컷 템플릿 팩 판매",
+   "category": "디지털콘텐츠",
+   "repo": "product-mockup-scene-template-pack"
+  },
+  {
+   "projectId": "PRJ-0294",
+   "item": "크리에이터 협찬 매칭 플랫폼",
+   "category": "커뮤니티플랫폼",
+   "repo": "creator-sponsorship-matching-platform"
+  },
+  {
+   "projectId": "PRJ-0295",
+   "item": "학원·교습소 상담 응대 챗봇 구축",
+   "category": "업무자동화",
+   "repo": "academy-consultation-chatbot-build"
+  },
+  {
+   "projectId": "PRJ-0296",
+   "item": "AI 일정 최적화 개인 비서 앱",
+   "category": "AI활용",
+   "repo": "ai-schedule-optimizer-assistant"
+  },
+  {
+   "projectId": "PRJ-0297",
+   "item": "중소기업 ESG·인증 서류 자동 작성 대행",
+   "category": "업무자동화",
+   "repo": "esg-certification-document-agency"
+  },
+  {
+   "projectId": "PRJ-0298",
+   "item": "스마트홈 자동화 설치·설정 대행",
+   "category": "업무자동화",
+   "repo": "smarthome-automation-setup-agency"
+  },
+  {
+   "projectId": "PRJ-0299",
+   "item": "전자책 다국어 번역·출판 서비스",
+   "category": "디지털콘텐츠",
+   "repo": "ebook-multilingual-translation-publishing"
+  },
+  {
+   "projectId": "PRJ-0300",
+   "item": "구독 해지 방어·리텐션 메시지 자동화 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "churn-defense-retention-messaging"
+  },
+  {
+   "projectId": "PRJ-0301",
+   "item": "중소기업 AI 도입 진단·로드맵 컨설팅",
+   "category": "업무자동화",
+   "repo": "smb-ai-adoption-roadmap-consulting"
+  },
+  {
+   "projectId": "PRJ-0302",
+   "item": "AI 검색 친화 웹사이트 구조 개선 대행",
+   "category": "마케팅제휴",
+   "repo": "ai-search-friendly-site-structure"
+  },
+  {
+   "projectId": "PRJ-0303",
+   "item": "AI 생성물 저작권·출처 사전 점검 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "ai-content-copyright-precheck"
+  },
+  {
+   "projectId": "PRJ-0304",
+   "item": "AI 생성 이미지·영상 판별 API",
+   "category": "소프트웨어SaaS",
+   "repo": "ai-generated-media-detection-api"
+  },
+  {
+   "projectId": "PRJ-0305",
+   "item": "내용증명·민원 서류 초안 작성 서비스",
+   "category": "AI활용",
+   "repo": "legal-notice-complaint-draft-service"
+  },
+  {
+   "projectId": "PRJ-0306",
+   "item": "온라인 강의 챕터·퀴즈 자동 생성 서비스",
+   "category": "AI활용",
+   "repo": "course-chapter-quiz-generator"
+  },
+  {
+   "projectId": "PRJ-0307",
+   "item": "전기차 충전소 상태 알림·경로 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "ev-charger-status-route-app"
+  },
+  {
+   "projectId": "PRJ-0308",
+   "item": "소규모 제조업 불량 이미지 검수 서비스",
+   "category": "AI활용",
+   "repo": "manufacturing-defect-image-inspection"
+  },
+  {
+   "projectId": "PRJ-0309",
+   "item": "병원·한의원 블로그·SNS 콘텐츠 대행",
+   "category": "마케팅제휴",
+   "repo": "clinic-blog-sns-content-agency"
+  },
+  {
+   "projectId": "PRJ-0310",
+   "item": "기존 블로그 글 최신화·SEO 리프레시 서비스",
+   "category": "마케팅제휴",
+   "repo": "blog-post-seo-refresh-service"
+  },
+  {
+   "projectId": "PRJ-0311",
+   "item": "사내 AI 챗봇 보안 점검(프롬프트 공격 테스트)",
+   "category": "업무자동화",
+   "repo": "chatbot-security-prompt-attack-test"
+  },
+  {
+   "projectId": "PRJ-0312",
+   "item": "제품 데모 영상 자동 제작 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "product-demo-video-saas"
+  },
+  {
+   "projectId": "PRJ-0313",
+   "item": "숏폼 트렌드 분석 리포트 구독",
+   "category": "디지털콘텐츠",
+   "repo": "shortform-trend-report-subscription"
+  },
+  {
+   "projectId": "PRJ-0314",
+   "item": "AI 코딩 에이전트 코드 이전·리팩터링 대행",
+   "category": "업무자동화",
+   "repo": "coding-agent-code-migration-refactor"
+  },
+  {
+   "projectId": "PRJ-0315",
+   "item": "게임 NPC 음성 대사 에셋 판매",
+   "category": "디지털콘텐츠",
+   "repo": "game-npc-voice-asset-sales"
+  },
+  {
+   "projectId": "PRJ-0316",
+   "item": "해외 직구 관세·배송비 계산 도구",
+   "category": "이커머스",
+   "repo": "customs-shipping-cost-calculator"
+  },
+  {
+   "projectId": "PRJ-0317",
+   "item": "프리랜서 계약·정산 자동화 도구",
+   "category": "금융자동화",
+   "repo": "freelancer-contract-settlement-tool"
+  },
+  {
+   "projectId": "PRJ-0318",
+   "item": "임대 월세 수금·관리 자동화 서비스",
+   "category": "금융자동화",
+   "repo": "rent-collection-management-automation"
+  },
+  {
+   "projectId": "PRJ-0319",
+   "item": "지역 오디오 가이드 제작·판매",
+   "category": "디지털콘텐츠",
+   "repo": "local-audio-guide-production"
+  },
+  {
+   "projectId": "PRJ-0320",
+   "item": "지자체·공공기관 AI 민원 응대 솔루션 라이선스",
+   "category": "라이선싱",
+   "repo": "public-sector-ai-civil-service-license"
+  },
+  {
+   "projectId": "PRJ-0321",
+   "item": "텔레그램 미니앱·봇 유료 기능(Stars 결제) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "telegram-miniapp-stars-paid-features"
+  },
+  {
+   "projectId": "PRJ-0322",
+   "item": "구글 워크스페이스 애드온(시트·독스·Gmail) 구독 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "google-workspace-addon-subscription"
+  },
+  {
+   "projectId": "PRJ-0323",
+   "item": "OG 이미지(소셜 미리보기) 자동 생성 API 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "og-image-generator-api"
+  },
+  {
+   "projectId": "PRJ-0324",
+   "item": "웹훅 수신·재시도 중계 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "webhook-relay-retry-service"
+  },
+  {
+   "projectId": "PRJ-0325",
+   "item": "Stripe 앱 마켓 입점용 매출 분석·정리 앱",
+   "category": "금융자동화",
+   "repo": "stripe-app-revenue-insight"
+  },
+  {
+   "projectId": "PRJ-0326",
+   "item": "디스코드 프리미엄 앱(서버 구독 기능) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "discord-premium-app-subscription"
+  },
+  {
+   "projectId": "PRJ-0327",
+   "item": "GitHub 마켓플레이스 유료 앱·Action 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "github-marketplace-paid-app"
+  },
+  {
+   "projectId": "PRJ-0328",
+   "item": "프레이머(Framer) 템플릿·플러그인 판매",
+   "category": "디지털콘텐츠",
+   "repo": "framer-template-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0329",
+   "item": "캔바(Canva) 앱 개발·수익화",
+   "category": "소프트웨어SaaS",
+   "repo": "canva-app-development-monetization"
+  },
+  {
+   "projectId": "PRJ-0330",
+   "item": "마이크로소프트 마켓플레이스 Teams·SaaS 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "ms-marketplace-teams-saas-app"
+  },
+  {
+   "projectId": "PRJ-0331",
+   "item": "아틀라시안 마켓플레이스 Jira·Confluence 앱(Forge) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "atlassian-marketplace-forge-app"
+  },
+  {
+   "projectId": "PRJ-0332",
+   "item": "Wix 앱 마켓 앱 개발·판매",
+   "category": "소프트웨어SaaS",
+   "repo": "wix-app-market-app-sales"
+  },
+  {
+   "projectId": "PRJ-0333",
+   "item": "HubSpot 앱 마켓플레이스 연동 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "hubspot-marketplace-integration-app"
+  },
+  {
+   "projectId": "PRJ-0334",
+   "item": "마이크로소프트 스토어 Windows 유틸 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "microsoft-store-windows-utility-app"
+  },
+  {
+   "projectId": "PRJ-0335",
+   "item": "웹플로우(Webflow) 앱 마켓 앱 개발·판매",
+   "category": "소프트웨어SaaS",
+   "repo": "webflow-app-marketplace-sales"
+  },
+  {
+   "projectId": "PRJ-0336",
+   "item": "카페24(Cafe24) 앱스토어 쇼핑몰 운영 보조 앱 판매",
+   "category": "이커머스",
+   "repo": "cafe24-appstore-merchant-app"
+  },
+  {
+   "projectId": "PRJ-0337",
+   "item": "버블(Bubble) 마켓플레이스 플러그인·템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "bubble-marketplace-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0338",
+   "item": "젠데스크(Zendesk) 마켓플레이스 유료 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "zendesk-marketplace-paid-app"
+  },
+  {
+   "projectId": "PRJ-0339",
+   "item": "먼데이닷컴(monday.com) 앱 마켓 수익배분 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "monday-marketplace-revshare-app"
+  },
+  {
+   "projectId": "PRJ-0340",
+   "item": "어도비 익스프레스(Adobe Express) 애드온 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "adobe-express-addon-sales"
+  },
+  {
+   "projectId": "PRJ-0341",
+   "item": "브라우저 로컬 처리 파일 변환·압축 도구 사이트(WebAssembly)",
+   "category": "소프트웨어SaaS",
+   "repo": "browser-local-file-converter-wasm"
+  },
+  {
+   "projectId": "PRJ-0342",
+   "item": "구글 시트 → JSON API 변환 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "sheet-to-json-api-service"
+  },
+  {
+   "projectId": "PRJ-0343",
+   "item": "노션 페이지 → 웹사이트 변환 호스팅 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "notion-to-website-hosting"
+  },
+  {
+   "projectId": "PRJ-0344",
+   "item": "데이터 붙여넣기 AI 차트 임베드 위젯 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "ai-chart-embed-widget"
+  },
+  {
+   "projectId": "PRJ-0345",
+   "item": "웹 성능(Core Web Vitals) AI 진단·개선 리포트 SaaS",
+   "category": "소프트웨어SaaS",
+   "repo": "web-vitals-ai-audit-report"
+  },
+  {
+   "projectId": "PRJ-0346",
+   "item": "미로(Miro) 마켓플레이스 앱 개발·구독 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "miro-marketplace-paid-app"
+  },
+  {
+   "projectId": "PRJ-0347",
+   "item": "로블록스 크리에이터 스토어 에셋·스튜디오 플러그인 판매",
+   "category": "디지털콘텐츠",
+   "repo": "roblox-creator-store-asset-plugin"
+  },
+  {
+   "projectId": "PRJ-0348",
+   "item": "젯브레인스(JetBrains) 마켓플레이스 유료 플러그인 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "jetbrains-marketplace-paid-plugin"
+  },
+  {
+   "projectId": "PRJ-0349",
+   "item": "프레시웍스(Freshworks) 마켓 유료 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "freshworks-paid-apps-program"
+  },
+  {
+   "projectId": "PRJ-0350",
+   "item": "트위치(Twitch) 확장 프로그램 Bits 연동 수익화",
+   "category": "소프트웨어SaaS",
+   "repo": "twitch-extension-bits-monetization"
+  },
+  {
+   "projectId": "PRJ-0351",
+   "item": "웹(Whop) 앱스토어 앱 개발·수익배분 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "whop-app-store-revenue-share-app"
+  },
+  {
+   "projectId": "PRJ-0352",
+   "item": "트렐로(Trello) 파워업 유료 기능 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "trello-power-up-paid-features"
+  },
+  {
+   "projectId": "PRJ-0353",
+   "item": "빅커머스(BigCommerce) 앱 마켓 통합청구(Unified Billing) 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "bigcommerce-unified-billing-app"
+  },
+  {
+   "projectId": "PRJ-0354",
+   "item": "제로(Xero) 앱 연동 회계 자동화 앱 판매",
+   "category": "금융자동화",
+   "repo": "xero-api-accounting-sync-app"
+  },
+  {
+   "projectId": "PRJ-0355",
+   "item": "토스 앱인토스 미니앱 제작·인앱광고 수익화",
+   "category": "소프트웨어SaaS",
+   "repo": "apps-in-toss-miniapp-ads"
+  },
+  {
+   "projectId": "PRJ-0356",
+   "item": "고객 피드백·기능 요청 공개 보드 서비스(AI 중복 묶기)",
+   "category": "소프트웨어SaaS",
+   "repo": "feedback-roadmap-board-ai"
+  },
+  {
+   "projectId": "PRJ-0357",
+   "item": "개인정보처리방침·쿠키 동의 배너 생성 서비스(국내 사이트용)",
+   "category": "소프트웨어SaaS",
+   "repo": "privacy-policy-cookie-banner-kr"
+  },
+  {
+   "projectId": "PRJ-0358",
+   "item": "가짜 API(Mock API) 서버 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "mock-api-server-service"
+  },
+  {
+   "projectId": "PRJ-0359",
+   "item": "HTML·웹페이지 → PDF 변환 API 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "html-to-pdf-api-service"
+  },
+  {
+   "projectId": "PRJ-0360",
+   "item": "레일웨이(Railway) 템플릿 마켓 배포 수수료(25% 커미션) 오픈소스 템플릿 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "railway-template-kickback-oss"
+  },
+  {
+   "projectId": "PRJ-0361",
+   "item": "네이버 커머스솔루션마켓 입점용 스마트스토어 셀러 지원 솔루션 구독 판매",
+   "category": "이커머스",
+   "repo": "naver-commerce-solution-market-app"
+  },
+  {
+   "projectId": "PRJ-0362",
+   "item": "조호(Zoho) 마켓플레이스 유료 확장(CRM·데스크 연동) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "zoho-marketplace-paid-extension"
+  },
+  {
+   "projectId": "PRJ-0363",
+   "item": "itch.io HTML5 미니게임·인터랙티브 도구 판매",
+   "category": "디지털콘텐츠",
+   "repo": "itchio-html5-minigame-sales"
+  },
+  {
+   "projectId": "PRJ-0364",
+   "item": "홈어시스턴트(Home Assistant) 대시보드·블루프린트 템플릿 판매",
+   "category": "디지털콘텐츠",
+   "repo": "home-assistant-dashboard-blueprint-pack"
+  },
+  {
+   "projectId": "PRJ-0365",
+   "item": "스트리머 오버레이·알림 위젯 팩 판매(AI 보조 디자인)",
+   "category": "디지털콘텐츠",
+   "repo": "stream-overlay-alert-widget-pack"
+  },
+  {
+   "projectId": "PRJ-0366",
+   "item": "아임웹(Imweb) 앱스토어 입점 쇼핑몰 운영 보조 앱 판매",
+   "category": "이커머스",
+   "repo": "imweb-appstore-merchant-app"
+  },
+  {
+   "projectId": "PRJ-0367",
+   "item": "파이프드라이브(Pipedrive) 마켓플레이스 CRM 연동 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "pipedrive-marketplace-crm-app"
+  },
+  {
+   "projectId": "PRJ-0368",
+   "item": "포트나이트 UEFN 크리에이터 섬(아일랜드) 제작·참여도 수익",
+   "category": "디지털콘텐츠",
+   "repo": "fortnite-uefn-island-engagement-payout"
+  },
+  {
+   "projectId": "PRJ-0369",
+   "item": "오픈소스 바운티(Algora 등) AI 보조 수주",
+   "category": "업무자동화",
+   "repo": "oss-bounty-ai-assisted-hunting"
+  },
+  {
+   "projectId": "PRJ-0370",
+   "item": "클로버(Clover) 앱 마켓 POS 연동 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "clover-app-market-pos-app"
+  },
+  {
+   "projectId": "PRJ-0371",
+   "item": "줌(Zoom) 앱 마켓플레이스 유료 앱(회의 요약·후속 정리) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "zoom-marketplace-paid-app"
+  },
+  {
+   "projectId": "PRJ-0372",
+   "item": "AWS 마켓플레이스 AI 에이전트·도구 상품 등록 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "aws-marketplace-ai-agent-listing"
+  },
+  {
+   "projectId": "PRJ-0373",
+   "item": "Apify 스토어 자동화 도구(Actor) 건당 과금 판매",
+   "category": "업무자동화",
+   "repo": "apify-store-actor-pay-per-event"
+  },
+  {
+   "projectId": "PRJ-0374",
+   "item": "슈퍼하이브(블렌더 마켓) Blender 애드온 판매",
+   "category": "디지털콘텐츠",
+   "repo": "superhive-blender-addon-sales"
+  },
+  {
+   "projectId": "PRJ-0375",
+   "item": "Shopify 테마 스토어 테마 판매",
+   "category": "디지털콘텐츠",
+   "repo": "shopify-theme-store-theme-sales"
+  },
+  {
+   "projectId": "PRJ-0376",
+   "item": "어도비 커머스(Adobe Commerce) 마켓플레이스 확장 연간 구독 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "adobe-commerce-marketplace-extension"
+  },
+  {
+   "projectId": "PRJ-0377",
+   "item": "파워BI(Power BI) 커스텀 비주얼 마켓 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "power-bi-custom-visual-appsource"
+  },
+  {
+   "projectId": "PRJ-0378",
+   "item": "그라파나(Grafana) 마켓플레이스 유료 플러그인 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "grafana-marketplace-paid-plugin"
+  },
+  {
+   "projectId": "PRJ-0379",
+   "item": "무들(Moodle) 마켓플레이스 AI 학습 보조 유료 플러그인 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "moodle-marketplace-ai-plugin"
+  },
+  {
+   "projectId": "PRJ-0380",
+   "item": "Fab(에픽게임즈) 언리얼 엔진 에디터 도구·플러그인 판매",
+   "category": "디지털콘텐츠",
+   "repo": "fab-unreal-editor-plugin-sales"
+  },
+  {
+   "projectId": "PRJ-0381",
+   "item": "오두(Odoo) 앱스토어 유료 모듈(회계·재고 보조) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "odoo-apps-paid-module-sales"
+  },
+  {
+   "projectId": "PRJ-0382",
+   "item": "스케치업(SketchUp) 익스텐션 웨어하우스 유료 확장 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "sketchup-extension-warehouse-paid-extension"
+  },
+  {
+   "projectId": "PRJ-0383",
+   "item": "유니티(Unity) 애셋 스토어 에디터 도구·에셋 판매",
+   "category": "디지털콘텐츠",
+   "repo": "unity-asset-store-editor-tool-sales"
+  },
+  {
+   "projectId": "PRJ-0384",
+   "item": "버셀(Vercel) 마켓플레이스 네이티브 통합 상품 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "vercel-marketplace-native-integration-product"
+  },
+  {
+   "projectId": "PRJ-0385",
+   "item": "스퀘어(Square) 앱 마켓플레이스 판매자 보조 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "square-app-marketplace-seller-app"
+  },
+  {
+   "projectId": "PRJ-0386",
+   "item": "샤프웨어(Shopware) 스토어 유료 확장 판매",
+   "category": "이커머스",
+   "repo": "shopware-store-paid-extension-sales"
+  },
+  {
+   "projectId": "PRJ-0387",
+   "item": "프레스타샵(PrestaShop) 애드온 마켓 모듈 판매",
+   "category": "이커머스",
+   "repo": "prestashop-addons-module-sales"
+  },
+  {
+   "projectId": "PRJ-0388",
+   "item": "비트릭스24(Bitrix24) 마켓 CRM 중복 연락처·딜 정리 AI 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "bitrix24-market-crm-dedupe-app"
+  },
+  {
+   "projectId": "PRJ-0389",
+   "item": "에이드(Ecwid) 앱 마켓 재입고 알림·수요 예측 앱 판매",
+   "category": "이커머스",
+   "repo": "ecwid-app-market-restock-alert-app"
+  },
+  {
+   "projectId": "PRJ-0390",
+   "item": "하이레벨(HighLevel) 앱 마켓플레이스 AI 보조 앱(사용량 과금) 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "highlevel-marketplace-usage-billing-app"
+  },
+  {
+   "projectId": "PRJ-0391",
+   "item": "라이브챗(LiveChat) 마켓플레이스 상담 후 만족도(CSAT) 설문·감정 태깅 앱 판매",
+   "category": "소프트웨어SaaS",
+   "repo": "livechat-marketplace-csat-sentiment-app"
+  },
+  {
+   "projectId": "PRJ-0392",
+   "item": "살라(Salla) 앱 스토어 정기 주문·구독 관리 앱 판매",
+   "category": "이커머스",
+   "repo": "salla-app-store-subscription-order-app"
+  },
+  {
+   "projectId": "PRJ-0393",
+   "item": "행사 진행표(타임라인) 자동 생성 도구",
+   "category": "업무자동화",
+   "repo": "event-runsheet-generator"
+  },
+  {
+   "projectId": "PRJ-0394",
+   "item": "프리랜서 시급·견적 단가 산출기",
+   "category": "금융자동화",
+   "repo": "freelancer-unit-price-estimator"
+  },
+  {
+   "projectId": "PRJ-0395",
+   "item": "블로그 제목·가독성 점검 도구",
+   "category": "마케팅제휴",
+   "repo": "blog-title-readability-checker"
+  },
+  {
+   "projectId": "PRJ-0396",
+   "item": "중고차 구매 전 점검표·비용 계산 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "used-car-checklist-cost-app"
+  },
+  {
+   "projectId": "PRJ-0397",
+   "item": "독서 기록·인용 노트 정리 앱",
+   "category": "디지털콘텐츠",
+   "repo": "reading-log-quote-notes"
+  },
+  {
+   "projectId": "PRJ-0398",
+   "item": "학원·공방 수강권 잔여 횟수 관리 도구",
+   "category": "업무자동화",
+   "repo": "class-pass-balance-tracker"
+  },
+  {
+   "projectId": "PRJ-0399",
+   "item": "전세·월세 계약 만료일 알림 캘린더 도구",
+   "category": "금융자동화",
+   "repo": "lease-expiry-reminder-calendar"
+  },
+  {
+   "projectId": "PRJ-0400",
+   "item": "팟캐스트 에피소드 쇼노트 정리 도구",
+   "category": "디지털콘텐츠",
+   "repo": "podcast-show-notes-organizer"
+  },
+  {
+   "projectId": "PRJ-0401",
+   "item": "중소기업 연차·휴가 잔여 계산기",
+   "category": "업무자동화",
+   "repo": "leave-balance-calculator"
+  },
+  {
+   "projectId": "PRJ-0402",
+   "item": "정기구독 지출 점검·해지 일정 정리 도구",
+   "category": "금융자동화",
+   "repo": "subscription-spend-review-tool"
+  },
+  {
+   "projectId": "PRJ-0403",
+   "item": "하루 지출 한도·남은 예산 계산기",
+   "category": "금융자동화",
+   "repo": "daily-spending-limit-calculator"
+  },
+  {
+   "projectId": "PRJ-0404",
+   "item": "운동 세트·휴식 타이머 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "workout-set-rest-timer"
+  },
+  {
+   "projectId": "PRJ-0405",
+   "item": "중고 판매 수수료·실수령액 계산기",
+   "category": "이커머스",
+   "repo": "secondhand-fee-net-calculator"
+  },
+  {
+   "projectId": "PRJ-0406",
+   "item": "이사 체크리스트·비용 정리 도구",
+   "category": "업무자동화",
+   "repo": "moving-checklist-cost-planner"
+  },
+  {
+   "projectId": "PRJ-0407",
+   "item": "습관 연속 달성 기록 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "habit-streak-tracker"
+  },
+  {
+   "projectId": "PRJ-0408",
+   "item": "반려식물 물주기·관리 알림 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "houseplant-care-reminder-app"
+  },
+  {
+   "projectId": "PRJ-0409",
+   "item": "주차 위치 기억·주차비 정산 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "parking-spot-fee-tracker-app"
+  },
+  {
+   "projectId": "PRJ-0410",
+   "item": "육아 수유·수면 기록 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "baby-feeding-sleep-log-app"
+  },
+  {
+   "projectId": "PRJ-0411",
+   "item": "자동차 차계부·정비 주기 알림 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "car-maintenance-expense-log-app"
+  },
+  {
+   "projectId": "PRJ-0412",
+   "item": "캠핑장 취소표 알림 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "campsite-cancellation-alert-app"
+  },
+  {
+   "projectId": "PRJ-0413",
+   "item": "개인 프로젝트 포트폴리오 관리 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "personal-project-portfolio"
+  },
+  {
+   "projectId": "PRJ-0414",
+   "item": "강의·세미나 출석 체크·수료증 자동 발급 서비스",
+   "category": "업무자동화",
+   "repo": "course-attendance-certificate-automation"
+  },
+  {
+   "projectId": "PRJ-0415",
+   "item": "구매 후 리뷰 요청·후기 수집 자동화 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "review-request-automation-tool"
+  },
+  {
+   "projectId": "PRJ-0416",
+   "item": "유튜브 영상 → 블로그 글 자동 변환 서비스",
+   "category": "AI활용",
+   "repo": "youtube-to-blog-converter"
+  },
+  {
+   "projectId": "PRJ-0417",
+   "item": "사진작가용 고객 셀렉·납품 갤러리 자동 발송 서비스",
+   "category": "업무자동화",
+   "repo": "photographer-gallery-delivery-automation"
+  },
+  {
+   "projectId": "PRJ-0418",
+   "item": "공동구매·단체주문 취합·정산 자동화 도구",
+   "category": "업무자동화",
+   "repo": "group-buy-order-aggregator"
+  },
+  {
+   "projectId": "PRJ-0419",
+   "item": "쇼핑몰 배송 조회·지연 안내 자동 알림 서비스",
+   "category": "업무자동화",
+   "repo": "shipping-status-notice-automation"
+  },
+  {
+   "projectId": "PRJ-0420",
+   "item": "매장 웨이팅 QR 접수·호출 알림 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "store-waiting-qr-call-service"
+  },
+  {
+   "projectId": "PRJ-0421",
+   "item": "소규모 대여업 예약·반납·연체 안내 자동화 도구",
+   "category": "업무자동화",
+   "repo": "rental-booking-return-reminder"
+  },
+  {
+   "projectId": "PRJ-0422",
+   "item": "소상공인 모바일 스탬프·쿠폰 자동 발행 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "mobile-stamp-coupon-service"
+  },
+  {
+   "projectId": "PRJ-0423",
+   "item": "현장 점검 체크리스트 모바일 입력·점검일지 자동 생성 서비스",
+   "category": "업무자동화",
+   "repo": "field-checklist-log-generator"
+  },
+  {
+   "projectId": "PRJ-0424",
+   "item": "가정통신문·공지 사진 요약·일정 자동 등록 서비스",
+   "category": "AI활용",
+   "repo": "school-notice-summary-calendar"
+  },
+  {
+   "projectId": "PRJ-0425",
+   "item": "SNS 이벤트 댓글 추첨·당첨자 안내 자동화 서비스",
+   "category": "업무자동화",
+   "repo": "sns-event-draw-notifier"
+  },
+  {
+   "projectId": "PRJ-0426",
+   "item": "시공 전후 사진 비교 보고서 자동 생성 서비스",
+   "category": "업무자동화",
+   "repo": "before-after-work-report"
+  },
+  {
+   "projectId": "PRJ-0427",
+   "item": "제품 QR 다국어 모바일 매뉴얼 자동 생성 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "product-qr-manual-generator"
+  },
+  {
+   "projectId": "PRJ-0428",
+   "item": "배달 라이더 수입·정산 자동 집계 리포트 서비스",
+   "category": "금융자동화",
+   "repo": "rider-income-report-tool"
+  },
+  {
+   "projectId": "PRJ-0429",
+   "item": "소상공인 직원 근무 스케줄 자동 편성·공유 서비스",
+   "category": "업무자동화",
+   "repo": "shift-schedule-auto-planner"
+  },
+  {
+   "projectId": "PRJ-0430",
+   "item": "디자인 외주 시안 확인·수정요청 취합 자동화 도구",
+   "category": "업무자동화",
+   "repo": "design-proof-feedback-collector"
+  },
+  {
+   "projectId": "PRJ-0431",
+   "item": "정기 방문 서비스(청소·관리) 일정 자동 배정·안내 도구",
+   "category": "업무자동화",
+   "repo": "recurring-visit-schedule-dispatcher"
+  },
+  {
+   "projectId": "PRJ-0432",
+   "item": "현장 안전교육 이수 확인·모바일 서명 대장 자동 생성 서비스",
+   "category": "업무자동화",
+   "repo": "safety-training-signature-log"
+  },
+  {
+   "projectId": "PRJ-0433",
+   "item": "소규모 건물 방문차량 사전 등록·승인 자동화 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "visitor-vehicle-preregistration"
+  },
+  {
+   "projectId": "PRJ-0434",
+   "item": "결혼·행사 참석 여부(RSVP) 취합·좌석 배치 자동화 서비스",
+   "category": "업무자동화",
+   "repo": "event-rsvp-seating-planner"
+  },
+  {
+   "projectId": "PRJ-0435",
+   "item": "부동산 중개 고객 현장 방문 일정 자동 조율·리마인드 도구",
+   "category": "업무자동화",
+   "repo": "property-visit-schedule-coordinator"
+  },
+  {
+   "projectId": "PRJ-0436",
+   "item": "경조사비 주고받은 내역 기록·정리 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "gift-money-ledger-app"
+  },
+  {
+   "projectId": "PRJ-0437",
+   "item": "소상공인 영업 상태·휴무 안내 페이지 자동 업데이트 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "store-open-status-page"
+  },
+  {
+   "projectId": "PRJ-0438",
+   "item": "가족 공유 장보기·집안일 분담 자동 알림 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "family-shopping-chores-planner"
+  },
+  {
+   "projectId": "PRJ-0439",
+   "item": "소규모 숙박업 체크인 안내·도어락 코드 자동 전달 서비스",
+   "category": "업무자동화",
+   "repo": "stay-checkin-guide-automation"
+  },
+  {
+   "projectId": "PRJ-0440",
+   "item": "과외·개인 레슨 일정·수업료 청구 자동화 도구",
+   "category": "업무자동화",
+   "repo": "private-lesson-billing-scheduler"
+  },
+  {
+   "projectId": "PRJ-0441",
+   "item": "음식점 메뉴 원가·마진 계산기",
+   "category": "소프트웨어SaaS",
+   "repo": "menu-cost-margin-calculator"
+  },
+  {
+   "projectId": "PRJ-0442",
+   "item": "기프티콘·상품권 유효기간 알림 정리 앱",
+   "category": "소프트웨어SaaS",
+   "repo": "gifticon-expiry-reminder-app"
+  },
+  {
+   "projectId": "PRJ-0443",
+   "item": "일용직 출역 확인·일당 정산 자동 집계 서비스",
+   "category": "업무자동화",
+   "repo": "daily-worker-attendance-payroll"
+  },
+  {
+   "projectId": "PRJ-0444",
+   "item": "세탁·수선 업체 접수·진행 상태 자동 알림 서비스",
+   "category": "업무자동화",
+   "repo": "laundry-repair-status-notifier"
+  },
+  {
+   "projectId": "PRJ-0445",
+   "item": "중고 전자기기 매입 견적 자동 산출·접수 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "used-device-buyback-quote"
+  },
+  {
+   "projectId": "PRJ-0446",
+   "item": "동호회 경기 참석 투표·팀 자동 편성 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "club-match-team-balancer"
+  },
+  {
+   "projectId": "PRJ-0447",
+   "item": "입주민 민원 QR 접수·처리 상태 안내 서비스",
+   "category": "업무자동화",
+   "repo": "resident-complaint-qr-tracker"
+  },
+  {
+   "projectId": "PRJ-0448",
+   "item": "학원 셔틀 탑승 확인·도착 안내 자동 알림 서비스",
+   "category": "업무자동화",
+   "repo": "academy-shuttle-arrival-notifier"
+  },
+  {
+   "projectId": "PRJ-0449",
+   "item": "연말정산 공제 항목 체크리스트·예상 환급액 간이 계산기",
+   "category": "금융자동화",
+   "repo": "year-end-tax-checklist-calculator"
+  },
+  {
+   "projectId": "PRJ-0450",
+   "item": "소상공인 위생·소방 법정 점검 일정 자동 알림 서비스",
+   "category": "업무자동화",
+   "repo": "legal-inspection-schedule-reminder"
+  },
+  {
+   "projectId": "PRJ-0451",
+   "item": "소규모 사업장 채용 면접 일정 자동 조율·지원자 안내 도구",
+   "category": "업무자동화",
+   "repo": "interview-schedule-coordinator"
+  },
+  {
+   "projectId": "PRJ-0452",
+   "item": "미용·네일샵 고객 시술 이력 차트·사진 기록 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "salon-client-history-chart"
+  },
+  {
+   "projectId": "PRJ-0453",
+   "item": "매장 일일 마감 시재·매출 입력 → 마감 리포트 자동 발송 서비스",
+   "category": "업무자동화",
+   "repo": "daily-closing-report-sender"
+  },
+  {
+   "projectId": "PRJ-0454",
+   "item": "개발자 프리랜서 사업자 관리 서비스",
+   "category": "업무자동화",
+   "repo": "freelance-developer-business-manager"
+  },
+  {
+   "projectId": "PRJ-0455",
+   "item": "업무용 차량 운행기록부 자동 작성 서비스",
+   "category": "업무자동화",
+   "repo": "business-vehicle-logbook-generator"
+  },
+  {
+   "projectId": "PRJ-0456",
+   "item": "현장 사진·메모 업무 매뉴얼(SOP) 자동 생성 서비스",
+   "category": "AI활용",
+   "repo": "field-sop-manual-generator"
+  },
+  {
+   "projectId": "PRJ-0457",
+   "item": "사업장 계약·보험·인증서 갱신 만료 알림 서비스",
+   "category": "업무자동화",
+   "repo": "renewal-expiry-alert-service"
+  },
+  {
+   "projectId": "PRJ-0458",
+   "item": "학생 오답 사진 → 오답노트·유사 문제 자동 생성 서비스",
+   "category": "AI활용",
+   "repo": "wrong-answer-note-generator"
+  },
+  {
+   "projectId": "PRJ-0459",
+   "item": "소규모 셀러 택배 송장 일괄 발급·출력 자동화 도구",
+   "category": "업무자동화",
+   "repo": "seller-shipping-label-batch-tool"
+  },
+  {
+   "projectId": "PRJ-0460",
+   "item": "날씨·요일 기반 소상공인 일일 준비량 추천 서비스",
+   "category": "AI활용",
+   "repo": "daily-prep-forecast-advisor"
+  },
+  {
+   "projectId": "PRJ-0461",
+   "item": "블로거 체험단 일정·후기 마감 관리 도구",
+   "category": "소프트웨어SaaS",
+   "repo": "blogger-campaign-schedule-manager"
+  },
+  {
+   "projectId": "PRJ-0462",
+   "item": "소규모 사업장 급여명세서 자동 작성·발송 서비스",
+   "category": "업무자동화",
+   "repo": "small-business-payslip-sender"
+  },
+  {
+   "projectId": "PRJ-0463",
+   "item": "반려동물 유치원·호텔 일일 알림장 자동 발송 서비스",
+   "category": "업무자동화",
+   "repo": "pet-daycare-daily-report"
+  },
+  {
+   "projectId": "PRJ-0464",
+   "item": "스터디카페 좌석 이용권 QR 입퇴실 자동 관리 서비스",
+   "category": "소프트웨어SaaS",
+   "repo": "studycafe-seat-qr-manager"
+  },
+  {
+   "projectId": "PRJ-0465",
+   "item": "위키독스 PDF 변환",
+   "category": "업무자동화",
+   "repo": "wikidocs-book-to-pdf"
+  }
+ ]
+}

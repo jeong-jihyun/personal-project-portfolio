@@ -11,7 +11,7 @@
  * - GitHub 에 없는 프로젝트(직접 만든 것, 지운 저장소)는 건드리지 않는다.
  */
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import {
   projectCreateSchema,
   repositoryCreateSchema,
@@ -24,7 +24,8 @@ import type { z } from 'zod';
 import { AppError, badRequest } from '../common/errors.js';
 import { DB } from '../common/tokens.js';
 import type { Database } from '../db/database.js';
-import { projects, repositories } from '../db/schema.js';
+import { categories, projects, repositories } from '../db/schema.js';
+import { SHEET_REPO_CATEGORY } from '../categories/sheet-categories.js';
 import { ProjectsService } from '../projects/projects.service.js';
 import { RepositoriesService } from './repositories.service.js';
 
@@ -150,7 +151,7 @@ export class GithubService {
           const existing = await this.repos.listForProject(ownerId, projectId); // 소유권 확인 포함
           isPrimary = !existing.some((x) => x.isPrimary);
         } else {
-          const project = await this.projects.create(ownerId, this.projectInput(r));
+          const project = await this.projects.create(ownerId, this.projectInput(r, await this.sheetCategoryId(ownerId, r.name)));
           projectId = project.id;
           isPrimary = true;
           result.newProjects++;
@@ -210,7 +211,7 @@ export class GithubService {
         }
         const isNew = !project;
         if (!project) {
-          const created = await this.projects.create(ownerId, this.projectInput(r));
+          const created = await this.projects.create(ownerId, this.projectInput(r, await this.sheetCategoryId(ownerId, r.name)));
           [project] = await this.db.select().from(projects).where(eq(projects.id, created.id));
           result.created++;
           if (repoRow) {
@@ -272,7 +273,18 @@ export class GithubService {
   }
 
   /** 새 프로젝트: 공개 화면에 나가지 않도록 비공개·비게시(기본값) */
-  private projectInput(r: GhRepo) {
+  /** 구글 시트에 이 저장소의 분류가 있고, 같은 이름의 카테고리가 등록되어 있으면 그 ID */
+  private async sheetCategoryId(ownerId: string, repoName: string): Promise<string | null> {
+    const name = SHEET_REPO_CATEGORY[repoName.toLowerCase()];
+    if (!name) return null;
+    const [row] = await this.db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(and(eq(categories.ownerId, ownerId), sql`lower(${categories.name}) = ${name.toLowerCase()}`));
+    return row?.id ?? null;
+  }
+
+  private projectInput(r: GhRepo, categoryId: string | null = null) {
     const keywords = [r.language, ...(r.topics ?? [])].filter((k): k is string => !!k).slice(0, 10);
     const homepage = r.homepage && /^https?:\/\//.test(r.homepage) ? r.homepage : null;
     const base = {
@@ -282,6 +294,7 @@ export class GithubService {
       visibility: 'PRIVATE',
       startDate: r.created_at?.slice(0, 10) ?? null,
       projectUrl: homepage,
+      categoryId,
     } as const;
     const parsed = projectCreateSchema.safeParse({ ...base, keywords });
     return parsed.success ? parsed.data : projectCreateSchema.parse(base);

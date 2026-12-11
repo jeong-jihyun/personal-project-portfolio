@@ -31,6 +31,7 @@ export const publicApi = {
   project: (slug: string) => get<PublicProjectDetailDto>(`/projects/${encodeURIComponent(slug)}`),
   careers: () => get<{ items: PublicCareerDto[]; markdown: string | null }>('/careers'),
   skills: () => get<{ items: PublicSkillGroupDto[] }>('/skills').then((r) => r.items),
+  categories: () => get<{ items: { name: string; count: number }[] }>('/categories').then((r) => r.items),
 };
 
 /** 화면용 간단 데이터 로더 */

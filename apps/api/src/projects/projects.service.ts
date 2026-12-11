@@ -1,7 +1,7 @@
 /** F-001 프로젝트 관리. 모든 조회·변경은 ownerId로 범위를 제한하고, 남의 리소스는 404로 숨긴다. */
 import { randomBytes } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, ilike, inArray, max, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, ilike, inArray, isNull, max, ne, or, sql, type SQL } from 'drizzle-orm';
 import {
   PROJECT_STATUSES,
   slugify,
@@ -22,7 +22,7 @@ import { badRequest, conflict, notFound } from '../common/errors.js';
 import { likePattern, paginate } from '../common/pagination.js';
 import { DB } from '../common/tokens.js';
 import type { Database } from '../db/database.js';
-import { assets, projects, projectSkills, repositories, skills } from '../db/schema.js';
+import { assets, categories, projects, projectSkills, repositories, skills } from '../db/schema.js';
 import type { FileStorage } from '../storage/file-storage.js';
 import { FILE_STORAGE } from '../storage/storage.module.js';
 import { toProjectDetail, toProjectSummaries, type ProjectRow } from './project.queries.js';
@@ -67,6 +67,7 @@ export class ProjectsService {
       conds.push(eq(projects.status, q.status as ProjectStatus));
     }
     if (q.visibility) conds.push(eq(projects.visibility, q.visibility));
+    if (q.category) conds.push(q.category === 'none' ? isNull(projects.categoryId) : eq(projects.categoryId, q.category));
     const where = and(...conds);
 
     const sortCol = SORTABLE[(q.sort ?? 'githubPushedAt') as keyof typeof SORTABLE] ?? projects.githubPushedAt;
@@ -93,6 +94,7 @@ export class ProjectsService {
   async create(ownerId: string, input: CreateInput): Promise<ProjectDetailDto> {
     const { skillIds, keywords, slug: requestedSlug, ...fields } = input;
     if (!keywords) await this.assertOwnedSkills(ownerId, skillIds);
+    await this.assertOwnedCategory(ownerId, fields.categoryId);
     const slug = requestedSlug ? await this.assertSlugFree(requestedSlug) : await this.generateSlug(fields.title);
 
     const row = await this.db.transaction(async (tx) => {
@@ -132,6 +134,7 @@ export class ProjectsService {
       ]);
     }
     if (!keywords) await this.assertOwnedSkills(ownerId, skillIds);
+    await this.assertOwnedCategory(ownerId, fields.categoryId);
     const nextSlug = slug && slug !== current.slug ? await this.assertSlugFree(slug, id) : undefined;
 
     // 프로젝트 URL 변경: GitHub 에 먼저 저장하고, 성공해야 사이트에도 저장 (다음 동기화에서 되돌아가지 않게)
@@ -228,6 +231,15 @@ export class ProjectsService {
    * 직접 입력한 키워드를 키워드(skills) 항목 ID로 바꾼다.
    * 대소문자를 무시하고 기존 항목을 재사용하며, 없으면 새로 만든다. 입력 순서를 유지한다.
    */
+  private async assertOwnedCategory(ownerId: string, categoryId: string | null | undefined) {
+    if (!categoryId) return;
+    const [row] = await this.db
+      .select({ id: categories.id })
+      .from(categories)
+      .where(and(eq(categories.id, categoryId), eq(categories.ownerId, ownerId)));
+    if (!row) throw badRequest('VALIDATION_ERROR', '입력값을 확인하세요.', [{ path: 'categoryId', message: '없는 카테고리입니다.' }]);
+  }
+
   private async resolveKeywords(tx: Tx, ownerId: string, keywords: string[]): Promise<string[]> {
     if (keywords.length === 0) return [];
     const lowered = keywords.map((k) => k.toLowerCase());

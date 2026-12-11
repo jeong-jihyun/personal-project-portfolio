@@ -3,7 +3,7 @@ import { and, asc, count, eq, inArray } from 'drizzle-orm';
 import type { AssetDto, ProjectDetailDto, ProjectSummaryDto, RepositoryDto } from '@ppp/shared';
 import { toIso } from '../common/pagination.js';
 import type { Database } from '../db/database.js';
-import { assets, projects, projectSkills, repositories, skills } from '../db/schema.js';
+import { assets, categories, projects, projectSkills, repositories, skills } from '../db/schema.js';
 
 export type ProjectRow = typeof projects.$inferSelect;
 export type RepositoryRow = typeof repositories.$inferSelect;
@@ -13,7 +13,8 @@ export async function toProjectSummaries(db: Database, rows: ProjectRow[]): Prom
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
-  const [repoCounts, skillRows, imageRows] = await Promise.all([
+  const catIds = [...new Set(rows.map((r) => r.categoryId).filter((v): v is string => !!v))];
+  const [repoCounts, skillRows, imageRows, catRows] = await Promise.all([
     db
       .select({ projectId: repositories.projectId, n: count() })
       .from(repositories)
@@ -30,7 +31,11 @@ export async function toProjectSummaries(db: Database, rows: ProjectRow[]): Prom
       .from(assets)
       .where(and(inArray(assets.projectId, ids), eq(assets.type, 'IMAGE')))
       .orderBy(asc(assets.displayOrder), asc(assets.createdAt)),
+    catIds.length
+      ? db.select({ id: categories.id, name: categories.name }).from(categories).where(inArray(categories.id, catIds))
+      : Promise.resolve([] as { id: string; name: string }[]),
   ]);
+  const catName = new Map(catRows.map((c) => [c.id, c.name]));
 
   // 대표 이미지 = 프로젝트별 첫 번째 이미지
   const cover = new Map<string, string>();
@@ -61,6 +66,8 @@ export async function toProjectSummaries(db: Database, rows: ProjectRow[]): Prom
     sortOrder: r.sortOrder,
     repositoryCount: repoCount.get(r.id) ?? 0,
     skills: skillMap.get(r.id) ?? [],
+    categoryId: r.categoryId,
+    categoryName: r.categoryId ? (catName.get(r.categoryId) ?? null) : null,
     githubRepo: r.githubRepo,
     githubPushedAt: r.githubPushedAt ? toIso(r.githubPushedAt) : null,
     createdAt: toIso(r.createdAt),

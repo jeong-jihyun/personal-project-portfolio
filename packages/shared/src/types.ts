@@ -40,6 +40,24 @@ export interface SkillDto {
   projectCount?: number;
 }
 
+/** 프로젝트 카테고리 (관리자 등록, 공개 화면 선택 상자) */
+export interface CategoryDto {
+  id: string;
+  name: string;
+  displayOrder: number;
+  projectCount: number;
+}
+
+/** 시트 분류 불러오기 결과 */
+export interface CategoryImportResult {
+  /** 새로 만든 카테고리 수 */
+  createdCategories: number;
+  /** 카테고리를 지정한 프로젝트 수 */
+  assignedProjects: number;
+  /** 시트에서 찾지 못한 GitHub 프로젝트 수 */
+  unmatchedProjects: number;
+}
+
 export interface RepositoryDto {
   id: string;
   projectId: string;
@@ -100,6 +118,9 @@ export interface ProjectSummaryDto {
   sortOrder: number;
   repositoryCount: number;
   skills: Pick<SkillDto, 'id' | 'name'>[];
+  /** 카테고리 (없으면 null) */
+  categoryId: string | null;
+  categoryName: string | null;
   /** 연결된 GitHub 저장소(owner/repo). 있으면 제목·요약·URL·시작일은 GitHub 값으로 고정 */
   githubRepo: string | null;
   /** GitHub 마지막 push 시각 */
@@ -212,6 +233,8 @@ export interface PublicProjectSummaryDto {
   startDate: string | null;
   endDate: string | null;
   skills: string[];
+  /** 카테고리 이름 (없으면 null) */
+  category: string | null;
 }
 
 export interface PublicProjectDetailDto extends PublicProjectSummaryDto {
