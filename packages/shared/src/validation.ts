@@ -47,6 +47,17 @@ const optionalDate = z
   .refine((v) => v == null || isValidDate(v), 'YYYY-MM-DD 형식의 날짜를 입력하세요.');
 
 /** 허용 스킴: http, https. javascript:, data: 등은 거부한다. */
+/** GitHub 주소인지 (github.com · *.github.com · raw.githubusercontent.com). 공개 화면에서는 관리자에게만 보여 준다. */
+export function isGithubUrl(value: string | null | undefined): boolean {
+  if (!value) return false;
+  try {
+    const h = new URL(value).hostname.toLowerCase();
+    return h === 'github.com' || h.endsWith('.github.com') || h === 'githubusercontent.com' || h.endsWith('.githubusercontent.com');
+  } catch {
+    return false;
+  }
+}
+
 export function isWebUrl(value: string): boolean {
   try {
     const u = new URL(value);

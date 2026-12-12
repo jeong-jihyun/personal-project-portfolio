@@ -25,11 +25,13 @@ describe('public API (F-007) — 서버가 공개 범위를 최종 통제', () =
     expect(res.body.items[0]).not.toHaveProperty('visibility');
   });
 
-  it('never exposes private repositories, clone URLs or private screenshots', async () => {
+  it('never exposes repositories (GitHub addresses), clone URLs or private screenshots', async () => {
     const res = await ctx.http.get('/api/v1/public/projects/portfolio-platform');
     expect(res.status).toBe(200);
-    expect(res.body.repositories.map((r: { name: string }) => r.name)).toEqual(['portfolio-web']);
+    expect(res.body).not.toHaveProperty('repositories');
     const json = JSON.stringify(res.body);
+    expect(json).not.toContain('github.com'); // 저장소 주소는 관리자만
+    expect(json).not.toContain('portfolio-web');
     expect(json).not.toContain('portfolio-api'); // 비공개 저장소
     expect(json).not.toContain('cloneUrl');
     expect(json).not.toContain('storageKey');

@@ -5,6 +5,7 @@ import type {
   PublicProjectDetailDto,
   PublicProjectSummaryDto,
   PublicSkillGroupDto,
+  RepositoryProvider,
 } from '@ppp/shared';
 
 export class NotFoundError extends Error {}
@@ -109,3 +110,35 @@ export function useAdminTools(): { isAdmin: boolean; on: boolean; show: boolean;
 
 /** 관리자 프로젝트 상세 화면 주소 (공개 화면 → 관리자 화면) */
 export const adminEditUrl = (slug: string) => `/admin/projects/by-slug/${encodeURIComponent(slug)}`;
+
+/** 관리자 전용: 이 프로젝트의 저장소(GitHub) 목록. 공개 API에는 저장소 주소가 없고, 관리자로 로그인했을 때만 관리자 API로 불러온다 */
+export interface AdminRepository {
+  id: string;
+  provider: RepositoryProvider;
+  name: string;
+  url: string;
+  readmeUrl: string | null;
+  deploymentUrl: string | null;
+  isPrimary: boolean;
+}
+export function useAdminRepositories(slug: string | undefined, isAdmin: boolean): AdminRepository[] {
+  const [items, setItems] = useState<AdminRepository[]>([]);
+  useEffect(() => {
+    setItems([]);
+    if (!isAdmin || !slug) return;
+    let alive = true;
+    const opts: RequestInit = { credentials: 'same-origin' };
+    fetch(`/api/v1/admin/projects/by-slug/${encodeURIComponent(slug)}`, opts)
+      .then((r) => (r.ok ? (r.json() as Promise<{ id: string }>) : Promise.reject()))
+      .then(({ id }) => fetch(`/api/v1/admin/projects/${id}/repositories`, opts))
+      .then((r) => (r.ok ? (r.json() as Promise<{ items: AdminRepository[] }>) : Promise.reject()))
+      .then((d) => alive && setItems(d.items))
+      .catch(() => {
+        /* 관리자 정보를 못 불러오면 저장소를 보여 주지 않는다 */
+      });
+    return () => {
+      alive = false;
+    };
+  }, [slug, isAdmin]);
+  return items;
+}

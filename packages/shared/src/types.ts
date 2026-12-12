@@ -242,7 +242,7 @@ export interface PublicProjectDetailDto extends PublicProjectSummaryDto {
   description: string | null;
   role: string | null;
   outcome: string | null;
-  repositories: PublicRepositoryDto[];
+  /** 저장소(GitHub) 주소는 공개 API에 넣지 않는다 — 관리자로 로그인하면 공개 화면이 관리자 API로 따로 불러온다 */
   assets: PublicAssetDto[];
 }
 

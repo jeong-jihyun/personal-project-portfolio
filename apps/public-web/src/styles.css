@@ -517,6 +517,10 @@ body {
   padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
 }
+.story-links .admin-only-note {
+  margin: 0 0 var(--space-2);
+  color: var(--color-muted);
+}
 .story-links ul {
   list-style: none;
   padding: 0;

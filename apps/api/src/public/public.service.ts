@@ -13,14 +13,14 @@ import type {
   PublicProfileDto,
   PublicProjectDetailDto,
   PublicProjectSummaryDto,
-  PublicRepositoryDto,
   PublicSkillGroupDto,
   SkillCategory,
 } from '@ppp/shared';
+import { isGithubUrl } from '@ppp/shared';
 import { notFound } from '../common/errors.js';
 import { DB } from '../common/tokens.js';
 import type { Database } from '../db/database.js';
-import { assets, categories, careers, profiles, projects, projectSkills, repositories, skills, users } from '../db/schema.js';
+import { assets, categories, careers, profiles, projects, projectSkills, skills, users } from '../db/schema.js';
 
 type ProjectRow = typeof projects.$inferSelect;
 
@@ -51,7 +51,7 @@ export class PublicService {
       bio: p.bio,
       contactEmail: p.contactEmail,
       location: p.location,
-      links: p.links ?? [],
+      links: (p.links ?? []).filter((l) => !isGithubUrl(l.url)),
     };
   }
 
@@ -92,13 +92,8 @@ export class PublicService {
       .where(and(this.published(ownerId), eq(projects.slug, slug)));
     if (!row) throw notFound('프로젝트');
 
-    const [[summary], repoRows, assetRows] = await Promise.all([
+    const [[summary], assetRows] = await Promise.all([
       this.summaries([row]),
-      this.db
-        .select()
-        .from(repositories)
-        .where(and(eq(repositories.projectId, row.id), eq(repositories.visibility, 'PUBLIC')))
-        .orderBy(desc(repositories.isPrimary), asc(repositories.displayOrder)),
       this.db
         .select()
         .from(assets)
@@ -106,15 +101,8 @@ export class PublicService {
         .orderBy(asc(assets.displayOrder), asc(assets.createdAt)),
     ]);
 
-    const repos: PublicRepositoryDto[] = repoRows.map((r) => ({
-      provider: r.provider,
-      name: r.name,
-      url: r.url,
-      readmeUrl: r.readmeUrl,
-      deploymentUrl: r.deploymentUrl,
-      isPrimary: r.isPrimary,
-    }));
-    const publicAssets: PublicAssetDto[] = assetRows.map((a) => ({
+    // GitHub 주소는 관리자만 — 공개 자료 링크에서도 뺀다
+    const publicAssets: PublicAssetDto[] = assetRows.filter((a) => !isGithubUrl(a.url)).map((a) => ({
       type: a.type,
       title: a.title,
       url: a.url,
@@ -128,7 +116,6 @@ export class PublicService {
       description: row.description,
       role: row.role,
       outcome: row.outcome,
-      repositories: repos,
       assets: publicAssets,
     };
   }
@@ -221,7 +208,7 @@ export class PublicService {
       slug: r.slug,
       title: r.title,
       summary: r.summary,
-      projectUrl: r.projectUrl,
+      projectUrl: isGithubUrl(r.projectUrl) ? null : r.projectUrl,
       apkUrl: r.apkUrl,
       coverImageUrl: cover.get(r.id) ?? null,
       status: r.status,

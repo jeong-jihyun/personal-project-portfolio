@@ -1,14 +1,16 @@
-/** PUB-03 프로젝트 상세: 스크린샷, 문제/목표 → 담당 역할 → 수행 내용 → 결과, 키워드, 공개 저장소·서비스 링크 */
+/** PUB-03 프로젝트 상세: 스크린샷, 문제/목표 → 담당 역할 → 수행 내용 → 결과, 키워드, 서비스 링크. 저장소(GitHub)는 관리자에게만 */
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
-import { NotFoundError, adminEditUrl, period, publicApi, useAdminTools, useLoad } from '../api';
+import { NotFoundError, adminEditUrl, period, publicApi, useAdminRepositories, useAdminTools, useLoad } from '../api';
 import { NotFound } from '../App';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
   const { data: p, error, loading } = useLoad(() => publicApi.project(slug), [slug]);
-  const { show: isAdmin } = useAdminTools();
+  const { show: isAdmin, isAdmin: loggedInAdmin } = useAdminTools();
+  // GitHub 저장소 주소는 관리자 권한이 있는 사람(로그인)에게만 — 관리 스위치와 상관없이 보인다
+  const repos = useAdminRepositories(slug, loggedInAdmin);
   const [view, setView] = useState<number | null>(null);
 
   useEffect(() => {
@@ -63,10 +65,10 @@ export function ProjectDetailPage() {
               ⬇ APK 다운로드
             </a>
           )}
-          {p.repositories
-            .filter((r) => r.isPrimary)
+          {repos
+            .filter((r) => r.isPrimary && isWebUrl(r.url))
             .map((r) => (
-              <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" title="관리자에게만 보입니다">
                 {REPOSITORY_PROVIDER_LABEL[r.provider]} 저장소 ↗
               </a>
             ))}
@@ -119,12 +121,13 @@ export function ProjectDetailPage() {
           ))}
       </div>
 
-      {(p.repositories.length > 0 || links.length > 0) && (
+      {(repos.length > 0 || links.length > 0) && (
         <section className="story-links">
-          <h2>저장소 · 자료</h2>
+          <h2>{repos.length > 0 ? '저장소 · 자료' : '자료'}</h2>
+          {repos.length > 0 && <p className="caption admin-only-note">저장소 주소는 관리자에게만 보입니다.</p>}
           <ul>
-            {p.repositories.map((r) => (
-              <li key={r.url}>
+            {repos.map((r) => (
+              <li key={r.id}>
                 {isWebUrl(r.url) ? (
                   <a href={r.url} target="_blank" rel="noopener noreferrer">
                     {r.name}
