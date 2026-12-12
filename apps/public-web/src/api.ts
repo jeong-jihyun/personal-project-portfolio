@@ -127,14 +127,23 @@ export function useAdminRepositories(slug: string | undefined, isAdmin: boolean)
     setItems([]);
     if (!isAdmin || !slug) return;
     let alive = true;
-    const opts: RequestInit = { credentials: 'same-origin' };
+    const opts: RequestInit = { credentials: 'same-origin', cache: 'no-store' };
     fetch(`/api/v1/admin/projects/by-slug/${encodeURIComponent(slug)}`, opts)
-      .then((r) => (r.ok ? (r.json() as Promise<{ id: string }>) : Promise.reject()))
-      .then(({ id }) => fetch(`/api/v1/admin/projects/${id}/repositories`, opts))
-      .then((r) => (r.ok ? (r.json() as Promise<{ items: AdminRepository[] }>) : Promise.reject()))
-      .then((d) => alive && setItems(d.items))
-      .catch(() => {
-        /* 관리자 정보를 못 불러오면 저장소를 보여 주지 않는다 */
+      .then((r) => (r.ok ? (r.json() as Promise<{ id: string }>) : Promise.reject(new Error(`by-slug ${r.status}`))))
+      .then(({ id }) => fetch(`/api/v1/admin/projects/${id}`, opts))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`project ${r.status}`))))
+      .then((d: { repositories?: AdminRepository[]; githubRepo?: string | null; projectUrl?: string | null }) => {
+        const list: AdminRepository[] = [...(d.repositories ?? [])];
+        const has = (url: string) => list.some((r) => r.url.replace(/\/+$/, '').toLowerCase() === url.replace(/\/+$/, '').toLowerCase());
+        // 저장소 목록이 비어 있어도 GitHub 연결(owner/repo)이 있으면 그 주소로 보여 준다
+        if (d.githubRepo) {
+          const url = `https://github.com/${d.githubRepo}`;
+          if (!has(url)) list.push({ id: 'github-link', provider: 'GITHUB', name: d.githubRepo, url, readmeUrl: null, deploymentUrl: null, isPrimary: !list.some((r) => r.isPrimary) });
+        }
+        if (alive) setItems(list);
+      })
+      .catch((e) => {
+        console.warn('[관리자 저장소] 불러오지 못했습니다', e);
       });
     return () => {
       alive = false;
