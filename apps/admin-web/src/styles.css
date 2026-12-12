@@ -1340,8 +1340,33 @@ kbd {
   .ptable {
     table-layout: auto;
   }
+  /* 카드: 항목을 두 칸씩 (상태·공개 / 주소·APK / 저장소·수정일). 제목·수정 버튼은 한 줄 전체 */
+  .ptable tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-4);
+    align-items: center;
+  }
+  .ptable td.cell-project-td,
+  .ptable td.cell-actions {
+    grid-column: 1 / -1;
+  }
+  .ptable td {
+    min-width: 0;
+  }
+  /* 카드 안 각 줄: PC용 위아래 14px 여백을 쓰지 않는다 */
+  .ptable td {
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
+    align-items: center;
+    min-height: 0;
+  }
   .ptable td.cell-project-td {
     display: block;
+    padding-bottom: var(--space-2);
+  }
+  .ptable td.cell-actions {
+    padding-top: var(--space-2);
   }
   .ptable td.cell-project-td::before {
     display: none;
@@ -1365,6 +1390,11 @@ kbd {
   }
   .ptable .cell-actions::before {
     display: none;
+  }
+}
+@media (max-width: 480px) {
+  .ptable tbody tr {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
