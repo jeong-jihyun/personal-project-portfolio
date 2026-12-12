@@ -65,8 +65,9 @@ export function ProjectDetailPage() {
               ⬇ APK 다운로드
             </a>
           )}
-          {repos
-            .filter((r) => r.isPrimary && isWebUrl(r.url))
+          {/* 관리자에게만: 대표 저장소 버튼 (대표가 없으면 첫 번째 저장소) */}
+          {[repos.find((r) => r.isPrimary && isWebUrl(r.url)) ?? repos.find((r) => isWebUrl(r.url))]
+            .filter((r): r is NonNullable<typeof r> => !!r)
             .map((r) => (
               <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary" title="관리자에게만 보입니다">
                 {REPOSITORY_PROVIDER_LABEL[r.provider]} 저장소 ↗
