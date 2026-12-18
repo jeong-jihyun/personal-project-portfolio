@@ -151,14 +151,23 @@ export function ProjectFormPage() {
 
   return (
     <>
-      <div className="page-head">
+      <div className="page-head page-head-actions">
         <div>
           <div className="eyebrow">ADM-03</div>
           <h1>{isEdit ? '프로젝트 수정' : '프로젝트 등록'}</h1>
         </div>
+        {/* 저장 버튼은 제목 옆(위쪽 고정)에 둔다. 폼 밖이라 form 속성으로 연결 */}
+        <div className="form-head-actions">
+          <Link to={isEdit ? `/projects/${id}` : '/projects'} className="btn btn-secondary">
+            취소
+          </Link>
+          <button type="submit" form="project-form" className="btn btn-primary" disabled={busy}>
+            {busy ? '저장 중…' : isEdit ? '변경 내용 저장' : '프로젝트 등록'}
+          </button>
+        </div>
       </div>
 
-      <form className="form-layout" onSubmit={onSubmit} noValidate>
+      <form id="project-form" className="form-layout" onSubmit={onSubmit} noValidate>
         <section className="panel">
           <h2 className="section-title">기본 정보</h2>
           {gh && (
@@ -247,14 +256,6 @@ export function ProjectFormPage() {
           </Field>
         </section>
 
-        <div className="form-actions">
-          <Link to={isEdit ? `/projects/${id}` : '/projects'} className="btn btn-secondary">
-            취소
-          </Link>
-          <button className="btn btn-primary" disabled={busy}>
-            {busy ? '저장 중…' : isEdit ? '변경 내용 저장' : '프로젝트 등록'}
-          </button>
-        </div>
       </form>
     </>
   );

@@ -125,6 +125,34 @@
 .page-head p {
   margin: 0;
 }
+/* 수정 화면: 제목 옆 취소·저장 버튼, 스크롤해도 위에 고정 */
+.page-head-actions {
+  max-width: 860px; /* 아래 폼(.form-layout)과 오른쪽 끝을 맞춤 */
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  align-items: center;
+  background: var(--color-canvas);
+  padding: var(--space-3) 0;
+  margin-bottom: var(--space-4);
+}
+.form-head-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+.page-head-actions > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.page-head-actions h1 {
+  white-space: nowrap;
+}
+.form-head-actions .btn {
+  flex: none;
+  width: auto;
+  white-space: nowrap;
+}
 
 .card {
   background: var(--color-surface);
@@ -323,6 +351,13 @@
   }
 }
 @media (max-width: 620px) {
+  .page-head-actions {
+    top: 56px;
+  }
+  .page-head-actions h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
   .topbar {
     height: 56px;
     padding: 0 var(--space-4);
@@ -343,6 +378,13 @@
   .page-head h1 {
     font-size: 24px;
     line-height: 32px;
+  }
+  .page-head.page-head-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+  .page-head-actions .eyebrow {
+    display: none;
   }
   .kpi-grid {
     gap: 10px;
