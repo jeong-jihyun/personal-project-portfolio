@@ -103,11 +103,10 @@ export function ProjectsPage() {
   }, [q, status, category, visibility, sort, page]);
   useEffect(load, [load]);
 
-  // 주소에 남은 쪽 번호가 범위를 넘으면(예: 전체에서 5쪽을 보다가 공개만 보기) 마지막 쪽으로 옮긴다
+  // 주소에 남은 쪽 번호가 범위를 넘으면(예: 전체에서 5쪽을 보다가 공개만 보기) 1쪽부터 다시 보여 준다
   useEffect(() => {
     if (!data || data.items.length > 0 || page <= 1) return;
-    const last = Math.max(1, Math.ceil(data.total / data.pageSize));
-    if (page > last) update({ page: last > 1 ? String(last) : '' });
+    update({ page: '' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, page]);
 
