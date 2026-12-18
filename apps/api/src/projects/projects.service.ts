@@ -175,7 +175,7 @@ export class ProjectsService {
   /** F-006 게시 설정: 게시/비게시, 공개 여부, 대표 프로젝트 */
   async setPublication(ownerId: string, id: string, input: PublicationInput): Promise<ProjectDetailDto> {
     const current = await this.findOwned(ownerId, id);
-    const values: Partial<typeof projects.$inferInsert> = { updatedAt: new Date() };
+    const values: Partial<typeof projects.$inferInsert> = {}; // 공개 설정은 수정일(updatedAt)을 바꾸지 않는다
     if (input.publicationStatus) values.publicationStatus = input.publicationStatus;
     if (input.visibility) values.visibility = input.visibility;
     if (input.isFeatured !== undefined) values.isFeatured = input.isFeatured;

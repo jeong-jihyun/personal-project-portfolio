@@ -85,7 +85,6 @@ export class ScreenshotsService {
             displayOrder: Number(last?.m ?? 0) + 1,
           })
           .returning();
-        await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, projectId));
         await this.activity.log(
           { actorId: ownerId, entityType: 'ASSET', entityId: created!.id, action: 'CREATE', summary: `스크린샷 등록: ${project.title}` },
           tx,
@@ -126,7 +125,6 @@ export class ScreenshotsService {
       for (const [i, id] of ordered.entries()) {
         await tx.update(assets).set({ displayOrder: i + 1 }).where(eq(assets.id, id));
       }
-      await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, projectId));
       await this.activity.log(
         { actorId: ownerId, entityType: 'ASSET', entityId: ordered[0] ?? null, action: 'REORDER', summary: '스크린샷 순서 변경' },
         tx,
@@ -140,7 +138,6 @@ export class ScreenshotsService {
     const current = await this.findOwned(ownerId, assetId);
     await this.db.transaction(async (tx) => {
       await tx.delete(assets).where(eq(assets.id, assetId));
-      await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, current.projectId));
       await this.activity.log(
         { actorId: ownerId, entityType: 'ASSET', entityId: assetId, action: 'DELETE', summary: `스크린샷 삭제: ${current.title}` },
         tx,
@@ -255,7 +252,6 @@ export class ScreenshotsService {
           })
           .where(eq(assets.id, assetId))
           .returning();
-        await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, current.projectId));
         await this.activity.log(
           { actorId: ownerId, entityType: 'ASSET', entityId: assetId, action: 'UPDATE', summary: `스크린샷 자르기: ${current.title}` },
           tx,

@@ -68,7 +68,6 @@ export class RepositoriesService {
         .insert(repositories)
         .values({ ...input, projectId, displayOrder: input.displayOrder || Number(last?.n ?? 0) + 1 })
         .returning();
-      await this.touchProject(tx, projectId);
       await this.activity.log(
         {
           actorId: ownerId,
@@ -94,7 +93,6 @@ export class RepositoriesService {
         .set({ ...values, updatedAt: new Date() })
         .where(eq(repositories.id, id))
         .returning();
-      await this.touchProject(tx, current.projectId);
       await this.activity.log(
         { actorId: ownerId, entityType: 'REPOSITORY', entityId: id, action: 'UPDATE', summary: `저장소 수정: ${updated!.name}` },
         tx,
@@ -108,7 +106,6 @@ export class RepositoriesService {
     const current = await this.findOwned(ownerId, id);
     await this.db.transaction(async (tx) => {
       await tx.delete(repositories).where(eq(repositories.id, id));
-      await this.touchProject(tx, current.projectId);
       await this.activity.log(
         { actorId: ownerId, entityType: 'REPOSITORY', entityId: id, action: 'DELETE', summary: `저장소 삭제: ${current.name}` },
         tx,
@@ -130,9 +127,5 @@ export class RepositoriesService {
     const conds: SQL[] = [eq(repositories.projectId, projectId), eq(repositories.isPrimary, true)];
     if (exceptId) conds.push(ne(repositories.id, exceptId));
     await tx.update(repositories).set({ isPrimary: false, updatedAt: new Date() }).where(and(...conds));
-  }
-
-  private async touchProject(tx: Tx, projectId: string): Promise<void> {
-    await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, projectId));
   }
 }

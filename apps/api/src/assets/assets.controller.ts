@@ -41,7 +41,6 @@ export class AssetsController {
         .insert(assets)
         .values({ ...body, displayOrder: body.displayOrder || Number(last?.m ?? 0) + 1 })
         .returning();
-      await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, body.projectId));
       await this.activity.log(
         { actorId: user.id, entityType: 'ASSET', entityId: created!.id, action: 'CREATE', summary: `산출물 등록: ${created!.title} (${project.title})` },
         tx,
@@ -72,7 +71,6 @@ export class AssetsController {
     const current = await this.findOwned(user.id, id);
     await this.db.transaction(async (tx) => {
       await tx.delete(assets).where(eq(assets.id, id));
-      await tx.update(projects).set({ updatedAt: new Date() }).where(eq(projects.id, current.projectId));
       await this.activity.log({ actorId: user.id, entityType: 'ASSET', entityId: id, action: 'DELETE', summary: `산출물 삭제: ${current.title}` }, tx);
     });
   }
