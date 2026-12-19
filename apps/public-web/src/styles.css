@@ -1054,3 +1054,81 @@ body {
     display: none;
   }
 }
+
+/* 다운로드 (GitHub app-downloads 릴리스) */
+.downloads {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.downloads-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.downloads-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+.downloads-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.downloads-list li {
+  min-width: 0;
+}
+.dl-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.dl-file:hover {
+  border-color: var(--color-primary);
+}
+.dl-kind {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dl-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.dl-size {
+  flex: none;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.dl-more {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (min-width: 600px) {
+  .downloads-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

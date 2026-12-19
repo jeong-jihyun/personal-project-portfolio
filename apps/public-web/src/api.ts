@@ -151,3 +151,36 @@ export function useAdminRepositories(slug: string | undefined, isAdmin: boolean)
   }, [slug, isAdmin]);
   return items;
 }
+
+// ── 다운로드 파일 (GitHub 저장소 jeong-jihyun/app-downloads 의 릴리스 → downloads.json) ──
+export const DOWNLOADS_HOME = 'https://jeong-jihyun.github.io/app-downloads/';
+export const DOWNLOAD_KIND_LABEL: Record<string, string> = {
+  android: '안드로이드', ios: 'iOS', windows: '윈도우', mac: '맥', linux: '리눅스', chrome: '크롬 확장', zip: '압축 파일', file: '파일',
+};
+export interface DownloadFile { name: string; kind: string; size: number; url: string }
+export interface DownloadRelease { version: string; publishedAt: string | null; files: DownloadFile[] }
+export interface DownloadApp { id: string; name: string; portfolioSlug?: string; releases: DownloadRelease[] }
+
+let downloadsPromise: Promise<Map<string, DownloadApp>> | null = null;
+/** 한 번만 불러와 프로젝트 주소(slug) → 앱 다운로드 정보로 돌려준다. 못 불러오면 빈 목록. */
+export function loadDownloads(): Promise<Map<string, DownloadApp>> {
+  if (!downloadsPromise) {
+    downloadsPromise = fetch(`${DOWNLOADS_HOME}downloads.json`, { cache: 'no-cache' })
+      .then((r) => (r.ok ? (r.json() as Promise<{ apps?: DownloadApp[] }>) : { apps: [] }))
+      .then((d) => new Map((d.apps ?? []).filter((x) => x.releases?.[0]?.files?.length).map((x) => [x.portfolioSlug || x.id, x] as const)))
+      .catch(() => new Map<string, DownloadApp>());
+  }
+  return downloadsPromise;
+}
+export function useDownloads(): Map<string, DownloadApp> | null {
+  const [map, setMap] = useState<Map<string, DownloadApp> | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void loadDownloads().then((m) => alive && setMap(m));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return map;
+}
+export const fileSize = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)}MB` : `${Math.max(1, Math.round(n / 1024))}KB`);
