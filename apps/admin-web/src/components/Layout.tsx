@@ -1,5 +1,6 @@
 /** 관리자 레이아웃: 데스크톱 좌측 사이드바, 모바일 하단 탐색 (UI 설계서 §1, §5). */
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
 import { useToast } from './Toast';
 
@@ -41,6 +42,23 @@ export function Layout() {
   const { user, logout } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const barRef = useRef<HTMLElement>(null);
+  const [edge, setEdge] = useState({ left: false, right: true });
+
+  // 하단바: 옆으로 넘기기 — 양 끝에 더 있으면 흐리게 표시, 지금 메뉴는 보이는 곳으로
+  const updateEdge = () => {
+    const el = barRef.current;
+    if (!el) return;
+    setEdge({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
+  };
+  useEffect(() => {
+    const el = barRef.current;
+    el?.querySelector<HTMLElement>('a.active')?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    updateEdge();
+    window.addEventListener('resize', updateEdge);
+    return () => window.removeEventListener('resize', updateEdge);
+  }, [location.pathname]);
 
   const onLogout = async () => {
     await logout();
@@ -84,7 +102,12 @@ export function Layout() {
           </div>
         </main>
       </div>
-      <nav className="mobilebar" aria-label="모바일 메뉴">
+      <nav
+        ref={barRef}
+        className={`mobilebar${edge.left ? ' more-left' : ''}${edge.right ? ' more-right' : ''}`}
+        aria-label="모바일 메뉴"
+        onScroll={updateEdge}
+      >
         {NAV_ITEMS.map((n) => (
           <NavLink key={n.path} to={n.path} end={n.path === '/'} title={n.label}>
             <span aria-hidden="true">{n.icon}</span>
