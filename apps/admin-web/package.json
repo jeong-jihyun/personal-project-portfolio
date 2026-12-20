@@ -12,6 +12,7 @@
   "dependencies": {
     "@ppp/design-tokens": "workspace:*",
     "@ppp/shared": "workspace:*",
+    "@vercel/blob": "2.9.0",
     "cropperjs": "^1.6.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -29,6 +29,9 @@ importers:
       '@ppp/shared':
         specifier: workspace:*
         version: link:../../packages/shared
+      '@vercel/blob':
+        specifier: 2.9.0
+        version: 2.9.0
       cropperjs:
         specifier: ^1.6.2
         version: 1.7.0

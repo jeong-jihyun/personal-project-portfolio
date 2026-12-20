@@ -12,6 +12,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { RepositoriesPage } from './pages/RepositoriesPage';
 import { CareersPage } from './pages/CareersPage';
 import { CategoriesPage } from './pages/CategoriesPage';
+import { DownloadsPage } from './pages/DownloadsPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { SettingsPage } from './pages/SettingsPage';
 
@@ -47,6 +48,7 @@ export function App() {
               <Route path="projects/:id" element={<ProjectDetailPage key="detail" />} />
               <Route path="projects/:id/edit" element={<ProjectFormPage key="edit" />} />
               <Route path="categories" element={<CategoriesPage />} />
+              <Route path="downloads" element={<DownloadsPage />} />
               <Route path="repositories" element={<RepositoriesPage />} />
               <Route path="careers" element={<CareersPage />} />
               <Route path="portfolio" element={<ProfilePage />} />

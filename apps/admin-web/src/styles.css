@@ -1858,3 +1858,106 @@ kbd {
 #cat-title {
   white-space: nowrap;
 }
+
+/* 다운로드 파일 관리 */
+.dl-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.dl-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.dl-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.dl-file-input {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  height: auto;
+}
+.dl-queue,
+.dl-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.dl-queue li,
+.dl-files li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+}
+.dl-qname,
+.dl-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dl-fail {
+  color: var(--color-danger);
+}
+.dl-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+.dl-groups {
+  display: grid;
+  gap: var(--space-4);
+}
+.dl-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.dl-gtitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dl-kind {
+  flex: none;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dl-meta {
+  flex: none;
+  white-space: nowrap;
+}
+@media (min-width: 600px) {
+  .dl-form {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .dl-wide {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 480px) {
+  .dl-files li {
+    flex-wrap: wrap;
+  }
+  .dl-files .dl-name {
+    flex-basis: calc(100% - 96px);
+  }
+}
