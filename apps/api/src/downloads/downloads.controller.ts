@@ -129,6 +129,7 @@ export class DownloadsController {
       body: req.body,
       request: req as unknown as import('node:http').IncomingMessage,
       onBeforeGenerateToken: async (pathname: string) => {
+        console.log(`[downloads] 업로드 허가: ${pathname}`);
         if (!pathname.startsWith(STAGING_PREFIX)) throw new Error('잘못된 경로입니다.');
         return { maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true, allowOverwrite: false };
       },
@@ -143,6 +144,8 @@ export class DownloadsController {
       throw badRequest('VALIDATION_ERROR', '임시 파일 주소가 올바르지 않습니다.');
     }
     const tag = `${body.slug}-v${body.version}`;
+    const started = Date.now();
+    console.log(`[downloads] 등록 시작: ${tag} / ${body.fileName}`);
     const releases = await allReleases();
     let release = releases.find((r) => r.tag_name === tag);
     if (!release) {
@@ -174,6 +177,7 @@ export class DownloadsController {
       ...({ duplex: 'half' } as object),
     });
 
+    console.log(`[downloads] GitHub 전송 완료: ${body.fileName} ${length ?? '?'}바이트, ${Date.now() - started}ms`);
     const { del } = await import('@vercel/blob');
     await del(body.blobUrl).catch(() => undefined);
 

@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { upload } from '@vercel/blob/client';
+import { uploadDownload } from '../downloads';
 import type { Paginated, ProjectSummaryDto } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
 import { useToast } from '../components/Toast';
@@ -68,19 +68,9 @@ export function DownloadsPage() {
     let ok = 0;
     for (const file of files) {
       try {
-        setProgress((p) => ({ ...p, [file.name]: '올리는 중 0%' }));
-        const blob = await upload(`download-staging/${file.name}`, file, {
-          access: 'public',
-          handleUploadUrl: '/api/v1/admin/downloads/blob',
-          multipart: file.size > 50 * 1024 * 1024,
-          onUploadProgress: ({ percentage }) => setProgress((p) => ({ ...p, [file.name]: `올리는 중 ${Math.round(percentage)}%` })),
-        });
-        setProgress((p) => ({ ...p, [file.name]: 'GitHub에 등록하는 중…' }));
-        await api('/admin/downloads', {
-          method: 'POST',
-          body: JSON.stringify({ slug: project.slug, title: project.title, version, notes: notes || undefined, blobUrl: blob.url, fileName: file.name }),
-        });
-        setProgress((p) => ({ ...p, [file.name]: '등록 완료' }));
+        await uploadDownload(file, { slug: project.slug, title: project.title, version, notes: notes || undefined }, (t) =>
+          setProgress((p) => ({ ...p, [file.name]: t })),
+        );
         ok++;
       } catch (err) {
         setProgress((p) => ({ ...p, [file.name]: `실패: ${errMsg(err, '등록하지 못했습니다.')}` }));
