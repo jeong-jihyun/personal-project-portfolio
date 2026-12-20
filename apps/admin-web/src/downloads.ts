@@ -23,50 +23,46 @@ export const toRef = (f: DlFile | { name: string; size: number; kind: string; ur
   version: version ?? null,
 });
 
-const STALL_MS = 60_000;
-
 /** 파일 하나를 올려 GitHub 릴리스에 등록하고, 등록된 파일 정보를 돌려준다.
- *  진행이 1분 넘게 멈추면 '응답 없음'으로 실패 처리한다. */
+ *  진행률(스트리밍 업로드)은 일부 기기에서 전송이 시작되지 않아 쓰지 않고, 경과 시간을 보여 준다.
+ *  시간 제한: 최소 3분, 큰 파일은 초당 50KB 기준으로 늘림. */
 export async function uploadDownload(
   file: File,
   meta: { slug: string; title: string; version: string; notes?: string },
   onProgress: (text: string) => void,
 ): Promise<DownloadFileRef> {
   const controller = new AbortController();
-  let last = Date.now();
-  let stalled = false;
-  const tick = (text: string) => {
-    last = Date.now();
-    onProgress(text);
+  const limitMs = Math.max(180_000, Math.ceil(file.size / 50_000) * 1000);
+  const started = Date.now();
+  let phase = '올리는 중';
+  const clock = () => {
+    const sec = Math.floor((Date.now() - started) / 1000);
+    onProgress(`${phase}… ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`);
   };
-  const watchdog = setInterval(() => {
-    if (Date.now() - last > STALL_MS) {
-      stalled = true;
-      controller.abort();
-    }
-  }, 5_000);
+  clock();
+  const timer = setInterval(clock, 1000);
+  const timeout = setTimeout(() => controller.abort(), limitMs);
   try {
-    tick('업로드 허가 받는 중…');
     const blob = await upload(`download-staging/${file.name}`, file, {
       access: 'public',
       handleUploadUrl: '/api/v1/admin/downloads/blob',
-      multipart: file.size > 20 * 1024 * 1024,
+      multipart: file.size > 100 * 1024 * 1024,
       abortSignal: controller.signal,
-      onUploadProgress: ({ loaded, total, percentage }) =>
-        tick(`올리는 중 ${Math.round(percentage)}% (${fileSize(loaded)} / ${fileSize(total || file.size)})`),
     });
-    tick('GitHub에 등록하는 중… (큰 파일은 1분 정도 걸릴 수 있어요)');
-    last = Date.now() + STALL_MS; // 서버 등록은 최대 60초 + 여유
+    phase = 'GitHub에 등록하는 중';
+    clock();
     const r = await api<{ tag: string; file: { name: string; size: number; kind: string; url: string } }>('/admin/downloads', {
       method: 'POST',
       body: JSON.stringify({ ...meta, notes: meta.notes || undefined, blobUrl: blob.url, fileName: file.name }),
     });
+    clearInterval(timer);
     onProgress('등록 완료');
     return toRef(r.file, meta.version.replace(/^v/i, ''));
   } catch (err) {
-    if (stalled) throw new Error('1분 넘게 응답이 없어 멈췄습니다. 인터넷 연결을 확인하고 다시 올려 주세요.');
+    if (controller.signal.aborted) throw new Error(`${Math.round(limitMs / 60000)}분 안에 끝나지 않아 멈췄습니다. 와이파이에서 다시 올려 주세요.`);
     throw err;
   } finally {
-    clearInterval(watchdog);
+    clearInterval(timer);
+    clearTimeout(timeout);
   }
 }
