@@ -55,11 +55,11 @@ export function ProjectGallery({ projects, loading, error }: { projects: PublicP
     return sel && !top.includes(sel) ? [...top, sel] : top;
   }, [keywords, keyword]);
 
-  // 대표 프로젝트를 앞에 두고, 나머지는 받은 순서(노출 순서) 그대로
-  const shown = useMemo(() => {
-    const list = inCategory.filter((p) => !keyword || p.skills.some((s) => s.toLowerCase() === keyword.toLowerCase()));
-    return [...list.filter((p) => p.isFeatured), ...list.filter((p) => !p.isFeatured)];
-  }, [inCategory, keyword]);
+  // 서버가 준 순서(최근 수정한 프로젝트부터) 그대로
+  const shown = useMemo(
+    () => inCategory.filter((p) => !keyword || p.skills.some((s) => s.toLowerCase() === keyword.toLowerCase())),
+    [inCategory, keyword],
+  );
 
   const pages = Math.max(1, Math.ceil(shown.length / PC_PAGE));
   const page = Math.min(pages, Math.max(1, Number(params.get('page')) || 1));

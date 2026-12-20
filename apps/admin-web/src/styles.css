@@ -882,6 +882,7 @@ a.card.kpi:hover {
   align-items: start;
 }
 .shot {
+  position: relative;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   overflow: hidden;
@@ -931,11 +932,39 @@ a.card.kpi:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.shot-meta {
+  padding-bottom: var(--space-2);
+}
+/* 사진 위에 겹쳐 두고, 마우스를 올리거나(PC) 사진을 누르면(터치) 보인다 */
 .shot-actions {
+  position: absolute;
+  inset: 0;
   display: flex;
-  gap: 4px;
-  padding: 8px 10px 10px;
   flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+}
+.shot.shot-open .shot-actions {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .shot:hover .shot-actions,
+  .shot:focus-within .shot-actions {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.shot-actions .btn {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  font-size: 12px;
 }
 .lightbox {
   position: fixed;
@@ -1003,9 +1032,26 @@ a.card.kpi:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-2);
   }
+  /* 휴대폰: 사진 위가 좁아 버튼(터치 44px)은 사진을 누르면 아래로 펼친다 */
+  .shot-actions {
+    position: static;
+    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: 0 var(--space-2) var(--space-2);
+    background: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  .shot.shot-open .shot-actions {
+    display: grid;
+  }
   .shot-actions .btn {
-    flex: 1 1 auto;
     min-height: var(--touch-target);
+    padding: 0 var(--space-1);
+  }
+  .shot.shot-open {
+    border-color: var(--color-primary);
   }
   .shot-meta .badge {
     display: none;
@@ -2083,4 +2129,11 @@ kbd {
 }
 .mobilebar.more-left.more-right {
   mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+/* 좁은 PC 창(마우스): 올리면 아래로 펼침 */
+@media (max-width: 620px) and (hover: hover) {
+  .shot:hover .shot-actions,
+  .shot:focus-within .shot-actions {
+    display: grid;
+  }
 }

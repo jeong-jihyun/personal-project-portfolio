@@ -76,7 +76,7 @@ export class PublicService {
       .select()
       .from(projects)
       .where(this.published(ownerId))
-      .orderBy(desc(projects.isFeatured), asc(projects.sortOrder), desc(projects.startDate));
+      .orderBy(desc(projects.updatedAt), desc(projects.createdAt)); // 최근 수정한 프로젝트부터
     const list = await this.summaries(rows);
     if (!keyword) return list;
     const k = keyword.trim().replace(/^#/, '').toLowerCase();

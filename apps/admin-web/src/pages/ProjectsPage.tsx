@@ -2,7 +2,7 @@
  * ADM-02 프로젝트 목록: 검색, 상태·공개 필터, 정렬, 페이지네이션. 데스크톱은 표, 모바일은 카드.
  * 프로젝트 = GitHub 저장소. 직접 등록하지 않고, 목록을 열 때 GitHub와 동기화한다(10분에 한 번).
  */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { PROJECT_STATUSES, PROJECT_STATUS_LABEL, type CategoryDto, type GithubSyncResult, type Paginated, type ProjectSummaryDto } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
@@ -88,6 +88,7 @@ export function ProjectsPage() {
     setParams(next, { replace: true });
   };
 
+  const loadSeq = useRef(0);
   const load = useCallback(() => {
     const [sortKey, order] = sort.split(':');
     const search = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE), sort: sortKey!, order: order! });
@@ -97,9 +98,20 @@ export function ProjectsPage() {
     if (visibility !== 'ALL') search.set('visibility', visibility);
     setError(null);
     setData(null);
-    api<Paginated<ProjectSummaryDto>>(`/admin/projects?${search}`)
-      .then(setData)
-      .catch((e) => setError(e instanceof ApiRequestError ? e.message : '목록을 불러오지 못했습니다.'));
+    // 응답이 없어 멈춰 보이던 문제: 15초 안에 안 오면 한 번 더 요청하고, 늦게 온 이전 응답은 버린다
+    const id = ++loadSeq.current;
+    const get = () => api<Paginated<ProjectSummaryDto>>(`/admin/projects?${search}`, { timeoutMs: 15_000 });
+    get()
+      .catch((e) => {
+        if (id !== loadSeq.current) throw e;
+        if (e instanceof ApiRequestError && (e.status === 0 || e.status >= 500)) return get();
+        throw e;
+      })
+      .then((d) => id === loadSeq.current && setData(d))
+      .catch((e) => {
+        if (id !== loadSeq.current) return;
+        setError(e instanceof ApiRequestError ? `${e.message} 다시 시도해 주세요.` : '목록을 불러오지 못했습니다.');
+      });
   }, [q, status, category, visibility, sort, page]);
   useEffect(load, [load]);
 

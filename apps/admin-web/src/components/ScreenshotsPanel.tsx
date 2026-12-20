@@ -79,6 +79,9 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
   const images = assets.filter((a) => a.type === 'IMAGE');
   const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  /** 터치 기기: 사진을 누르면 그 사진의 버튼을 보여 준다 (마우스는 올리면 보임) */
+  const [openShot, setOpenShot] = useState<string | null>(null);
+  const isTouch = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
   const [viewing, setViewing] = useState<AssetDto | null>(null);
   const [deleting, setDeleting] = useState<AssetDto | null>(null);
   const [busy, setBusy] = useState(false);
@@ -393,8 +396,13 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
       {images.length > 0 && (
         <ul className="shots">
           {images.map((img, i) => (
-            <li key={img.id} className="shot">
-              <button type="button" className="shot-thumb" onClick={() => setViewing(img)} aria-label={`${img.title} 크게 보기`}>
+            <li key={img.id} className={`shot${openShot === img.id ? ' shot-open' : ''}`}>
+              <button
+                type="button"
+                className="shot-thumb"
+                onClick={() => (isTouch ? setOpenShot(openShot === img.id ? null : img.id) : setViewing(img))}
+                aria-label={isTouch ? `${img.title} 메뉴 열기` : `${img.title} 크게 보기`}
+              >
                 <img src={img.url} alt={img.title} loading="lazy" />
                 {i === 0 && <span className="badge badge-featured shot-cover">★ 대표</span>}
                 {img.watermarked && <span className="badge shot-wm">워터마크</span>}
@@ -405,10 +413,13 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
                 </span>
                 <VisibilityBadge visibility={img.visibility} />
               </div>
-              <div className="shot-actions">
+              <div className="shot-actions" onClick={(e) => e.target === e.currentTarget && (isTouch ? setOpenShot(null) : setViewing(img))}>
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => setViewing(img)}>
+                  크게 보기
+                </button>
                 {i > 0 && (
-                  <button type="button" className="btn btn-tertiary btn-sm" onClick={() => makeCover(img)}>
-                    대표로
+                  <button type="button" className="btn btn-secondary btn-sm" onClick={() => makeCover(img)}>
+                    ★ 대표로
                   </button>
                 )}
                 <button type="button" className="btn btn-secondary btn-sm" onClick={() => openCropAfter(img)} disabled={!!crop}>
