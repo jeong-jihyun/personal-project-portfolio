@@ -1,5 +1,4 @@
-/** 다운로드 파일 공통: 목록 불러오기 · 파일 올리기(브라우저 → Vercel Blob 임시 → 서버가 GitHub 릴리스로) */
-import { upload } from '@vercel/blob/client';
+/** 다운로드 파일 공통: 목록 불러오기 · 파일 올리기(브라우저 → 우리 서버에 조각으로 → 서버가 GitHub 릴리스로) */
 import type { DownloadFileRef } from '@ppp/shared';
 import { api, ApiRequestError } from './api';
 
@@ -23,46 +22,58 @@ export const toRef = (f: DlFile | { name: string; size: number; kind: string; ur
   version: version ?? null,
 });
 
-/** 파일 하나를 올려 GitHub 릴리스에 등록하고, 등록된 파일 정보를 돌려준다.
- *  진행률(스트리밍 업로드)은 일부 기기에서 전송이 시작되지 않아 쓰지 않고, 경과 시간을 보여 준다.
- *  시간 제한: 최소 3분, 큰 파일은 초당 50KB 기준으로 늘림. */
+const CHUNK = 3 * 1024 * 1024;
+
+/** 파일 하나를 3MB 조각으로 나눠 우리 서버(Vercel)에 차례로 보내고, 서버가 모아서 GitHub 릴리스에 등록한다.
+ *  조각마다 진행률이 올라가고, 실패한 조각은 3번까지 다시 보낸다. */
 export async function uploadDownload(
   file: File,
   meta: { slug: string; title: string; version: string; notes?: string },
   onProgress: (text: string) => void,
 ): Promise<DownloadFileRef> {
-  const controller = new AbortController();
-  const limitMs = Math.max(180_000, Math.ceil(file.size / 50_000) * 1000);
+  const total = Math.max(1, Math.ceil(file.size / CHUNK));
+  const uploadId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   const started = Date.now();
-  let phase = '올리는 중';
+  let phase = '올리는 중 0%';
   const clock = () => {
     const sec = Math.floor((Date.now() - started) / 1000);
-    onProgress(`${phase}… ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`);
+    onProgress(`${phase} · ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`);
   };
   clock();
   const timer = setInterval(clock, 1000);
-  const timeout = setTimeout(() => controller.abort(), limitMs);
   try {
-    const blob = await upload(`download-staging/${file.name}`, file, {
-      access: 'public',
-      handleUploadUrl: '/api/v1/admin/downloads/blob',
-      multipart: file.size > 100 * 1024 * 1024,
-      abortSignal: controller.signal,
-    });
+    const urls: string[] = [];
+    for (let i = 0; i < total; i++) {
+      const part = file.slice(i * CHUNK, Math.min(file.size, (i + 1) * CHUNK));
+      let lastErr: unknown;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const r = await api<{ url: string }>(`/admin/downloads/chunk?uploadId=${uploadId}&index=${i}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/octet-stream' },
+            body: part,
+          });
+          urls.push(r.url);
+          lastErr = undefined;
+          break;
+        } catch (e) {
+          lastErr = e;
+          await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
+        }
+      }
+      if (lastErr) throw new Error(`${i + 1}번째 조각을 보내지 못했습니다. 다시 올려 주세요. (${errMsg(lastErr, '전송 실패')})`);
+      phase = `올리는 중 ${Math.round(((i + 1) / total) * 100)}% (${fileSize(Math.min(file.size, (i + 1) * CHUNK))} / ${fileSize(file.size)})`;
+      clock();
+    }
     phase = 'GitHub에 등록하는 중';
     clock();
     const r = await api<{ tag: string; file: { name: string; size: number; kind: string; url: string } }>('/admin/downloads', {
       method: 'POST',
-      body: JSON.stringify({ ...meta, notes: meta.notes || undefined, blobUrl: blob.url, fileName: file.name }),
+      body: JSON.stringify({ ...meta, notes: meta.notes || undefined, chunkUrls: urls, size: file.size, fileName: file.name }),
     });
-    clearInterval(timer);
     onProgress('등록 완료');
     return toRef(r.file, meta.version.replace(/^v/i, ''));
-  } catch (err) {
-    if (controller.signal.aborted) throw new Error(`${Math.round(limitMs / 60000)}분 안에 끝나지 않아 멈췄습니다. 와이파이에서 다시 올려 주세요.`);
-    throw err;
   } finally {
     clearInterval(timer);
-    clearTimeout(timeout);
   }
 }

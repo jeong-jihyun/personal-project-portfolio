@@ -31,6 +31,8 @@ export async function createApp({ config, database, logger = true }: CreateAppOp
   if (config.production) app.set('trust proxy', 1);
   app.use(traceMiddleware);
   app.use(securityHeadersMiddleware);
+  // 다운로드 파일 조각(최대 3MB씩)만 원본 그대로 받는다
+  app.use('/api/v1/admin/downloads/chunk', express.raw({ type: 'application/octet-stream', limit: '4mb' }));
   app.use(express.json({ limit: '256kb' }));
   app.use(bodyParserErrorHandler);
   app.use(cookieParser());

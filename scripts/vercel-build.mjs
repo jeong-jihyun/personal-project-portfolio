@@ -91,7 +91,7 @@ writeFileSync(
       handler: 'index.mjs',
       launcherType: 'Nodejs',
       shouldAddHelpers: false,
-      maxDuration: 60, // 다운로드 파일을 GitHub 릴리스로 옮기는 요청(서버 간 전송) 여유
+      maxDuration: 300, // 다운로드 파일을 GitHub 릴리스로 옮기는 요청(서버 간 전송) 여유
       regions: [REGION],
     },
     null,

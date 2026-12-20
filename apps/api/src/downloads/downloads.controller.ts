@@ -17,6 +17,7 @@ import { badRequest } from '../common/errors.js';
 import { ZodPipe } from '../common/zod.pipe.js';
 
 const STAGING_PREFIX = 'download-staging/';
+const CHUNK_PREFIX = 'download-chunks/';
 const MAX_BYTES = 2 * 1024 * 1024 * 1024; // GitHub 릴리스 파일 한 개 최대 2GB
 
 const repo = () => (process.env.DOWNLOADS_REPO || 'jeong-jihyun/app-downloads').trim();
@@ -82,7 +83,10 @@ const registerSchema = z.object({
     .transform((v) => v.replace(/^v/i, ''))
     .pipe(z.string().regex(/^[0-9A-Za-z.+-]{1,40}$/, '버전은 숫자·점으로 입력하세요 (예: 1.0.0).')),
   notes: z.string().max(2000).optional(),
-  blobUrl: z.url(),
+  blobUrl: z.url().optional(),
+  /** 조각으로 올린 경우: 순서대로 조각 주소, 전체 크기 */
+  chunkUrls: z.array(z.url()).min(1).max(1400).optional(),
+  size: z.number().int().min(1).max(MAX_BYTES).optional(),
   fileName: z
     .string()
     .trim()
@@ -136,11 +140,35 @@ export class DownloadsController {
     });
   }
 
-  /** 임시 파일을 GitHub 릴리스로 옮겨 등록 (같은 이름 파일이 있으면 교체) */
+  /** 파일 조각 받기 (최대 3MB). 서버가 Vercel Blob 에 잠깐 보관하고 주소를 돌려준다 */
+  @Post('chunk')
+  @HttpCode(200)
+  async chunk(@Req() req: Request, @Query('uploadId') uploadId?: string, @Query('index') index?: string) {
+    if (!uploadId || !/^[a-z0-9-]{8,64}$/.test(uploadId) || !index || !/^\d{1,4}$/.test(index)) {
+      throw badRequest('VALIDATION_ERROR', '조각 정보가 올바르지 않습니다.');
+    }
+    const body = req.body as unknown;
+    if (!Buffer.isBuffer(body) || body.length === 0) throw badRequest('VALIDATION_ERROR', '조각 내용이 비어 있습니다.');
+    if (!process.env.BLOB_READ_WRITE_TOKEN) throw badRequest('STORAGE_NOT_CONFIGURED', '파일 저장소(Vercel Blob)가 설정되지 않았습니다.');
+    const { put } = await import('@vercel/blob');
+    const r = await put(`${CHUNK_PREFIX}${uploadId}/${index.padStart(4, '0')}`, body, {
+      access: 'public',
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: 'application/octet-stream',
+    });
+    if (index === '0') console.log(`[downloads] 조각 받기 시작: ${uploadId}`);
+    return { url: r.url, size: body.length };
+  }
+
+  /** 임시 파일(또는 조각들)을 GitHub 릴리스로 옮겨 등록 (같은 이름 파일이 있으면 교체) */
   @Post()
   async register(@Body(new ZodPipe(registerSchema)) body: RegisterInput) {
-    const blobHost = new URL(body.blobUrl).hostname;
-    if (!blobHost.endsWith('.blob.vercel-storage.com') || !new URL(body.blobUrl).pathname.includes(`/${STAGING_PREFIX}`)) {
+    const isOurBlob = (u: string, prefix: string) => {
+      const url = new URL(u);
+      return url.hostname.endsWith('.blob.vercel-storage.com') && url.pathname.includes(`/${prefix}`);
+    };
+    if (body.chunkUrls ? !body.size || !body.chunkUrls.every((u) => isOurBlob(u, CHUNK_PREFIX)) : !body.blobUrl || !isOurBlob(body.blobUrl, STAGING_PREFIX)) {
       throw badRequest('VALIDATION_ERROR', '임시 파일 주소가 올바르지 않습니다.');
     }
     const tag = `${body.slug}-v${body.version}`;
@@ -164,14 +192,31 @@ export class DownloadsController {
     const same = release.assets.find((a) => a.name === body.fileName);
     if (same) await gh(`/releases/assets/${same.id}`, { method: 'DELETE' });
 
-    // 임시 파일 → GitHub (서버 간 스트리밍)
-    const src = await fetch(body.blobUrl);
-    if (!src.ok || !src.body) throw badRequest('UPLOAD_NOT_FOUND', '임시로 올린 파일을 찾을 수 없습니다. 다시 올려 주세요.');
-    const length = src.headers.get('content-length');
+    // 임시 파일(또는 조각들을 순서대로 이어서) → GitHub (서버 간 스트리밍)
+    let stream: ReadableStream<Uint8Array>;
+    let length: string | null;
+    if (body.chunkUrls) {
+      const urls = body.chunkUrls;
+      let i = 0;
+      length = String(body.size);
+      stream = new ReadableStream<Uint8Array>({
+        async pull(ctrl) {
+          if (i >= urls.length) return ctrl.close();
+          const r = await fetch(urls[i++]!);
+          if (!r.ok) return ctrl.error(new Error(`조각 ${i}을(를) 읽지 못했습니다.`));
+          ctrl.enqueue(new Uint8Array(await r.arrayBuffer()));
+        },
+      });
+    } else {
+      const src = await fetch(body.blobUrl!);
+      if (!src.ok || !src.body) throw badRequest('UPLOAD_NOT_FOUND', '임시로 올린 파일을 찾을 수 없습니다. 다시 올려 주세요.');
+      stream = src.body;
+      length = src.headers.get('content-length');
+    }
     const uploadUrl = release.upload_url.replace(/\{.*\}$/, '') + `?name=${encodeURIComponent(body.fileName)}`;
     const asset = await gh<GhAsset>(uploadUrl, {
       method: 'POST',
-      body: src.body as unknown as BodyInit,
+      body: stream as unknown as BodyInit,
       headers: { 'Content-Type': 'application/octet-stream', ...(length ? { 'Content-Length': length } : {}) },
       // Node fetch 로 스트림을 보낼 때 필요
       ...({ duplex: 'half' } as object),
@@ -179,7 +224,7 @@ export class DownloadsController {
 
     console.log(`[downloads] GitHub 전송 완료: ${body.fileName} ${length ?? '?'}바이트, ${Date.now() - started}ms`);
     const { del } = await import('@vercel/blob');
-    await del(body.blobUrl).catch(() => undefined);
+    await del(body.chunkUrls ?? [body.blobUrl!]).catch(() => undefined);
 
     // 초안이면 공개(→ 목록 자동 갱신), 이미 공개된 릴리스면 갱신 작업을 직접 돌린다
     if (release.draft) await gh(`/releases/${release.id}`, { method: 'PATCH', body: JSON.stringify({ draft: false }) });

@@ -34,4 +34,18 @@ describe('프로젝트 다운로드 파일 연결', () => {
     const bad = await agent.patch(`/api/v1/admin/projects/${project.id}`).send({ downloads: [{ name: 'x', kind: 'virus', size: 1, url: 'javascript:alert(1)' }] });
     expect(bad.status).toBe(400);
   });
+
+  it('receives a raw 3MB file chunk (body reaches the handler)', async () => {
+    const prev = process.env.BLOB_READ_WRITE_TOKEN;
+    delete process.env.BLOB_READ_WRITE_TOKEN;
+    const chunk = Buffer.alloc(3 * 1024 * 1024, 7);
+    const res = await agent.post('/api/v1/admin/downloads/chunk?uploadId=test-upload-1&index=0').set('Content-Type', 'application/octet-stream').send(chunk);
+    expect(res.status).toBe(400);
+    expect(res.body.error?.code ?? res.body.code).toBe('STORAGE_NOT_CONFIGURED');
+    const bad = await agent.post('/api/v1/admin/downloads/chunk?uploadId=x&index=0').set('Content-Type', 'application/octet-stream').send(Buffer.from('a'));
+    expect(bad.status).toBe(400);
+    const anon = await ctx.http.post('/api/v1/admin/downloads/chunk?uploadId=test-upload-1&index=0').set('Content-Type', 'application/octet-stream').send(Buffer.from('a'));
+    expect(anon.status).toBe(401);
+    if (prev) process.env.BLOB_READ_WRITE_TOKEN = prev;
+  });
 });
