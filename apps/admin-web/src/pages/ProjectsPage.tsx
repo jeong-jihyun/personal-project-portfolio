@@ -287,7 +287,7 @@ export function ProjectsPage() {
                   <th scope="col">상태</th>
                   <th scope="col">공개 화면</th>
                   <th scope="col">페이지 주소</th>
-                  <th scope="col">APK</th>
+                  <th scope="col">다운로드</th>
                   <th scope="col">기간</th>
                   <th scope="col" className="num">저장소</th>
                   <th scope="col">{byGit ? '깃 변경' : '수정일'}</th>
@@ -344,9 +344,19 @@ export function ProjectsPage() {
                         </Link>
                       )}
                     </td>
-                    <td data-label="APK" className="cell-url cell-apk">
-                      {p.apkUrl ? (
-                        <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" title={p.apkUrl}>
+                    <td data-label="다운로드" className="cell-url cell-apk">
+                      {p.downloads?.length ? (
+                        p.downloads.length === 1 ? (
+                          <a href={p.downloads[0]!.url} download title={p.downloads[0]!.name}>
+                            ⬇ {(p.downloads[0]!.name.split('.').pop() ?? '파일').toUpperCase().slice(0, 4)}
+                          </a>
+                        ) : (
+                          <Link to={`/projects/${p.id}`} title={p.downloads.map((f) => f.name).join(', ')}>
+                            ⬇ {p.downloads.length}개
+                          </Link>
+                        )
+                      ) : p.apkUrl ? (
+                        <a href={p.apkUrl} download title={p.apkUrl}>
                           ⬇ APK
                         </a>
                       ) : (

@@ -28,6 +28,15 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/settings', label: '설정', icon: '⚙', screen: 'ADM-08', step: 10, description: '계정, 공개 URL, 기본 메타 정보' },
 ];
 
+/** 하단바는 폭이 좁아 짧은 이름으로 (8개 모두 표시) */
+const MOBILE_LABEL: Record<string, string> = {
+  '/projects': '프로젝트',
+  '/downloads': '다운로드',
+  '/repositories': '저장소',
+  '/careers': '경력',
+  '/portfolio': '공개설정',
+};
+
 export function Layout() {
   const { user, logout } = useAuth();
   const toast = useToast();
@@ -76,10 +85,10 @@ export function Layout() {
         </main>
       </div>
       <nav className="mobilebar" aria-label="모바일 메뉴">
-        {NAV_ITEMS.filter((n) => n.mobile).map((n) => (
-          <NavLink key={n.path} to={n.path} end={n.path === '/'}>
+        {NAV_ITEMS.map((n) => (
+          <NavLink key={n.path} to={n.path} end={n.path === '/'} title={n.label}>
             <span aria-hidden="true">{n.icon}</span>
-            {n.label.replace(' 관리', '').replace('포트폴리오 설정', '공개설정')}
+            <span className="mobilebar-label">{MOBILE_LABEL[n.path] ?? n.label}</span>
           </NavLink>
         ))}
       </nav>

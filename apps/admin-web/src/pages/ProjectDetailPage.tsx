@@ -8,6 +8,7 @@ import { AssetLinksPanel } from '../components/AssetLinksPanel';
 import { RepositoryList } from '../components/RepositoryList';
 import { ScreenshotsPanel } from '../components/ScreenshotsPanel';
 import { useToast } from '../components/Toast';
+import { fileSize, KIND_LABEL } from '../downloads';
 import { ConfirmDialog, ErrorState, formatPeriod, PublicationBadge, StatusBadge, VisibilityBadge } from '../components/ui';
 
 export function ProjectDetailPage() {
@@ -162,11 +163,22 @@ export function ProjectDetailPage() {
                   '-'
                 )}
               </dd>
-              <dt>APK 다운로드</dt>
+              <dt>다운로드</dt>
               <dd>
-                {p.apkUrl ? (
-                  <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" className="break">
-                    {p.apkUrl} ⬇
+                {p.downloads?.length ? (
+                  <ul className="dl-mini">
+                    {p.downloads.map((f) => (
+                      <li key={f.url}>
+                        <a href={f.url} download className="break">
+                          ⬇ {f.name}
+                        </a>
+                        <span className="muted"> · {[KIND_LABEL[f.kind] ?? '파일', f.version ? `v${f.version}` : '', f.size ? fileSize(f.size) : ''].filter(Boolean).join(' · ')}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : p.apkUrl ? (
+                  <a href={p.apkUrl} download className="break">
+                    ⬇ {p.apkUrl}
                   </a>
                 ) : (
                   '-'
