@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { PROJECT_STATUS_LABEL, isWebUrl, type PublicProjectSummaryDto } from '@ppp/shared';
-import { adminEditUrl, period, useAdminTools, useDownloads } from './api';
+import { PROJECT_STATUS_LABEL, type PublicProjectSummaryDto } from '@ppp/shared';
+import { adminEditUrl, period, useAdminTools } from './api';
 
 /** 갤러리형 프로젝트 카드. onKeyword 가 있으면 카드 안 태그를 누를 때 같은 화면에서 거른다. */
 export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKeyword?: (k: string) => void }) {
   const when = period(p.startDate, p.endDate);
   const { show: isAdmin } = useAdminTools();
-  const dl = useDownloads()?.get(p.slug);
+  const hasDownloads = (p.downloads?.length ?? 0) > 0;
   return (
     <article className="pcard">
       {isAdmin && (
@@ -22,15 +22,10 @@ export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKe
         <h3>
           <Link to={`/projects/${p.slug}`}>{p.title}</Link>
         </h3>
-        {(when || p.apkUrl || dl) && (
+        {(when || hasDownloads) && (
           <div className="pcard-meta">
             {when && <span>{when}</span>}
-            {p.apkUrl && isWebUrl(p.apkUrl) && (
-              <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" className="pcard-apk" download title="안드로이드 앱(APK) 내려받기">
-                ⬇ APK
-              </a>
-            )}
-            {dl && (
+            {hasDownloads && (
               <Link to={`/projects/${p.slug}#downloads`} className="pcard-apk" title="내려받을 수 있는 파일이 있습니다">
                 ⬇ 다운로드
               </Link>

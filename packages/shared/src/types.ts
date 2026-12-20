@@ -58,6 +58,16 @@ export interface CategoryImportResult {
   unmatchedProjects: number;
 }
 
+/** 프로젝트에 연결한 다운로드 파일 (실행파일·APK·iOS·크롬 확장 zip 등) */
+export interface DownloadFileRef {
+  name: string;
+  /** android | ios | windows | mac | linux | chrome | zip | file */
+  kind: string;
+  size: number;
+  url: string;
+  version?: string | null;
+}
+
 export interface RepositoryDto {
   id: string;
   projectId: string;
@@ -107,6 +117,8 @@ export interface ProjectSummaryDto {
   projectUrl: string | null;
   /** 안드로이드 APK 다운로드 주소 */
   apkUrl: string | null;
+  /** 연결한 다운로드 파일 */
+  downloads: DownloadFileRef[];
   /** 대표 스크린샷 (첫 번째 이미지) */
   coverImageUrl: string | null;
   status: ProjectStatus;
@@ -227,6 +239,8 @@ export interface PublicProjectSummaryDto {
   projectUrl: string | null;
   /** 안드로이드 APK 다운로드 주소 */
   apkUrl: string | null;
+  /** 연결한 다운로드 파일 */
+  downloads: DownloadFileRef[];
   coverImageUrl: string | null;
   status: ProjectStatus;
   isFeatured: boolean;

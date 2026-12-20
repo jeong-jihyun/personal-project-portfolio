@@ -29,6 +29,7 @@ import {
   REPOSITORY_PROVIDERS,
   SKILL_CATEGORIES,
   VISIBILITIES,
+  type DownloadFileRef,
   type ProfileLink,
 } from '@ppp/shared';
 
@@ -122,6 +123,8 @@ export const projects = pgTable(
     projectUrl: text('project_url'),
     /** 안드로이드 APK 다운로드 주소 (선택) */
     apkUrl: text('apk_url'),
+    /** 연결한 다운로드 파일 [{name, kind, size, url, version}] */
+    downloads: jsonb('downloads').$type<DownloadFileRef[]>().notNull().default([]),
     sortOrder: integer('sort_order').notNull().default(0),
     /** 카테고리 (지우면 '카테고리 없음'으로) */
     categoryId: uuid('category_id').references(() => categories.id, { onDelete: 'set null' }),

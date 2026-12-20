@@ -210,6 +210,7 @@ export class PublicService {
       summary: r.summary,
       projectUrl: isGithubUrl(r.projectUrl) ? null : r.projectUrl,
       apkUrl: r.apkUrl,
+      downloads: (r.downloads ?? []).filter((d) => !isGithubUrl(d.url) || /\/releases\/download\//.test(d.url)),
       coverImageUrl: cover.get(r.id) ?? null,
       status: r.status,
       isFeatured: r.isFeatured,

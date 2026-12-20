@@ -1961,3 +1961,83 @@ kbd {
     flex-basis: calc(100% - 96px);
   }
 }
+
+/* 프로젝트 수정: 다운로드 파일 칸 + 고르기 팝업 */
+.dlf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.field .dl-files {
+  margin-top: var(--space-2);
+}
+.dlp {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.dlp .dialog-head {
+  margin-bottom: 0;
+}
+.dlp .dialog-actions {
+  margin-top: 0;
+}
+.dlp-sub {
+  display: block;
+  font-size: 14px;
+  margin-bottom: var(--space-2);
+}
+.dlp-upload {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-control);
+}
+.dlp-upload .dlp-sub {
+  margin-bottom: 0;
+}
+.dlp-upload-row,
+.dlp-filter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.dlp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.dlp-list {
+  display: grid;
+  gap: var(--space-3);
+  max-height: 40vh;
+  overflow: auto;
+}
+.dlp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.dlp-row input[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 600px) {
+  .dlp-upload-row {
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .dlp-filter-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

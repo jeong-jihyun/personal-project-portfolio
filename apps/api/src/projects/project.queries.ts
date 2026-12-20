@@ -56,6 +56,7 @@ export async function toProjectSummaries(db: Database, rows: ProjectRow[]): Prom
     summary: r.summary,
     projectUrl: r.projectUrl,
     apkUrl: r.apkUrl,
+    downloads: r.downloads ?? [],
     coverImageUrl: cover.get(r.id) ?? null,
     status: r.status,
     visibility: r.visibility,

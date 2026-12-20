@@ -6,13 +6,16 @@ import {
   PROJECT_STATUS_LABEL,
   projectCreateSchema,
   type CategoryDto,
+  type DownloadFileRef,
   type ProjectDetailDto,
   type ProjectStatus,
   type SkillDto,
   type Visibility,
 } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
+import { DownloadPicker } from '../components/DownloadPicker';
 import { KeywordInput } from '../components/KeywordInput';
+import { KIND_LABEL, fileSize } from '../downloads';
 import { useToast } from '../components/Toast';
 import { ErrorState, Field } from '../components/ui';
 
@@ -20,6 +23,7 @@ interface FormState {
   title: string;
   projectUrl: string;
   apkUrl: string;
+  downloads: DownloadFileRef[];
   summary: string;
   problem: string;
   description: string;
@@ -37,6 +41,7 @@ const EMPTY: FormState = {
   title: '',
   projectUrl: '',
   apkUrl: '',
+  downloads: [],
   summary: '',
   problem: '',
   description: '',
@@ -55,6 +60,7 @@ function fromDetail(p: ProjectDetailDto): FormState {
     title: p.title,
     projectUrl: p.projectUrl ?? '',
     apkUrl: p.apkUrl ?? '',
+    downloads: p.downloads ?? [],
     summary: p.summary ?? '',
     problem: p.problem ?? '',
     description: p.description ?? '',
@@ -82,6 +88,8 @@ export function ProjectFormPage() {
   const [busy, setBusy] = useState(false);
   /** GitHub 저장소와 연결되어 있으면 제목·요약·URL·시작일은 GitHub 값 고정 */
   const [gh, setGh] = useState<string | null>(null);
+  const [slug, setSlug] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
 
   useEffect(() => {
     api<{ items: SkillDto[] }>('/admin/skills')
@@ -95,6 +103,7 @@ export function ProjectFormPage() {
         .then((p) => {
           setGh(p.githubRepo);
           setForm(fromDetail(p));
+          setSlug(p.slug);
         })
         .catch((e) => setLoadError(e instanceof ApiRequestError ? e.message : '불러오지 못했습니다.'));
     }
@@ -181,9 +190,41 @@ export function ProjectFormPage() {
           <Field id="f-projectUrl" label="프로젝트 URL" help={gh ? '서비스·데모 주소. 저장하면 GitHub 저장소의 Website에도 같이 저장됩니다.' : '서비스·데모 주소 (선택). 공개 화면에서 바로가기 링크로 보입니다.'} error={errors.projectUrl}>
             {(a) => text('projectUrl', a, { type: 'url', inputMode: 'url', maxLength: 2048, placeholder: 'https://my-service.com', spellCheck: false })}
           </Field>
-          <Field id="f-apkUrl" label="APK 다운로드 주소" help="안드로이드 앱 설치 파일(.apk) 주소 (선택). 공개 화면의 카드와 상세에 다운로드 버튼으로 보입니다." error={errors.apkUrl}>
-            {(a) => text('apkUrl', a, { type: 'url', inputMode: 'url', maxLength: 2048, placeholder: 'https://github.com/…/releases/download/v1.0/app.apk', spellCheck: false })}
-          </Field>
+          <div className="field">
+            <div className="dlf-head">
+              <label>다운로드 파일</label>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => setPicking(true)} disabled={!slug}>
+                파일 선택·등록
+              </button>
+            </div>
+            {form.downloads.length > 0 ? (
+              <ul className="dl-files">
+                {form.downloads.map((f) => (
+                  <li key={f.url}>
+                    <span className="dl-kind">{KIND_LABEL[f.kind] ?? '파일'}</span>
+                    <a className="dl-name" href={f.url} title={f.name} target="_blank" rel="noopener noreferrer">
+                      {f.name}
+                    </a>
+                    <span className="caption dl-meta">{[f.version ? `v${f.version}` : '', f.size ? fileSize(f.size) : ''].filter(Boolean).join(' · ')}</span>
+                    <button
+                      type="button"
+                      className="btn btn-tertiary btn-sm"
+                      aria-label={`${f.name} 빼기`}
+                      onClick={() => set('downloads', form.downloads.filter((d) => d.url !== f.url))}
+                    >
+                      빼기
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <span className="help">
+              {slug
+                ? 'APK·iOS·실행파일·크롬 확장 zip 등을 여러 개 연결할 수 있습니다. 공개 화면의 카드와 상세에 다운로드 버튼으로 보입니다. 저장해야 반영됩니다.'
+                : '프로젝트를 먼저 저장한 뒤 다운로드 파일을 연결할 수 있습니다.'}
+            </span>
+            {errors.downloads && <span className="error" role="alert">{errors.downloads}</span>}
+          </div>
           <Field id="f-summary" label="요약" help={gh ? 'GitHub 저장소의 About(설명) 값입니다.' : '목적·문제·결과를 한두 문장으로 (300자)'} error={errors.summary}>
             {(a) => area('summary', a, 2)}
           </Field>
@@ -257,6 +298,18 @@ export function ProjectFormPage() {
         </section>
 
       </form>
+      {picking && slug && form && (
+        <DownloadPicker
+          slug={slug}
+          title={form.title || slug}
+          selected={form.downloads}
+          onCancel={() => setPicking(false)}
+          onDone={(next) => {
+            set('downloads', next);
+            setPicking(false);
+          }}
+        />
+      )}
     </>
   );
 }

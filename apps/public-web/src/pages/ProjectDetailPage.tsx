@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
-import { NotFoundError, adminEditUrl, period, publicApi, useAdminRepositories, useAdminTools, useLoad, DOWNLOADS_HOME, DOWNLOAD_KIND_LABEL, fileSize, useDownloads } from '../api';
+import { NotFoundError, adminEditUrl, period, publicApi, useAdminRepositories, useAdminTools, useLoad, DOWNLOAD_KIND_LABEL, fileSize } from '../api';
 import { NotFound } from '../App';
 
 export function ProjectDetailPage() {
@@ -11,7 +11,6 @@ export function ProjectDetailPage() {
   const { show: isAdmin, isAdmin: loggedInAdmin } = useAdminTools();
   // GitHub 저장소 주소는 관리자 권한이 있는 사람(로그인)에게만 — 관리 스위치와 상관없이 보인다
   const repos = useAdminRepositories(slug, loggedInAdmin);
-  const dl = useDownloads()?.get(slug ?? '');
   const [view, setView] = useState<number | null>(null);
 
   useEffect(() => {
@@ -61,11 +60,6 @@ export function ProjectDetailPage() {
               서비스 바로가기 ↗
             </a>
           )}
-          {p.apkUrl && isWebUrl(p.apkUrl) && (
-            <a href={p.apkUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-apk" download>
-              ⬇ APK 다운로드
-            </a>
-          )}
           {/* 관리자에게만: 대표 저장소 버튼 (대표가 없으면 첫 번째 저장소) */}
           {[repos.find((r) => r.isPrimary && isWebUrl(r.url)) ?? repos.find((r) => isWebUrl(r.url))]
             .filter((r): r is NonNullable<typeof r> => !!r)
@@ -75,26 +69,24 @@ export function ProjectDetailPage() {
               </a>
             ))}
         </div>
-        {dl && (
+        {p.downloads.length > 0 && (
           <section className="downloads" id="downloads" aria-labelledby="downloads-title">
             <div className="downloads-head">
               <h2 id="downloads-title">다운로드</h2>
-              <span className="caption">v{dl.releases[0]!.version}</span>
             </div>
             <ul className="downloads-list">
-              {dl.releases[0]!.files.map((f) => (
+              {p.downloads.map((f) => (
                 <li key={f.url}>
                   <a href={f.url} className="dl-file" download rel="noopener noreferrer">
                     <span className="dl-kind">{DOWNLOAD_KIND_LABEL[f.kind] ?? '파일'}</span>
-                    <span className="dl-name" title={f.name}>{f.name}</span>
-                    <span className="dl-size">{fileSize(f.size)}</span>
+                    <span className="dl-name" title={f.name}>
+                      {f.name}
+                    </span>
+                    <span className="dl-size">{[f.version ? `v${f.version}` : '', f.size ? fileSize(f.size) : ''].filter(Boolean).join(' · ')}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <a className="dl-more" href={`${DOWNLOADS_HOME}?app=${encodeURIComponent(slug ?? '')}`} target="_blank" rel="noopener noreferrer">
-              이전 버전·전체 다운로드 보기 ↗
-            </a>
           </section>
         )}
         {p.skills.length > 0 && (

@@ -208,8 +208,21 @@ const projectFields = {
   outcome: optionalText(3000),
   /** 서비스·데모 주소 (http/https만) */
   projectUrl: optionalWebUrl,
-  /** 안드로이드 APK 다운로드 주소 (http/https만) */
+  /** 안드로이드 APK 다운로드 주소 (http/https만) — 예전 칸, 지금은 downloads 사용 */
   apkUrl: optionalWebUrl,
+  /** 연결한 다운로드 파일 목록 (최대 20개) */
+  downloads: z
+    .array(
+      z.object({
+        name: z.string().trim().min(1).max(200),
+        kind: z.enum(['android', 'ios', 'windows', 'mac', 'linux', 'chrome', 'zip', 'file']),
+        size: z.number().int().min(0).max(4 * 1024 * 1024 * 1024),
+        url: z.string().trim().max(2048).refine(isWebUrl, 'http 또는 https 주소만 쓸 수 있습니다.'),
+        version: z.string().trim().max(40).nullish(),
+      }),
+    )
+    .max(20, '다운로드 파일은 20개까지 연결할 수 있습니다.')
+    .optional(),
   /** 직접 입력 키워드. 보내면 프로젝트의 키워드 전체를 이 목록으로 바꾼다. */
   keywords: keywordsSchema.optional(),
   /** (호환용) 기존 기술 ID로 연결. keywords가 있으면 무시된다. */
@@ -239,6 +252,7 @@ export const projectUpdateSchema = z
     outcome: projectFields.outcome,
     projectUrl: projectFields.projectUrl,
     apkUrl: projectFields.apkUrl,
+    downloads: projectFields.downloads,
     keywords: projectFields.keywords,
     skillIds: projectFields.skillIds,
     categoryId: projectFields.categoryId,

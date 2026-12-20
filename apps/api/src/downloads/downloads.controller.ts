@@ -112,7 +112,7 @@ export class DownloadsController {
           title: r.name ?? r.tag_name,
           draft: r.draft,
           publishedAt: r.published_at,
-          files: r.assets.map((a) => ({ id: a.id, name: a.name, size: a.size, kind: kindOf(a.name), url: a.browser_download_url, downloads: a.download_count, updatedAt: a.updated_at })),
+          files: r.assets.map((a) => ({ id: a.id, name: a.name, size: a.size, kind: kindOf(a.name), url: r.draft ? a.browser_download_url : `https://github.com/${repo()}/releases/download/${encodeURIComponent(r.tag_name)}/${encodeURIComponent(a.name)}`, downloads: a.download_count, updatedAt: a.updated_at })),
         };
       })
       .filter((r) => !slug || r.slug === slug);
@@ -181,7 +181,9 @@ export class DownloadsController {
     if (release.draft) await gh(`/releases/${release.id}`, { method: 'PATCH', body: JSON.stringify({ draft: false }) });
     else await refreshList();
 
-    return { tag, file: { id: asset.id, name: asset.name, size: asset.size, kind: kindOf(asset.name), url: asset.browser_download_url } };
+    // 초안일 때 받은 주소(untagged-…)는 공개 후 바뀌므로, 태그 기준 고정 주소를 돌려준다
+    const url = `https://github.com/${repo()}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset.name)}`;
+    return { tag, file: { id: asset.id, name: asset.name, size: asset.size, kind: kindOf(asset.name), url } };
   }
 
   /** 파일 삭제. 릴리스에 파일이 하나도 안 남으면 릴리스와 태그도 지운다 */
