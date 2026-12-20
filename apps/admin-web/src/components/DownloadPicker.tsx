@@ -113,7 +113,7 @@ export function DownloadPicker(props: {
               ))}
             </ul>
           )}
-          <span className="caption">APK·iOS(.ipa)·실행파일(.exe)·크롬 확장 zip 등. 올린 파일은 자동으로 선택됩니다.</span>
+          <span className="caption">APK·iOS(.ipa)·실행파일(.exe)·크롬 확장 zip 등. 올린 파일은 자동으로 선택됩니다. 올리는 동안 다른 앱으로 가면 멈추고, 돌아오면 이어서 올립니다.</span>
         </form>
 
         <div className="dlp-filter">
