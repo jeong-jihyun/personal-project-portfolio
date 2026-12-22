@@ -435,7 +435,7 @@ export const SHEET_REPO_CATEGORY: Record<string, string> = {
   "used-device-buyback-quote": "소프트웨어SaaS",
   "used-electronics-refurb-resale": "이커머스",
   "vercel-marketplace-native-integration-product": "소프트웨어SaaS",
-  "vibe-coding-app-boilerplate": "디지털콘텐츠",
+  "eat-first-expiry-tracker": "생활편의",
   "vibe-coding-mvp-agency": "업무자동화",
   "video-preset-subtitle-template": "디지털콘텐츠",
   "vintage-resale-store-automation": "이커머스",

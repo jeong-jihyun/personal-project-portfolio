@@ -78,6 +78,13 @@
       "when": 1797729882324,
       "tag": "0010_project_downloads",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797979900000,
+      "tag": "0011_eat_first_project",
+      "breakpoints": true
     }
   ]
 }
