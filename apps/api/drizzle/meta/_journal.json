@@ -120,6 +120,13 @@
       "when": 1798022900000,
       "tag": "0016_glance_project",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1798023400000,
+      "tag": "0017_glance_title",
+      "breakpoints": true
     }
   ]
 }
