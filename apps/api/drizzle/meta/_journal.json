@@ -134,6 +134,13 @@
       "when": 1798023600000,
       "tag": "0018_glance_summary",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798023800000,
+      "tag": "0019_summary_locked",
+      "breakpoints": true
     }
   ]
 }

@@ -109,6 +109,8 @@ export const projects = pgTable(
     title: text('title').notNull(),
     slug: text('slug').notNull(),
     summary: text('summary'),
+    /** true면 개요를 따로 적은 프로젝트. GitHub 동기화가 개요를 덮어쓰지 않는다 */
+    summaryLocked: boolean('summary_locked').notNull().default(false),
     problem: text('problem'),
     description: text('description'),
     status: projectStatusEnum('status').notNull().default('PLANNED'),

@@ -7,6 +7,7 @@
  * 동기화(sync): 프로젝트 1개 = GitHub 저장소 1개.
  * - GitHub 에 있는데 사이트에 없는 저장소 → 프로젝트를 비공개·비게시로 새로 만든다.
  * - 연결된 프로젝트의 요약(설명)·URL(홈페이지)·시작일(만든 날)·마지막 push 시각은 GitHub 값으로 맞춘다.
+ * - 개요를 고정한 프로젝트(summary_locked)는 요약을 GitHub 값으로 덮어쓰지 않는다.
  * - 프로젝트명은 처음 만들 때만 저장소 이름으로 채우고(projectInput), 그 뒤로는 동기화가 쓰지 않는다(직접 수정 가능).
  * - GitHub 에 없는 프로젝트(직접 만든 것, 지운 저장소)는 건드리지 않는다.
  */
@@ -227,7 +228,8 @@ export class GithubService {
         // (처음 읽어 둔 값으로 덮어쓰면 동기화 도중에 사용자가 고친 내용이 되돌아가므로)
         const startDate = r.created_at?.slice(0, 10) ?? null;
         const next = {
-          summary: r.description?.slice(0, 300) ?? null,
+          // 개요를 짧게 따로 적어 고정한 프로젝트는 그대로 둔다
+          summary: p.summaryLocked ? p.summary : (r.description?.slice(0, 300) ?? null),
           projectUrl: homepage,
           startDate: !p.endDate || !startDate || startDate <= p.endDate ? startDate : p.startDate,
           githubRepo: r.full_name,
