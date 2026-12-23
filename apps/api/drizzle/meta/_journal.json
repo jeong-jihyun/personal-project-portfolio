@@ -162,6 +162,13 @@
       "when": 1798024400000,
       "tag": "0022_glance_stage4",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1798024600000,
+      "tag": "0023_glance_done",
+      "breakpoints": true
     }
   ]
 }
