@@ -169,6 +169,13 @@
       "when": 1798024600000,
       "tag": "0023_glance_done",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1798024800000,
+      "tag": "0024_glance_end_date",
+      "breakpoints": true
     }
   ]
 }
