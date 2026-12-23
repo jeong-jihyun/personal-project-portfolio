@@ -183,6 +183,13 @@
       "when": 1798024900000,
       "tag": "0025_mealmap_stage2",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798025100000,
+      "tag": "0026_dangoltalk_project",
+      "breakpoints": true
     }
   ]
 }
