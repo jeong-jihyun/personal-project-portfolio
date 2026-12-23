@@ -148,6 +148,13 @@
       "when": 1798024000000,
       "tag": "0020_glance_stage2",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1798024200000,
+      "tag": "0021_mealmap_project",
+      "breakpoints": true
     }
   ]
 }
