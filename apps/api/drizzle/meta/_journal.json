@@ -176,6 +176,13 @@
       "when": 1798024800000,
       "tag": "0024_glance_end_date",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1798024900000,
+      "tag": "0025_mealmap_stage2",
+      "breakpoints": true
     }
   ]
 }
