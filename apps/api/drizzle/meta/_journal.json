@@ -141,6 +141,13 @@
       "when": 1798023800000,
       "tag": "0019_summary_locked",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798024000000,
+      "tag": "0020_glance_stage2",
+      "breakpoints": true
     }
   ]
 }
