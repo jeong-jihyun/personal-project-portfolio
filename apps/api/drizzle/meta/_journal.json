@@ -211,6 +211,13 @@
       "when": 1798025400000,
       "tag": "0029_bus_stop_shots",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1798029000000,
+      "tag": "0030_mealmap_stage7",
+      "breakpoints": true
     }
   ]
 }
