@@ -239,6 +239,13 @@
       "when": 1798029300000,
       "tag": "0033_titlecheck_done",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798029400000,
+      "tag": "0034_signalboard_project",
+      "breakpoints": true
     }
   ]
 }
