@@ -232,6 +232,13 @@
       "when": 1798029200000,
       "tag": "0032_dangoltalk_coupon",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798029300000,
+      "tag": "0033_titlecheck_done",
+      "breakpoints": true
     }
   ]
 }
