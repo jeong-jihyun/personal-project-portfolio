@@ -253,6 +253,13 @@
       "when": 1798029500000,
       "tag": "0035_signalboard_stage5",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798029600000,
+      "tag": "0036_signalboard_stage6",
+      "breakpoints": true
     }
   ]
 }
