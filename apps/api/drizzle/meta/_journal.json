@@ -267,6 +267,13 @@
       "when": 1798029700000,
       "tag": "0037_portrait_studio_project",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798029800000,
+      "tag": "0038_salim_dangbun_project",
+      "breakpoints": true
     }
   ]
 }
