@@ -302,6 +302,13 @@
       "when": 1798030200000,
       "tag": "0042_portrait_studio_stage5",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798030300000,
+      "tag": "0043_jadongson_stage1",
+      "breakpoints": true
     }
   ]
 }
