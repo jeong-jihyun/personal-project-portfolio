@@ -309,6 +309,13 @@
       "when": 1798030300000,
       "tag": "0043_jadongson_stage1",
       "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1798030400000,
+      "tag": "0044_jadongson_stage2",
+      "breakpoints": true
     }
   ]
 }
