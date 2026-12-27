@@ -295,6 +295,13 @@
       "when": 1798030100000,
       "tag": "0041_salim_dangbun_stage3",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798030200000,
+      "tag": "0042_portrait_studio_stage5",
+      "breakpoints": true
     }
   ]
 }
