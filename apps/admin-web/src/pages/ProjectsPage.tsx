@@ -107,6 +107,8 @@ export function ProjectsPage() {
         if (e instanceof ApiRequestError && (e.status === 0 || e.status >= 500)) return get();
         throw e;
       })
+      // 0개로 오면 바로 '없습니다'를 띄우지 않고 한 번 더 확인한다 (가끔 비어 보이던 문제 방어)
+      .then((d) => (d.items.length === 0 && page === 1 ? new Promise((r) => setTimeout(r, 700)).then(get) : d))
       .then((d) => id === loadSeq.current && setData(d))
       .catch((e) => {
         if (id !== loadSeq.current) return;
@@ -114,6 +116,9 @@ export function ProjectsPage() {
       });
   }, [q, status, category, visibility, sort, page]);
   useEffect(load, [load]);
+  // 동기화가 끝난 뒤에는 항상 '지금' 조건으로 다시 불러온다 (예전 조건으로 덮어쓰지 않게)
+  const loadRef = useRef(load);
+  loadRef.current = load;
 
   // 주소에 남은 쪽 번호가 범위를 넘으면(예: 전체에서 5쪽을 보다가 공개만 보기) 1쪽부터 다시 보여 준다
   useEffect(() => {
@@ -141,14 +146,14 @@ export function ProjectsPage() {
             }`,
           );
         }
-        if (r.created || r.updated) load();
+        if (r.created || r.updated) loadRef.current();
       } catch (e) {
         if (manual) toast(e instanceof ApiRequestError ? e.message : 'GitHub 동기화에 실패했습니다.');
       } finally {
         setSyncing(false);
       }
     },
-    [load, toast],
+    [toast],
   );
 
   // 목록을 열 때 자동 동기화 (최근 10분 안에 했으면 건너뜀)
@@ -240,7 +245,7 @@ export function ProjectsPage() {
 
         {error ? (
           <ErrorState message={error} onRetry={load} />
-        ) : !data ? (
+        ) : !data || (data.items.length === 0 && page > 1) ? (
           <div className="stack" aria-busy="true">
             {[0, 1, 2, 3].map((i) => (
               <div key={i} className="skeleton" style={{ height: 56 }} />
