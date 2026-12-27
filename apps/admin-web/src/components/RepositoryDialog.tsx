@@ -4,12 +4,12 @@ import {
   REPOSITORY_PROVIDERS,
   REPOSITORY_PROVIDER_LABEL,
   repositoryCreateSchema,
-  type ProjectSummaryDto,
   type RepositoryDto,
   type RepositoryProvider,
   type Visibility,
 } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
+import { ProjectCombobox, type ProjectOption } from './ProjectCombobox';
 import { useToast } from './Toast';
 import { Field } from './ui';
 
@@ -46,7 +46,7 @@ export function RepositoryDialog(props: {
   repository?: RepositoryDto;
   /** 프로젝트 상세에서 열면 고정, Git 저장소 화면에서 열면 선택 */
   projectId?: string;
-  projects?: Pick<ProjectSummaryDto, 'id' | 'title'>[];
+  projects?: ProjectOption[];
   onClose(): void;
   onSaved(repo: RepositoryDto): void;
 }) {
@@ -136,14 +136,13 @@ export function RepositoryDialog(props: {
         {!props.projectId && !isEdit && (
           <Field id="r-projectId" label="프로젝트" required error={errors.projectId}>
             {(a) => (
-              <select {...a} value={form.projectId} onChange={(e) => set('projectId', e.target.value)}>
-                <option value="">프로젝트 선택</option>
-                {props.projects?.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.title}
-                  </option>
-                ))}
-              </select>
+              <ProjectCombobox
+                {...a}
+                projects={props.projects ?? []}
+                value={form.projectId}
+                onChange={(v) => set('projectId', v)}
+                placeholder="프로젝트 이름으로 찾기"
+              />
             )}
           </Field>
         )}

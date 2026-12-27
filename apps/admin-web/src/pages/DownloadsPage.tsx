@@ -6,8 +6,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { uploadDownload } from '../downloads';
-import type { Paginated, ProjectSummaryDto } from '@ppp/shared';
+import type { ProjectSummaryDto } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
+import { ProjectCombobox, loadAllProjects } from '../components/ProjectCombobox';
 import { useToast } from '../components/Toast';
 import { ConfirmDialog } from '../components/ui';
 
@@ -36,16 +37,7 @@ export function DownloadsPage() {
 
   // 프로젝트 전체 (100개씩)
   useEffect(() => {
-    (async () => {
-      const all: ProjectSummaryDto[] = [];
-      for (let page = 1; page <= 10; page++) {
-        const r = await api<Paginated<ProjectSummaryDto>>(`/admin/projects?pageSize=100&page=${page}`).catch(() => null);
-        if (!r) break;
-        all.push(...r.items);
-        if (all.length >= r.total) break;
-      }
-      setProjects(all.sort((a, b) => a.title.localeCompare(b.title, 'ko')));
-    })();
+    loadAllProjects().then(setProjects);
   }, []);
 
   const load = useCallback(() => {
@@ -123,14 +115,15 @@ export function DownloadsPage() {
         <form className="dl-form" onSubmit={submit}>
           <label className="dl-field">
             <span className="dl-label">프로젝트</span>
-            <select className="input" value={slug} onChange={(e) => setSlug(e.target.value)} required>
-              <option value="">프로젝트 고르기</option>
-              {projects.map((p) => (
-                <option key={p.id} value={p.slug}>
-                  {p.title}
-                </option>
-              ))}
-            </select>
+            <ProjectCombobox
+              id="dl-project"
+              aria-label="프로젝트"
+              projects={projects}
+              valueKey="slug"
+              value={slug}
+              onChange={setSlug}
+              placeholder="프로젝트 이름으로 찾기"
+            />
           </label>
           <label className="dl-field">
             <span className="dl-label">버전</span>

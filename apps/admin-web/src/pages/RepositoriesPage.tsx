@@ -1,8 +1,9 @@
 /** ADM-05 Git 저장소 관리: 내 전체 저장소, 프로젝트·공개 범위 필터, 등록·수정·대표 지정·삭제. */
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import type { GithubSyncResult, Paginated, ProjectSummaryDto, RepositoryWithProjectDto } from '@ppp/shared';
+import type { GithubSyncResult, ProjectSummaryDto, RepositoryWithProjectDto } from '@ppp/shared';
 import { api, ApiRequestError } from '../api';
+import { ProjectCombobox, loadAllProjects } from '../components/ProjectCombobox';
 import { RepositoryList } from '../components/RepositoryList';
 import { useToast } from '../components/Toast';
 import { ErrorState } from '../components/ui';
@@ -13,6 +14,7 @@ export function RepositoriesPage() {
   const visibility = params.get('visibility') ?? '';
   const [items, setItems] = useState<RepositoryWithProjectDto[] | null>(null);
   const [projects, setProjects] = useState<ProjectSummaryDto[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
   const toast = useToast();
@@ -30,9 +32,10 @@ export function RepositoriesPage() {
   useEffect(load, [load]);
 
   const loadProjects = useCallback(() => {
-    api<Paginated<ProjectSummaryDto>>('/admin/projects?pageSize=100&sort=title&order=asc')
-      .then((r) => setProjects(r.items))
-      .catch(() => setProjects([]));
+    setProjectsLoading(true);
+    loadAllProjects()
+      .then(setProjects)
+      .finally(() => setProjectsLoading(false));
   }, []);
   useEffect(loadProjects, [loadProjects]);
 
@@ -80,14 +83,15 @@ export function RepositoriesPage() {
           <label className="sr-only" htmlFor="rp">
             프로젝트
           </label>
-          <select id="rp" className="input" value={projectId} onChange={(e) => setFilter('projectId', e.target.value)}>
-            <option value="">전체 프로젝트</option>
-            {projects.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.title}
-              </option>
-            ))}
-          </select>
+          <ProjectCombobox
+            id="rp"
+            projects={projects}
+            loading={projectsLoading}
+            value={projectId}
+            onChange={(v) => setFilter('projectId', v)}
+            allLabel="전체 프로젝트"
+            placeholder="전체 프로젝트 — 이름으로 찾기"
+          />
           <label className="sr-only" htmlFor="rv">
             공개 범위
           </label>
