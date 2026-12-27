@@ -379,6 +379,13 @@
       "when": 1798031300000,
       "tag": "0053_eat_first_home_photo",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798031400000,
+      "tag": "0054_salim_dangbun_games",
+      "breakpoints": true
     }
   ]
 }
