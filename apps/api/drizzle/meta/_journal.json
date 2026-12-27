@@ -337,6 +337,13 @@
       "when": 1798030700000,
       "tag": "0047_eat_first_product_info",
       "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798030800000,
+      "tag": "0048_eat_first_package_photo",
+      "breakpoints": true
     }
   ]
 }
