@@ -365,6 +365,13 @@
       "when": 1798031100000,
       "tag": "0051_eat_first_goods_db",
       "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798031200000,
+      "tag": "0052_salim_dangbun_split",
+      "breakpoints": true
     }
   ]
 }
