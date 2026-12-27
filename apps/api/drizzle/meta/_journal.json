@@ -372,6 +372,13 @@
       "when": 1798031200000,
       "tag": "0052_salim_dangbun_split",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798031300000,
+      "tag": "0053_eat_first_home_photo",
+      "breakpoints": true
     }
   ]
 }
