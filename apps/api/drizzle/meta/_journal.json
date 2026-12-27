@@ -330,6 +330,13 @@
       "when": 1798030600000,
       "tag": "0046_jadongson_stage3",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798030700000,
+      "tag": "0047_eat_first_product_info",
+      "breakpoints": true
     }
   ]
 }
