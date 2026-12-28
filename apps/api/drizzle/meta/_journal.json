@@ -421,6 +421,13 @@
       "when": 1798038900000,
       "tag": "0059_layer_works_project",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1798039000000,
+      "tag": "0060_layer_works_stage4",
+      "breakpoints": true
     }
   ]
 }
