@@ -484,6 +484,13 @@
       "when": 1798062600000,
       "tag": "0068_sainham_stage5",
       "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798066200000,
+      "tag": "0069_addonsmith_project",
+      "breakpoints": true
     }
   ]
 }
