@@ -959,9 +959,11 @@ body {
   min-width: 0;
   gap: var(--space-6);
   margin-bottom: var(--space-10);
-  padding: var(--space-6);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #eef3ff, #dfe8fd);
+  padding: 36px;
+  border: 1px solid #e5e9f0;
+  border-radius: 24px;
+  background: #f0f2f6;
+  box-shadow: 0 12px 36px rgba(23, 36, 58, 0.06);
 }
 .show-group {
   min-width: 0;
@@ -991,7 +993,7 @@ body {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   /* 스크롤바 색: 표준 속성(scrollbar-color) + 사파리용 ::-webkit-scrollbar */
-  scrollbar-color: #ffffff transparent;
+  scrollbar-color: #6d8fe8 transparent;
   scrollbar-width: thin;
   /* 그림자가 잘리지 않게 안쪽 여백 */
   padding: var(--space-1) var(--space-1) var(--space-4);
@@ -1004,7 +1006,7 @@ body {
   background: transparent;
 }
 .show-row::-webkit-scrollbar-thumb {
-  background: #ffffff;
+  background: #6d8fe8;
   border-radius: 999px;
 }
 .show-item {
@@ -1104,7 +1106,7 @@ body {
 @media (max-width: 760px) {
   .showcase {
     padding: var(--space-4);
-    border-radius: 14px;
+    border-radius: 18px;
     margin-bottom: var(--space-8);
   }
   .show-row {
