@@ -158,75 +158,51 @@ export function ProjectDetailPage() {
   );
 }
 
-/**
- * 스크린샷 모자이크 (스크롤 없음, 잘림 없음).
- * - 모두 세로(앱) 화면: 한 판에 휴대폰 틀을 나란히 — PC 5대, 펼친 폴더블 4대, 폰 3대까지. 남은 장수는 배지
- * - 가로(홈페이지) 화면이 있으면: 큰 칸 1 + 작은 칸 2. 가로는 브라우저 창 틀, 세로는 휴대폰 틀로 칸 안에 맞춰 넣는다
- * - 누르면 크게 넘겨 보기
- */
+/** 가로 화면(PC 홈페이지)인지: 등록된 크기가 있으면 그것으로, 없으면 불러온 뒤 실제 크기로 판단 */
 function ShotShowcase({ images, host, onOpen }: { images: PublicAssetDto[]; host: string | null; onOpen(i: number): void }) {
   const [measured, setMeasured] = useState<Record<string, boolean>>({});
   const isWide = (a: PublicAssetDto) => measured[a.url] ?? (a.width && a.height ? a.width > a.height : false);
+  const indexed = images.map((a, i) => ({ a, i }));
+  const app = indexed.filter(({ a }) => !isWide(a));
+  const web = indexed.filter(({ a }) => isWide(a));
   const onLoad = (a: PublicAssetDto) => (e: SyntheticEvent<HTMLImageElement>) => {
     const wide = e.currentTarget.naturalWidth > e.currentTarget.naturalHeight;
     if (measured[a.url] !== wide) setMeasured((m) => ({ ...m, [a.url]: wide }));
   };
-  const frame = (a: PublicAssetDto, i: number) =>
-    isWide(a) ? (
-      <span className="mz-browser">
-        <span className="mz-browser-bar">
-          <i />
-          <i />
-          <i />
-          {host && <span>{host}</span>}
-        </span>
-        <img src={a.url} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
-      </span>
-    ) : (
-      <span className="mz-phone">
-        <img src={a.url} alt={a.title} loading={i < 5 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
-      </span>
+  const group = (kind: 'app' | 'web', list: typeof indexed) =>
+    list.length > 0 && (
+      <div className="show-group">
+        <h2 className="show-label">
+          {kind === 'app' ? 'App Screens' : 'Web Pages'} <span>{list.length}</span>
+        </h2>
+        <div className={`show-row show-row-${kind}`}>
+          {list.map(({ a, i }) => (
+            <button key={a.url} type="button" className="show-item" onClick={() => onOpen(i)} aria-label={`${a.title} 크게 보기`}>
+              {kind === 'app' ? (
+                <span className="show-phone">
+                  <img src={a.url} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
+                </span>
+              ) : (
+                <span className="show-browser">
+                  <span className="show-browser-bar">
+                    <i />
+                    <i />
+                    <i />
+                    {host && <span>{host}</span>}
+                  </span>
+                  <img src={a.url} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
+                </span>
+              )}
+              <span className="show-caption">{a.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     );
-  const badge = (
-    <span className="mosaic-count" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-        <rect x="7" y="3" width="14" height="14" rx="2" />
-        <path d="M3 7v12a2 2 0 0 0 2 2h12" />
-      </svg>
-      {images.length}
-    </span>
-  );
-
-  if (!images.some(isWide)) {
-    return (
-      <section className="mosaic-app" aria-label={`앱 화면 ${images.length}장`}>
-        {images.slice(0, 5).map((a, i) => (
-          <button key={a.url} type="button" className="mz-app-item" onClick={() => onOpen(i)} aria-label={`${a.title} 크게 보기`}>
-            {frame(a, i)}
-          </button>
-        ))}
-        {images.length > 1 && badge}
-      </section>
-    );
-  }
-
-  // 홈페이지(가로) 화면을 큰 칸에 먼저
-  const order = [...images.keys()].sort((x, y) => Number(isWide(images[y]!)) - Number(isWide(images[x]!)) || x - y);
-  const shown = order.slice(0, 3);
   return (
-    <section className={`mosaic mosaic-${shown.length}`} aria-label={`스크린샷 ${images.length}장`}>
-      {shown.map((i, k) => (
-        <button
-          key={images[i]!.url}
-          type="button"
-          className={`mosaic-tile${k === 0 ? ' mosaic-main' : ''}`}
-          onClick={() => onOpen(i)}
-          aria-label={`${images[i]!.title} 크게 보기`}
-        >
-          {frame(images[i]!, i)}
-          {k === shown.length - 1 && images.length > 1 && badge}
-        </button>
-      ))}
+    <section className="showcase" aria-label={`스크린샷 ${images.length}장`}>
+      {group('app', app)}
+      {group('web', web)}
     </section>
   );
 }
