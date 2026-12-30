@@ -993,7 +993,7 @@ body {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   /* 스크롤바 색: 표준 속성(scrollbar-color) + 사파리용 ::-webkit-scrollbar */
-  scrollbar-color: #6d8fe8 transparent;
+  scrollbar-color: #aeb5c0 transparent;
   scrollbar-width: thin;
   /* 그림자가 잘리지 않게 안쪽 여백 */
   padding: var(--space-1) var(--space-1) var(--space-4);
@@ -1006,7 +1006,7 @@ body {
   background: transparent;
 }
 .show-row::-webkit-scrollbar-thumb {
-  background: #6d8fe8;
+  background: #aeb5c0;
   border-radius: 999px;
 }
 .show-item {
