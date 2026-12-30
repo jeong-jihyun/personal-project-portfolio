@@ -23,6 +23,9 @@ const SORTS = [
   { value: 'startDate:desc', label: '시작일 최신순' },
 ];
 
+/** 앱을 새로 연 뒤(로그인·새로고침·탭 복원) 처음 들어올 때는 주소에 남은 쪽 번호를 버리고 1쪽부터 보여 준다. */
+let enteredThisLoad = false;
+
 export function ProjectsPage() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
@@ -30,7 +33,20 @@ export function ProjectsPage() {
   const category = params.get('category') ?? ''; // 카테고리 ID 또는 'none'
   const visibility = params.get('visibility') ?? DEFAULT_VISIBILITY; // 'ALL' = 공개·비공개 전체
   const sort = params.get('sort') ?? DEFAULT_SORT;
-  const page = Number(params.get('page') ?? 1) || 1;
+  const [firstEntry, setFirstEntry] = useState(() => {
+    const first = !enteredThisLoad;
+    enteredThisLoad = true;
+    return first && params.has('page');
+  });
+  const page = firstEntry && params.has('page') ? 1 : Number(params.get('page') ?? 1) || 1;
+  useEffect(() => {
+    if (!firstEntry) return;
+    const next = new URLSearchParams(params);
+    next.delete('page');
+    setParams(next, { replace: true });
+    setFirstEntry(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const [query, setQuery] = useState(q);
   const [data, setData] = useState<Paginated<ProjectSummaryDto> | null>(null);
