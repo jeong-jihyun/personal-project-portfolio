@@ -519,6 +519,13 @@
       "when": 1798080600000,
       "tag": "0073_structure_first_project",
       "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1798084200000,
+      "tag": "0074_rule_keeper_project",
+      "breakpoints": true
     }
   ]
 }
