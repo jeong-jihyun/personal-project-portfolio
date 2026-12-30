@@ -1,5 +1,5 @@
 /** PUB-03 프로젝트 상세: 스크린샷, 문제/목표 → 담당 역할 → 수행 내용 → 결과, 키워드, 서비스 링크. 저장소(GitHub)는 관리자에게만 */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type SyntheticEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
 import { NotFoundError, adminEditUrl, period, publicApi, useAdminRepositories, useAdminTools, useLoad, DOWNLOAD_KIND_LABEL, fileSize } from '../api';
@@ -100,31 +100,8 @@ export function ProjectDetailPage() {
         )}
       </header>
 
-      {/* 사진 겹치기(모자이크): 큰 사진 1장 + 오른쪽 작은 사진 2장, 더 있으면 전체 장수 표시. 누르면 크게 넘겨 보기 */}
-      {images.length > 0 && (
-        <section className={`mosaic mosaic-${Math.min(images.length, 3)}`} aria-label={`스크린샷 ${images.length}장`}>
-          {images.slice(0, 3).map((img, i) => (
-            <button
-              key={img.url}
-              type="button"
-              className={`mosaic-tile${i === 0 ? ' mosaic-main' : ''}`}
-              onClick={() => setView(i)}
-              aria-label={`${img.title} 크게 보기`}
-            >
-              <img src={img.url} alt={img.title} loading={i === 0 ? 'eager' : 'lazy'} />
-              {i === Math.min(images.length, 3) - 1 && images.length > 1 && (
-                <span className="mosaic-count" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-                    <rect x="7" y="3" width="14" height="14" rx="2" />
-                    <path d="M3 7v12a2 2 0 0 0 2 2h12" />
-                  </svg>
-                  {images.length}
-                </span>
-              )}
-            </button>
-          ))}
-        </section>
-      )}
+      {/* 스크린샷: 앱(세로) 화면은 휴대폰 틀, 홈페이지(가로) 화면은 브라우저 창 틀로 나눠 작게 보여 준다. 누르면 크게 넘겨 보기 */}
+      {images.length > 0 && <ShotShowcase images={images} host={hostOf(p.projectUrl)} onOpen={setView} />}
 
       <div className="story">
         {sections
@@ -179,6 +156,64 @@ export function ProjectDetailPage() {
       {view !== null && <Viewer images={images} index={view} onIndex={setView} onClose={() => setView(null)} />}
     </article>
   );
+}
+
+/** 가로 화면(PC 홈페이지)인지: 등록된 크기가 있으면 그것으로, 없으면 불러온 뒤 실제 크기로 판단 */
+function ShotShowcase({ images, host, onOpen }: { images: PublicAssetDto[]; host: string | null; onOpen(i: number): void }) {
+  const [measured, setMeasured] = useState<Record<string, boolean>>({});
+  const isWide = (a: PublicAssetDto) => measured[a.url] ?? (a.width && a.height ? a.width > a.height : false);
+  const indexed = images.map((a, i) => ({ a, i }));
+  const app = indexed.filter(({ a }) => !isWide(a));
+  const web = indexed.filter(({ a }) => isWide(a));
+  const onLoad = (a: PublicAssetDto) => (e: SyntheticEvent<HTMLImageElement>) => {
+    const wide = e.currentTarget.naturalWidth > e.currentTarget.naturalHeight;
+    if (measured[a.url] !== wide) setMeasured((m) => ({ ...m, [a.url]: wide }));
+  };
+  const group = (kind: 'app' | 'web', list: typeof indexed) =>
+    list.length > 0 && (
+      <div className="show-group">
+        <h2 className="show-label">
+          {kind === 'app' ? '앱 화면' : '홈페이지 화면'} <span>{list.length}</span>
+        </h2>
+        <div className={`show-row show-row-${kind}`}>
+          {list.map(({ a, i }) => (
+            <button key={a.url} type="button" className="show-item" onClick={() => onOpen(i)} aria-label={`${a.title} 크게 보기`}>
+              {kind === 'app' ? (
+                <span className="show-phone">
+                  <img src={a.url} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
+                </span>
+              ) : (
+                <span className="show-browser">
+                  <span className="show-browser-bar">
+                    <i />
+                    <i />
+                    <i />
+                    {host && <span>{host}</span>}
+                  </span>
+                  <img src={a.url} alt={a.title} loading={i < 3 ? 'eager' : 'lazy'} onLoad={onLoad(a)} />
+                </span>
+              )}
+              <span className="show-caption">{a.title}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    );
+  return (
+    <section className="showcase" aria-label={`스크린샷 ${images.length}장`}>
+      {group('app', app)}
+      {group('web', web)}
+    </section>
+  );
+}
+
+function hostOf(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).host;
+  } catch {
+    return null;
+  }
 }
 
 function Viewer({ images, index, onIndex, onClose }: { images: PublicAssetDto[]; index: number; onIndex(i: number): void; onClose(): void }) {
