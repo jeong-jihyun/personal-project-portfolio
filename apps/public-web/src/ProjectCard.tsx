@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROJECT_STATUS_LABEL, type PublicProjectSummaryDto } from '@ppp/shared';
 import { adminEditUrl, period, useAdminTools } from './api';
@@ -7,6 +8,9 @@ export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKe
   const when = period(p.startDate, p.endDate);
   const { show: isAdmin } = useAdminTools();
   const hasDownloads = (p.downloads?.length ?? 0) > 0;
+  // 등록된 스크린샷 비율로 틀을 고른다: 세로(앱) 화면은 휴대폰 틀, 가로(PC) 화면은 브라우저 창 틀
+  const [wide, setWide] = useState(false);
+  const host = hostOf(p.projectUrl);
   return (
     <article className="pcard">
       {isAdmin && (
@@ -15,7 +19,26 @@ export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKe
         </a>
       )}
       <Link to={`/projects/${p.slug}`} className="pcard-media" tabIndex={-1} aria-hidden="true">
-        {p.coverImageUrl ? <img src={p.coverImageUrl} alt="" loading="lazy" /> : <span className="pcard-placeholder">{p.title.slice(0, 1)}</span>}
+        {p.coverImageUrl ? (
+          <span className={wide ? 'pcard-browser' : 'pcard-phone'}>
+            {wide && (
+              <span className="pcard-browser-bar">
+                <i />
+                <i />
+                <i />
+                {host && <span>{host}</span>}
+              </span>
+            )}
+            <img
+              src={p.coverImageUrl}
+              alt=""
+              loading="lazy"
+              onLoad={(e) => setWide(e.currentTarget.naturalWidth > e.currentTarget.naturalHeight)}
+            />
+          </span>
+        ) : (
+          <span className="pcard-placeholder">{p.title.slice(0, 1)}</span>
+        )}
         <span className={`pcard-status status-${p.status.toLowerCase()}`}>{PROJECT_STATUS_LABEL[p.status]}</span>
       </Link>
       <div className="pcard-body">
@@ -51,4 +74,13 @@ export function ProjectCard({ p, onKeyword }: { p: PublicProjectSummaryDto; onKe
       </div>
     </article>
   );
+}
+
+function hostOf(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).host;
+  } catch {
+    return null;
+  }
 }
