@@ -363,7 +363,10 @@ export function ScreenshotsPanel({
   return (
     <section className="panel" aria-labelledby="shots-title">
       <div className="panel-head">
-        <h2 id="shots-title">스크린샷 ({images.length})</h2>
+        <div className="shots-title-row">
+          <h2 id="shots-title">스크린샷 ({images.length})</h2>
+          <ShotTypeHint />
+        </div>
         <span className="caption">첫 번째 이미지 = 대표</span>
         {images.length > 0 && (
           <button type="button" className="btn btn-secondary btn-sm shots-zip" onClick={downloadAll} disabled={!!zipping} aria-live="polite">
@@ -546,5 +549,32 @@ function Lightbox({ image, onClose }: { image: AssetDto; onClose(): void }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/** 느낌표 아이콘: 앱/웹 구분 규칙 안내 (마우스 올리기·키보드 포커스·탭으로 열림) */
+function ShotTypeHint() {
+  const [open, setOpen] = useState(false);
+  return (
+    <span className={`hint${open ? ' hint-open' : ''}`} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        className="hint-btn"
+        aria-label="앱·웹 화면 구분 안내"
+        aria-describedby="shots-type-hint"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
+      >
+        !
+      </button>
+      <span role="tooltip" id="shots-type-hint" className="hint-tip">
+        공개 화면에서 앱·웹 구분은 이미지 모양으로 자동 결정됩니다.
+        <br />· 세로가 더 길면 <b>App Screens</b> (폰 틀)
+        <br />· 가로가 더 길면 <b>Web Pages</b> (브라우저 틀)
+        <br />웹페이지는 PC 크기(가로로 긴 화면)로 찍어 올리세요.
+      </span>
+    </span>
   );
 }

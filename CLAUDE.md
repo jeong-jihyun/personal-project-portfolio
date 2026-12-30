@@ -18,3 +18,10 @@
   - 공개 화면: `pnpm --filter @ppp/public-web dev` (5174, `/portfolio/`)
   - 관리자: `pnpm --filter @ppp/admin-web dev` (5173, `/admin/`)
   - API: `pnpm --filter @ppp/api dev:memory` (메모리 DB + 예시 데이터, `.env.example`을 `.env`로 복사)
+
+## 3. 스크린샷 앱/웹 구분 규칙
+- 공개 상세 화면의 App Screens / Web Pages 구분은 **이미지 모양으로 자동** 결정한다. 따로 고르는 설정은 만들지 않는다 (사용자 결정, 2026-12-31).
+  - 세로가 더 긴 이미지 → App Screens (폰 틀)
+  - 가로가 더 긴 이미지 → Web Pages (브라우저 틀)
+- 웹페이지 스크린샷은 PC 크기(가로로 긴 화면)로 찍어 올린다.
+- 관리자 스크린샷 패널 제목 옆 느낌표(!) 툴팁에 이 규칙이 적혀 있다. 규칙을 바꾸면 툴팁 문구도 같이 바꾼다.
