@@ -533,6 +533,13 @@
       "when": 1798087800000,
       "tag": "0075_rule_keeper_stage2",
       "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1798087860000,
+      "tag": "0076_rule_keeper_stage3",
+      "breakpoints": true
     }
   ]
 }
