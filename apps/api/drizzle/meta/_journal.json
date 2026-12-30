@@ -547,6 +547,13 @@
       "when": 1798087920000,
       "tag": "0077_structure_first_done",
       "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798087980000,
+      "tag": "0078_rule_keeper_stage4",
+      "breakpoints": true
     }
   ]
 }
