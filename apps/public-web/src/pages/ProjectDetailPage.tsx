@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ASSET_TYPE_LABEL, PROJECT_STATUS_LABEL, REPOSITORY_PROVIDER_LABEL, isWebUrl, type PublicAssetDto } from '@ppp/shared';
 import { NotFoundError, adminEditUrl, period, publicApi, useAdminRepositories, useAdminTools, useLoad, DOWNLOAD_KIND_LABEL, fileSize } from '../api';
 import { NotFound } from '../App';
+import { ProjectCard } from '../ProjectCard';
 
 export function ProjectDetailPage() {
   const { slug = '' } = useParams();
@@ -153,8 +154,41 @@ export function ProjectDetailPage() {
         </section>
       )}
 
+      <SiblingProjects slug={p.slug} />
+
       {view !== null && <Viewer images={images} index={view} onIndex={setView} onClose={() => setView(null)} />}
     </article>
+  );
+}
+
+/** 맨 아래 이전·다음 프로젝트 카드: 메인 화면 목록 순서(최근 수정순) 기준 */
+function SiblingProjects({ slug }: { slug: string }) {
+  const { data } = useLoad(() => publicApi.projects(), []);
+  const list = data ?? [];
+  const i = list.findIndex((x) => x.slug === slug);
+  if (i < 0) return null;
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  if (!prev && !next) return null;
+  return (
+    <nav className="siblings" aria-label="이전·다음 프로젝트">
+      {prev ? (
+        <div className="sibling">
+          <p className="sibling-label">← 이전 프로젝트</p>
+          <ProjectCard p={prev} />
+        </div>
+      ) : (
+        <div className="sibling sibling-empty" aria-hidden="true" />
+      )}
+      {next ? (
+        <div className="sibling">
+          <p className="sibling-label sibling-label-next">다음 프로젝트 →</p>
+          <ProjectCard p={next} />
+        </div>
+      ) : (
+        <div className="sibling sibling-empty" aria-hidden="true" />
+      )}
+    </nav>
   );
 }
 

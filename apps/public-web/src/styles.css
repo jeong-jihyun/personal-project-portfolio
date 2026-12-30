@@ -952,6 +952,37 @@ body {
   }
 }
 
+/* 상세 화면 맨 아래 이전·다음 프로젝트 카드 (메인 화면 카드와 같은 모양) */
+.siblings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: var(--space-10);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-border);
+}
+.sibling-label {
+  margin: 0 0 var(--space-3);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+.sibling-label-next {
+  text-align: right;
+}
+@media (min-width: 1024px) {
+  .siblings {
+    max-width: 720px;
+  }
+}
+@media (max-width: 760px) {
+  .siblings {
+    gap: 12px;
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+  }
+}
+
 /* 상세 화면 스크린샷: 앱(세로)은 휴대폰 틀, 홈페이지(가로)는 브라우저 창 틀. 가로로 넘겨 본다 */
 .showcase {
   display: grid;
