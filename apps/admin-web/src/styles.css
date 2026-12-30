@@ -179,6 +179,26 @@
   font-size: 16px;
   line-height: 24px;
 }
+.panel-head .shots-zip {
+  flex: none;
+  white-space: nowrap;
+}
+.panel-head:has(.shots-zip) {
+  flex-wrap: wrap;
+}
+.panel-head:has(.shots-zip) .caption {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .panel-head:has(.shots-zip) .caption {
+    white-space: nowrap;
+  }
+  .panel-head .shots-zip {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
 .stack {
   display: flex;
   flex-direction: column;

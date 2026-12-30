@@ -11,6 +11,7 @@ import { SCREENSHOT_MAX_PER_PROJECT, type AssetDto } from '@ppp/shared';
 import { ApiRequestError } from '../api';
 import { ImagePrepareError, prepareImage } from '../image';
 import { addLogoWatermark } from '../watermark';
+import { makeZip, safeName } from '../zip';
 import { CropDialog } from './CropDialog';
 import { useToast } from './Toast';
 import { ConfirmDialog, VisibilityBadge } from './ui';
@@ -74,9 +75,57 @@ async function json<T>(url: string, method: string, data?: unknown): Promise<T> 
   return body as T;
 }
 
-export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: string; assets: AssetDto[]; onChanged(): void }) {
+const EXT: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
+
+export function ScreenshotsPanel({
+  projectId,
+  projectName,
+  assets,
+  onChanged,
+}: {
+  projectId: string;
+  projectName?: string;
+  assets: AssetDto[];
+  onChanged(): void;
+}) {
   const toast = useToast();
   const images = assets.filter((a) => a.type === 'IMAGE');
+  const [zipping, setZipping] = useState<{ done: number; total: number } | null>(null);
+
+  /** 이 프로젝트의 스크린샷을 화면에 보이는 순서대로 zip 하나로 내려받기 */
+  async function downloadAll() {
+    const list = [...images].sort((a, b) => a.displayOrder - b.displayOrder);
+    if (!list.length) return;
+    setZipping({ done: 0, total: list.length });
+    const files: { name: string; data: Uint8Array<ArrayBuffer> }[] = [];
+    let failed = 0;
+    for (const [i, a] of list.entries()) {
+      try {
+        const res = await fetch(`/api/v1/admin/screenshots/${a.id}/file`, { credentials: 'same-origin' });
+        if (!res.ok) throw new Error(String(res.status));
+        const blob = await res.blob();
+        const ext = EXT[blob.type] ?? 'png';
+        files.push({ name: `${String(i + 1).padStart(2, '0')}-${safeName(a.title)}.${ext}`, data: new Uint8Array(await blob.arrayBuffer()) });
+      } catch {
+        failed++;
+      }
+      setZipping({ done: i + 1, total: list.length });
+    }
+    setZipping(null);
+    if (!files.length) {
+      toast('스크린샷을 불러오지 못했습니다. 잠시 뒤 다시 해 보세요.', 'error');
+      return;
+    }
+    const url = URL.createObjectURL(makeZip(files));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${safeName(projectName ?? '프로젝트')}-스크린샷.zip`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    toast(failed ? `${files.length}장을 내려받았습니다 (${failed}장은 불러오지 못함).` : `스크린샷 ${files.length}장을 내려받았습니다.`, failed ? 'error' : undefined);
+  }
   const [uploading, setUploading] = useState<{ done: number; total: number } | null>(null);
   const [dragOver, setDragOver] = useState(false);
   /** 터치 기기: 사진을 누르면 그 사진의 버튼을 보여 준다 (마우스는 올리면 보임) */
@@ -316,6 +365,11 @@ export function ScreenshotsPanel({ projectId, assets, onChanged }: { projectId: 
       <div className="panel-head">
         <h2 id="shots-title">스크린샷 ({images.length})</h2>
         <span className="caption">첫 번째 이미지 = 대표</span>
+        {images.length > 0 && (
+          <button type="button" className="btn btn-secondary btn-sm shots-zip" onClick={downloadAll} disabled={!!zipping} aria-live="polite">
+            {zipping ? `묶는 중… ${zipping.done}/${zipping.total}` : '⬇ 모두 내려받기 (zip)'}
+          </button>
+        )}
       </div>
 
       <div

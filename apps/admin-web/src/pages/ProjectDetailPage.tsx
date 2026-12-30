@@ -141,7 +141,7 @@ export function ProjectDetailPage() {
         </div>
       </section>
 
-      <ScreenshotsPanel projectId={p.id} assets={p.assets} onChanged={load} />
+      <ScreenshotsPanel projectId={p.id} projectName={p.title} assets={p.assets} onChanged={load} />
 
       <div className="detail-grid">
         <div>
