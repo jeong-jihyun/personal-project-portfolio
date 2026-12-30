@@ -512,6 +512,13 @@
       "when": 1798077000000,
       "tag": "0072_sainham_done",
       "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798080600000,
+      "tag": "0073_structure_first_project",
+      "breakpoints": true
     }
   ]
 }
