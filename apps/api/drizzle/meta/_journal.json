@@ -596,6 +596,13 @@
       "when": 1798088340000,
       "tag": "0084_greenshelf_shot_size",
       "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1798088400000,
+      "tag": "0085_kokjeopsu_project",
+      "breakpoints": true
     }
   ]
 }
