@@ -230,7 +230,8 @@ export class GithubService {
         const next = {
           // 개요를 짧게 따로 적어 고정한 프로젝트는 그대로 둔다
           summary: p.summaryLocked ? p.summary : (r.description?.slice(0, 300) ?? null),
-          projectUrl: homepage,
+          // GitHub의 Website가 비어 있으면 이미 적은 주소를 지우지 않는다
+          projectUrl: homepage ?? p.projectUrl,
           startDate: !p.endDate || !startDate || startDate <= p.endDate ? startDate : p.startDate,
           githubRepo: r.full_name,
           githubPushedAt: r.pushed_at ? new Date(r.pushed_at) : null,
@@ -258,7 +259,7 @@ export class GithubService {
           defaultBranch: r.default_branch,
           visibility: r.private ? ('PRIVATE' as const) : ('PUBLIC' as const),
           readmeUrl: `${r.html_url}#readme`,
-          deploymentUrl: homepage,
+          deploymentUrl: homepage ?? repoRow?.deploymentUrl ?? null,
         };
         if (repoRow) {
           const same = (Object.keys(repoValues) as (keyof typeof repoValues)[]).every((k) => repoRow![k] === repoValues[k]);
