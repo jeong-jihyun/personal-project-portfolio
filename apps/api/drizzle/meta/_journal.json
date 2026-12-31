@@ -624,6 +624,13 @@
       "when": 1798088580000,
       "tag": "0088_kokjeopsu_stage6",
       "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1798088640000,
+      "tag": "0089_kokjeopsu_stage7",
+      "breakpoints": true
     }
   ]
 }
