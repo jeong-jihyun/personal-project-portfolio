@@ -659,6 +659,13 @@
       "when": 1798088880000,
       "tag": "0093_kokjeopsu_url_again",
       "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1798088940000,
+      "tag": "0094_kokjeopsu_done",
+      "breakpoints": true
     }
   ]
 }
