@@ -666,6 +666,13 @@
       "when": 1798088940000,
       "tag": "0094_kokjeopsu_done",
       "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "7",
+      "when": 1798089000000,
+      "tag": "0095_greenshelf_stage4",
+      "breakpoints": true
     }
   ]
 }
