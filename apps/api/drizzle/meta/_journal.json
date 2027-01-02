@@ -673,6 +673,13 @@
       "when": 1798089000000,
       "tag": "0095_greenshelf_stage4",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "7",
+      "when": 1798089001000,
+      "tag": "0096_greenshelf_stage5",
+      "breakpoints": true
     }
   ]
 }
